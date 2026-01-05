@@ -44,6 +44,16 @@ const User = sequelize.define(
       type: DataTypes.BOOLEAN,
       defaultValue: true,
     },
+
+    address: {
+      type: DataTypes.STRING,
+      allowNull: true,
+    },
+
+    phoneNumber: {
+      type: DataTypes.STRING,
+      allowNull: true,
+    }
   },
   {
     tableName: "users",
