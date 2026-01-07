@@ -58,6 +58,72 @@ const loginUser = async (req, res) => {
     }
 };
 
+const registerUser = async (req, res) => {
+    try {
+        const { username, email, password, confirmPassword, address, phoneNumber, } = req.body;
+
+        if (!username || !email || !password || !phoneNumber) {
+            return res.status(400).json({
+                success:false,
+                message: "All fields are required"
+            });
+        }
+
+        if (password.length < 8) {
+            return res.status(400).json({
+                success: false,
+                message: "Password must be at least 8 characters long"
+            });
+        }
+
+        if (password !== confirmPassword) {
+            return res.status(400).json({
+               success: false,
+               message: "Passwords do not match",
+      });
+    }
+
+        const existingUser = await User.findOne({ where: { email } });
+
+        if (existingUser) {
+            return res.status(409).json({
+                success: false,
+                message: "Email already registered"
+            });
+        }
+
+        const hashedPassword = await bcrypt.hash(password, 10);
+
+        const user = await User.create({
+            username,        
+            email,
+            password: hashedPassword,
+            address: address || null,
+            phoneNumber,
+            role: "user",
+            is_verified: false,
+            is_active: true
+        });
+
+        return res.status(201).json({
+            success: true,
+            message: "User registered successfully",
+            user: {
+                id: user.user_id,
+                username: user.username,
+                email: user.email
+            }
+        });
+
+    } catch (error) {
+        console.error("Register error",error);
+        return res.status(500).json({
+            success: false,
+            message: error.message
+        });
+    }
+};
+
 module.exports = {
-    loginUser
+    loginUser,registerUser
 };
