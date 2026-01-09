@@ -22,3 +22,4 @@ const config = {
 }
 
 export const createUserApi = (data) => ApiFormData.post("/api/user/register",data);
+export const loginUser = (data) => Api.post("/api/user/login", data);

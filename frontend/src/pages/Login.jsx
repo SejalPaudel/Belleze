@@ -1,14 +1,69 @@
 import React, { useState } from 'react';
+import toast from "react-hot-toast";
+import { useNavigate } from "react-router-dom";
 
 const Login = () => {
-  const [emailOrUsername, setEmailOrUsername] = useState("");
-  const [password, setPassword] = useState("");
+   const navigate = useNavigate();
 
-  const handleLogin = (e) => {
-    e.preventDefault();
-    // Handle login logic here
-    console.log("Login with:", { emailOrUsername, password });
+   const [formData, setFormData] = useState({
+    email: "",
+    password: "",
+   });
+
+   const handleChange = (e) => {
+    setFormData({
+      ...formData,
+      [e.target.name]: e.target.value,
+    });
   };
+
+   const validate = () => {
+    if (!formData.email) {
+      toast.error("Email is required");
+      return false;
+    }
+    if (!formData.password) {
+      toast.error("Password is required");
+      return false;
+    }
+    if (formData.password.length < 6) {
+      toast.error("Password must be at least 6 characters");
+      return false;
+    }
+    return true;
+  };
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    console.log("Submitting login:", formData);
+
+    if (!validate()) return;
+
+    try {
+      const response = await loginUser(formData);
+      console.log("API response:", response.data);
+
+      if (!response?.data?.token) {
+        return toast.error(response?.data?.message || "Login failed");
+      }
+
+      localStorage.setItem("token", response.data.token);
+      toast.success(response.data.message);
+
+      const decoded = jwtDecode(response.data.token);
+      console.log("Decoded token:", decoded);
+
+      decoded.role === "admin"
+        ? navigate("/admindash")
+        : navigate("/");
+
+    } catch (error) {
+      console.error("Login error:", error);
+      toast.error("Something went wrong");
+    }
+  };
+
+  
   return (
     <div className="flex min-h-screen">
       <div className="flex-1 bg-gray-900 text-white flex flex-col justify-center items-center p-10 relative">
@@ -25,13 +80,13 @@ const Login = () => {
         <div className="w-full max-w-md">
           <h2 className="text-3xl font-semibold mb-6">Sign In</h2>
 
-          <form onSubmit={handleLogin} className="space-y-5">
+          <form className="space-y-5">
             <div>
               <input
                 type="text"
-                placeholder="Email or Username"
-                value={emailOrUsername}
-                onChange={(e) => setEmailOrUsername(e.target.value)}
+                placeholder="Email"
+                value={formData.email}
+                onChange={handleChange}
                 className="w-full border border-gray-300 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-pink-500"
                 required
               />
@@ -41,8 +96,8 @@ const Login = () => {
               <input
                 type="password"
                 placeholder="Password"
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
+                value={formData.password}
+                onChange={handleChange}
                 className="w-full border border-gray-300 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-pink-500"
                 required
               />

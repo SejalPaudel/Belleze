@@ -3,7 +3,10 @@ import React from 'react'
 const Dashboard = () => {
   return (
     <div>
-      Dashboardpage
+      <img
+      
+      />
+
     </div>
   )
 }
