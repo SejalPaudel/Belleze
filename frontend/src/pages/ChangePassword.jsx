@@ -1,70 +1,75 @@
 import { useState } from "react";
 
 export default function ChangePassword() {
-  const [oldPassword, setOldPassword] = useState("");
+  const [currentPassword, setCurrentPassword] = useState("");
   const [newPassword, setNewPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
-  const [error, setError] = useState("");
-  const [success, setSuccess] = useState("");
-
-  const handleSubmit = (e) => {
-    e.preventDefault();
-    setError("");
-    setSuccess("");
-
-    if (!oldPassword || !newPassword || !confirmPassword) {
-      setError("All fields are required");
-      return;
-    }
-
-    if (newPassword !== confirmPassword) {
-      setError("New passwords do not match");
-      return;
-    }
-
-    if (newPassword.length < 6) {
-      setError("Password must be at least 6 characters");
-      return;
-    }
-
-    // frontend-only success
-    setSuccess("Password changed successfully!");
-    setOldPassword("");
-    setNewPassword("");
-    setConfirmPassword("");
-  };
 
   return (
-    <div className="change-password-container">
-      <form className="change-password-card" onSubmit={handleSubmit}>
-        <h2>Change Password</h2>
+    <div className="min-h-screen w-full bg-pink-50 flex items-center justify-center px-6">
+      
+      <div className="w-full max-w-2xl bg-pink-100 rounded-[2.5rem] shadow-lg p-10 md:p-14">
 
-        {error && <p className="error">{error}</p>}
-        {success && <p className="success">{success}</p>}
+        <h1 className="text-4xl font-semibold text-pink-900 mb-10 text-center">
+          🔐 Change Password
+        </h1>
 
-        <input
-          type="password"
-          placeholder="Current Password"
-          value={oldPassword}
-          onChange={(e) => setOldPassword(e.target.value)}
-        />
+        <div className="space-y-7">
 
-        <input
-          type="password"
-          placeholder="New Password"
-          value={newPassword}
-          onChange={(e) => setNewPassword(e.target.value)}
-        />
+          {/* Current Password */}
+          <div>
+            <label className="block text-pink-900 font-medium mb-2">
+              Current Password
+            </label>
+            <input
+              type="password"
+              value={currentPassword}
+              onChange={(e) => setCurrentPassword(e.target.value)}
+              placeholder="Enter current password"
+              className="w-full px-6 py-4 rounded-2xl border-2 border-pink-300 focus:outline-none focus:border-pink-500 bg-pink-50"
+            />
+          </div>
 
-        <input
-          type="password"
-          placeholder="Confirm New Password"
-          value={confirmPassword}
-          onChange={(e) => setConfirmPassword(e.target.value)}
-        />
+          {/* New Password */}
+          <div>
+            <label className="block text-pink-900 font-medium mb-2">
+              New Password
+            </label>
+            <input
+              type="password"
+              value={newPassword}
+              onChange={(e) => setNewPassword(e.target.value)}
+              placeholder="Enter new password"
+              className="w-full px-6 py-4 rounded-2xl border-2 border-pink-300 focus:outline-none focus:border-pink-500 bg-pink-50"
+            />
+          </div>
 
-        <button type="submit">Update Password</button>
-      </form>
+          {/* Confirm Password */}
+          <div>
+            <label className="block text-pink-900 font-medium mb-2">
+              Confirm New Password
+            </label>
+            <input
+              type="password"
+              value={confirmPassword}
+              onChange={(e) => setConfirmPassword(e.target.value)}
+              placeholder="Re-enter new password"
+              className="w-full px-6 py-4 rounded-2xl border-2 border-pink-300 focus:outline-none focus:border-pink-500 bg-pink-50"
+            />
+          </div>
+
+          {/* Button */}
+          <button className="w-full mt-6 bg-pink-600 text-white py-4 rounded-2xl text-lg hover:bg-pink-700 transition">
+            Update Password
+          </button>
+
+          {/* Info */}
+          <p className="text-sm text-pink-700 text-center mt-4">
+             Make sure your password is strong and secure
+          </p>
+
+        </div>
+      </div>
     </div>
   );
 }
