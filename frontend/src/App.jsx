@@ -6,6 +6,7 @@ import ProductViewDetails from './pages/ProductViewDetails';
 import ViewCategories from './pages/ViewCategories';
 import ChangePassword from './pages/ChangePassword';
 import Cart from './pages/Cart';
+import EnterShippingDetails from './pages/EnterShippingDetails';
 function App() {
   
 
@@ -19,6 +20,7 @@ function App() {
         <Route path="/viewcategories" element={<ViewCategories/>} />
         <Route path="/changepassword" element={<ChangePassword/>} />
         <Route path="/viewcart" element={<Cart/>} />
+        <Route path="/shippingdetails" element={<EnterShippingDetails/>} />
         
 
       </Routes>
