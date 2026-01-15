@@ -1,4 +1,8 @@
 import { useState } from "react";
+import skincareImg from "../assets/Skincare.webp";
+import haircareImg from "../assets/Haircare.webp";
+import fragranceImg from "../assets/Perfume.jpg";
+
 
 export default function ViewCategories() {
   const [selectedCategory, setSelectedCategory] = useState(null);
@@ -16,8 +20,7 @@ export default function ViewCategories() {
         _id: 1,
         name: "Glow Face Serum",
         price: 2999,
-        image:
-          "https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9"
+        image:skincareImg
       }
     ],
     Makeup: [],
@@ -26,8 +29,7 @@ export default function ViewCategories() {
         _id: 2,
         name: "Herbal Shampoo",
         price: 1499,
-        image:
-          "https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9"
+        image:haircareImg
       }
     ],
     Fragrance: [
@@ -35,8 +37,7 @@ export default function ViewCategories() {
         _id: 3,
         name: "Rose Perfume",
         price: 3999,
-        image:
-          "https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9"
+        image:fragranceImg
       }
     ]
   };
