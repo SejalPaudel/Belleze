@@ -17,8 +17,8 @@ const Api=axios.create({
 
 const config = {
     headers:{
-        'authorization': 'Bearer $(localStorage.getItem("token")}'
+        'authorization': `Bearer ${localStorage.getItem("token")||""}`,
     }
 }
 
-export const createUserApi = (data) => ApiFormData.post("/api/user/register",data);
+export const createUserApi = (data) => Api.post("/api/user/register",data);

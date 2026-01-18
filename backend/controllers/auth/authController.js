@@ -60,6 +60,7 @@ const loginUser = async (req, res) => {
 
 const registerUser = async (req, res) => {
     try {
+        console.log("REQUEST BODY:", req.body);
         const { username, email, password, confirmPassword, address, phoneNumber, } = req.body;
 
         if (!username || !email || !password || !phoneNumber) {
