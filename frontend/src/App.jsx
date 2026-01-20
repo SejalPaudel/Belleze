@@ -3,6 +3,9 @@ import Dashboard from './pages/Dashboard';
 import Login from './pages/Login';
 import Register from './pages/Register';
 import ForgotPassword from './pages/ForgotPassword';
+import AddToCart from './pages/AddtoCart';
+import ProductSort from './pages/SortProducts';
+import SkinTypeQuiz from './pages/SkinQuiz';
 function App() {
   
 
@@ -12,7 +15,10 @@ function App() {
         <Route path="/" element={<Dashboard/>} />
         <Route path="/login" element={<Login/>} />
         <Route path="/register" element={<Register/>} />
-         <Route path="/forgotpassword" element={<ForgotPassword/>} />
+        <Route path="/forgotpassword" element={<ForgotPassword/>} />
+        <Route path="/addtocart" element={<AddToCart/>} />
+        <Route path="/sortproducts" element={<ProductSort/>} />
+        <Route path="/skinquiz" element={<SkinTypeQuiz/>} />
          
 
       </Routes>
