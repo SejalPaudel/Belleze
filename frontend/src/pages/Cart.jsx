@@ -50,7 +50,6 @@ export default function Cart() {
         ) : (
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-12">
 
-            {/* LEFT – CART ITEMS */}
             <div className="lg:col-span-2 space-y-8">
               {cartItems.map((item) => (
                 <div
@@ -73,7 +72,6 @@ export default function Cart() {
                       </p>
                     </div>
 
-                    {/* Quantity */}
                     <div className="flex items-center gap-5 mt-4">
                       <span className="text-pink-900 font-medium">
                         Quantity
@@ -101,11 +99,29 @@ export default function Cart() {
                       Subtotal: Rs. {item.price * item.quantity}
                     </p>
                   </div>
+                  <button
+                    onClick={() => setCartItems(cartItems.filter((i) => i.id !== item.id))}
+                    aria-label="Remove item"
+                    className="ml-6 p-2 rounded-full hover:bg-pink-300 transition">
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    className="h-6 w-6 text-pink-700"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    stroke="currentColor"
+                    strokeWidth={2}
+                  >
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    d="M6 18L18 6M6 6l12 12"
+                  />
+                  </svg>
+                 </button>
                 </div>
               ))}
             </div>
 
-            {/* RIGHT – SUMMARY */}
             <div className="bg-pink-100 p-10 rounded-[2.5rem] shadow-lg h-fit">
               <h2 className="text-2xl font-semibold text-pink-900 mb-8">
                 Order Summary
