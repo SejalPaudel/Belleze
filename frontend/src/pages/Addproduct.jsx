@@ -1,8 +1,11 @@
 import { useState, useEffect } from "react";
-import axios from "axios";
+import { getAllProductsApi, addProductApi } from "../services/api";
+import toast from "react-hot-toast";
 
-const AddProduct = () => {
+const Addproduct = () => {
   const [products, setProducts] = useState([]);
+  const [loading, setLoading] = useState(false);
+  const [preview, setPreview] = useState(null);
   const [formData, setFormData] = useState({
     name: "",
     category: "",
@@ -10,49 +13,21 @@ const AddProduct = () => {
     price: "",
     oldPrice: "",
     stock: "",
-    images: "", 
+    images: [],
     ingredients: "",
     howToUse: "",
+    thumbnail: null,
   });
 
-  const [error, setError] = useState("");
-  const [success, setSuccess] = useState("");
-
-  const categories = [
-    "Skincare",
-    "Makeup",
-    "Haircare",
-    "Beauty & Cosmetics",
-    "Fragrance",
-  ];
-
-  const handleChange = (e) =>
-    setFormData({ ...formData, [e.target.name]: e.target.value });
-
-  const validateForm = () => {
-    const { name, description, price, stock, images } = formData;
-
-    if (!name.trim() || !description.trim() || !price.trim() || !stock.trim() || !images.trim()) {
-      setError("Please fill all required fields including image URL");
-      return false;
-    }
-
-    if (Number(price) < 0 || Number(stock) < 0) {
-      setError("Price and stock must be positive");
-      return false;
-    }
-
-    return true;
-  };
+  const categories = ["Skincare", "Makeup", "Haircare", "Beauty & Cosmetics", "Fragrance"];
 
   const fetchProducts = async () => {
     try {
-      const res = await axios.get(
-        "http://localhost:5000/api/product/getProducts"
-      );
+      const res = await getAllProductsApi();
       setProducts(res.data.products);
     } catch (err) {
       console.error(err);
+      toast.error("Failed to fetch products");
     }
   };
 
@@ -60,39 +35,51 @@ const AddProduct = () => {
     fetchProducts();
   }, []);
 
+  const handleChange = (e) => {
+    const { name, value, files } = e.target;
+
+    if (name === "thumbnail") {
+      setFormData({ ...formData, thumbnail: files[0] });
+
+      if (files[0]) {
+        const reader = new FileReader();
+        reader.onloadend = () => setPreview(reader.result);
+        reader.readAsDataURL(files[0]);
+      } else {
+        setPreview(null);
+      }
+    } else if (name === "images") {
+      setFormData({ ...formData, images: Array.from(files) });
+    } else {
+      setFormData({ ...formData, [name]: value });
+    }
+  };
+
   const handleSubmit = async (e) => {
     e.preventDefault();
-    setError("");
-    setSuccess("");
 
-    if (!validateForm()) return;
+    console.log("Current Form Data:", formData);
+    const { name, category, price, stock, description, thumbnail } = formData;
+    if (!name || !category || !price || !stock || !description || !thumbnail) {
+      toast.error("Please fill all required fields including thumbnail");
+      setLoading(false);
+      return;
+    }
 
     try {
-      const payload = {
-        name: formData.name.trim(),
-        category: formData.category.trim() ===""? "Beauty & Cosmetics":formData.category,
-        description: formData.description.trim(),
-        price: Number(formData.price),
-        oldPrice: formData.oldPrice ? Number(formData.oldPrice) : null,
-        stock: Number(formData.stock),
-        ingredients: formData.ingredients,
-        howToUse: formData.howToUse,
+      const data = new FormData();
+      Object.entries(formData).forEach(([key, value]) => {
+        if (key === "images") {
+          Array.from(value).forEach((img) => data.append("images", img));
+        } else if (key === "thumbnail") {
+          data.append("thumbnail", value);
+        } else {
+          data.append(key, value);
+        }
+      });
 
-        images: formData.images
-          .split(",")
-          .map((url) => url.trim())
-          .filter(Boolean),
-      };
-
-      console.log("Payload sent:", payload);
-
-      const res = await axios.post(
-        "http://localhost:5000/api/product/addproduct",
-        payload
-      );
-
-      setSuccess(res.data.message);
-      setError("");
+      await addProductApi(data);
+      toast.success("Product added successfully");
 
       setFormData({
         name: "",
@@ -101,29 +88,30 @@ const AddProduct = () => {
         price: "",
         oldPrice: "",
         stock: "",
-        images: "",
+        images: [],
         ingredients: "",
         howToUse: "",
+        thumbnail: null,
       });
+      setPreview(null);
 
       fetchProducts();
     } catch (err) {
       console.error(err);
-      if (err.response?.data?.errors) {
-        setError(err.response.data.errors.join(", "));
-      } else {
-      setError(err.response?.data?.message || "Error adding product");
-      }
+      toast.error(err.response?.data?.message || "Failed to add product");
+    } finally {
+      setLoading(false);
     }
   };
 
   return (
     <div className="max-w-7xl mx-auto p-6">
-      <h1 className="text-3xl font-semibold mb-6">Add Beauty Product 🧴</h1>
+      <h1 className="text-3xl font-semibold mb-6">Add Product</h1>
 
       <form
         onSubmit={handleSubmit}
         className="bg-white p-6 rounded-xl shadow-md mb-10"
+        encType="multipart/form-data"
       >
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <input
@@ -150,7 +138,7 @@ const AddProduct = () => {
           </select>
 
           <input
-            type="text"
+            type="number"
             name="price"
             placeholder="Price (₹) *"
             value={formData.price}
@@ -177,13 +165,29 @@ const AddProduct = () => {
           />
 
           <input
-            type="text"
-            name="images"
-            placeholder="Image URLs (comma separated) *"
-            value={formData.images}
+            type="file"
+            name="thumbnail"
+            accept="image/*"
             onChange={handleChange}
             className="border rounded-lg p-3 md:col-span-2"
           />
+
+          <input
+            type="file"
+            name="images"
+            multiple
+            accept="image/*"
+            onChange={handleChange}
+            className="border rounded-lg p-3 md:col-span-2"
+          />
+
+          {preview && (
+            <img
+              src={preview}
+              alt="Thumbnail Preview"
+              className="h-40 w-full object-cover rounded-lg md:col-span-2"
+            />
+          )}
 
           <textarea
             name="description"
@@ -210,14 +214,12 @@ const AddProduct = () => {
           />
         </div>
 
-        {error && <p className="text-red-500 mt-4">{error}</p>}
-        {success && <p className="text-green-600 mt-4">{success}</p>}
-
         <button
           type="submit"
-          className="mt-6 bg-pink-600 hover:bg-pink-700 text-white px-6 py-3 rounded-lg"
+          disabled={loading}
+          className="mt-6 bg-blue-600 hover:bg-blue-700 text-white px-6 py-3 rounded-lg"
         >
-          Add Product
+          {loading ? "Adding..." : "Add Product"}
         </button>
       </form>
 
@@ -226,11 +228,13 @@ const AddProduct = () => {
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
         {products.map((p) => (
           <div key={p.id} className="bg-white rounded-xl shadow-sm p-4">
-            <img
-              src={p.images?.[0]}
-              alt={p.name}
-              className="h-40 w-full object-cover rounded-lg mb-4"
-            />
+            {p.thumbnail && (
+              <img
+                src={`${import.meta.env.VITE_API_BASE_URL}${p.thumbnail}`}
+                alt={p.name}
+                className="h-40 w-full object-cover rounded-lg mb-4"
+              />
+            )}
             <h3 className="font-semibold">{p.name}</h3>
             <p className="text-sm text-gray-500">{p.category}</p>
             <p className="mt-1 font-medium">₹{p.price}</p>
@@ -240,6 +244,9 @@ const AddProduct = () => {
               </p>
             )}
             <p className="text-sm text-gray-600">Stock: {p.stock}</p>
+            <p className="text-sm text-gray-600">Description: {p.description}</p>
+            {p.ingredients && <p className="text-sm text-gray-600">Ingredients: {p.ingredients}</p>}
+            {p.howToUse && <p className="text-sm text-gray-600">How To Use: {p.howToUse}</p>}
           </div>
         ))}
       </div>
@@ -247,4 +254,4 @@ const AddProduct = () => {
   );
 };
 
-export default AddProduct;
+export default Addproduct;

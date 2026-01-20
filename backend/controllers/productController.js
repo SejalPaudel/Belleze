@@ -13,11 +13,10 @@ const addProduct = async (req, res) => {
       howToUse,
     } = req.body;
 
-  
-    if (!name || !description || !price) {
+    if (!name || !description || !price || !stock || !req.files?.thumbnail) {
       return res.status(400).json({
         success: false,
-        message: "Name, description, and price are required",
+        message: "Name, description, price, stock, and thumbnail are required",
       });
     }
 
@@ -33,11 +32,11 @@ const addProduct = async (req, res) => {
 
     const product = await Product.create({
       name,
-      category,           
+      category: category || "Beauty & Cosmetics",
       description,
       price,
       oldPrice,
-      stock,              
+      stock,
       ingredients,
       howToUse,
       thumbnail,
@@ -63,51 +62,34 @@ const updateProduct = async (req, res) => {
     const product = await Product.findByPk(req.params.id);
 
     if (!product) {
-      return res.status(404).json({
-        success: false,
-        message: "Product not found",
-      });
+      return res
+        .status(404)
+        .json({ success: false, message: "Product not found" });
     }
-
-    const {
-      name,
-      category,
-      description,
-      price,
-      oldPrice,
-      stock,
-      ingredients,
-      howToUse,
-    } = req.body;
 
     const thumbnail = req.files?.thumbnail
       ? `/uploads/${req.files.thumbnail[0].filename}`
       : product.thumbnail;
 
     const images = req.files?.images?.length
-      ? req.files.images.map((file) => `/uploads/${file.filename}`)
+      ? req.files.images.map(
+          (file) => `/uploads/${file.filename}`
+        )
       : product.images;
 
     await product.update({
-      name: name ?? product.name,
-      category: category ?? product.category,
-      description: description ?? product.description,
-      price: price ?? product.price,
-      oldPrice: oldPrice ?? product.oldPrice,
-      stock: stock ?? product.stock,
-      ingredients: ingredients ?? product.ingredients,
-      howToUse: howToUse ?? product.howToUse,
+      ...req.body,
       thumbnail,
       images,
     });
 
-    return res.status(200).json({
+    res.json({
       success: true,
       message: "Product updated successfully",
       product,
     });
   } catch (error) {
-    return res.status(500).json({
+    return res.status(500).json({ 
       success: false,
       error: error.message,
     });
@@ -115,23 +97,15 @@ const updateProduct = async (req, res) => {
 };
 
 
-const getAllProducts = async (req, res) => {
-  try {
-    const products = await Product.findAll({
-      order: [["createdAt", "DESC"]],
-    });
+const getAllProducts = async (req, res) => { 
+  const products = await Product.findAll({
+    order: [["createdAt", "DESC"]],
+  });
 
-    return res.status(200).json({
-      success: true,
-      count: products.length,
-      products,
-    });
-  } catch (error) {
-    return res.status(500).json({
-      success: false,
-      error: error.message,
-    });
-  }
+  res.json({
+    success: true,
+    products,
+  });
 };
 
 module.exports = {

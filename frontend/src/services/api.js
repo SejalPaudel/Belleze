@@ -22,3 +22,6 @@ const config = {
 }
 
 export const createUserApi = (data) => Api.post("/api/user/register",data);
+export const getAllProductsApi = () => Api.get("/api/product/getProducts");
+export const addProductApi = (formData) => ApiFormData.post("/api/product/addproduct", formData, config);
+export const updateProductApi = (id, formData) => ApiFormData.post(`/api/product/updateProduct/${id}`,formData,config);
