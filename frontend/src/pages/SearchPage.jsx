@@ -25,6 +25,7 @@ const SearchPage = () => {
 
   try {
     const res = await searchProducts(keyword);
+    console.log(res)
 
     // If backend returns 404, treat as empty results
     if (res.status === 404 || (res?.data?.results?.length === 0)) {
@@ -35,8 +36,6 @@ const SearchPage = () => {
 
     const fetchedResults = res?.data?.results ?? [];
     setResults(fetchedResults);
-    console.
-
     setError(""); // clear any previous error
   } catch (err) {
     console.error(err);
