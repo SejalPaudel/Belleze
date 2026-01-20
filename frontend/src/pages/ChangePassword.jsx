@@ -16,8 +16,8 @@ export default function ChangePassword() {
 
         <div className="space-y-7">
 
-          {/* Current Password */}
-          <div>
+         
+          <div> 
             <label className="block text-pink-900 font-medium mb-2">
               Current Password
             </label>
@@ -30,7 +30,6 @@ export default function ChangePassword() {
             />
           </div>
 
-          {/* New Password */}
           <div>
             <label className="block text-pink-900 font-medium mb-2">
               New Password
@@ -44,7 +43,7 @@ export default function ChangePassword() {
             />
           </div>
 
-          {/* Confirm Password */}
+          
           <div>
             <label className="block text-pink-900 font-medium mb-2">
               Confirm New Password
@@ -58,12 +57,10 @@ export default function ChangePassword() {
             />
           </div>
 
-          {/* Button */}
           <button className="w-full mt-6 bg-pink-600 text-white py-4 rounded-2xl text-lg hover:bg-pink-700 transition">
             Update Password
           </button>
 
-          {/* Info */}
           <p className="text-sm text-pink-700 text-center mt-4">
              Make sure your password is strong and secure
           </p>

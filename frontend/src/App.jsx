@@ -8,6 +8,7 @@ import ViewCategories from './pages/ViewCategories';
 import ChangePassword from './pages/ChangePassword';
 import Cart from './pages/Cart';
 import EnterShippingDetails from './pages/EnterShippingDetails';
+import ViewAllUsers from './pages/ViewAllUsers';
 import Header from './component/Header';
 import EditProfile from './pages/EditProfile';
 import Profile from './pages/Profile';
@@ -28,6 +29,7 @@ function App() {
         <Route path="/changepassword" element={<ChangePassword/>} />
         <Route path="/viewcart" element={<Cart/>} />
         <Route path="/shippingdetails" element={<EnterShippingDetails/>} />
+        <Route path="/viewallusers" element={<ViewAllUsers/>} />
         <Route path="/editprofile" element={<EditProfile/>} />
         <Route path="/profile" element={<Profile/>} />
         <Route path="/addproduct" element={<Addproduct/>} />

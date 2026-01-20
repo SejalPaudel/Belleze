@@ -44,10 +44,15 @@ const Product = sequelize.define(
         min: 0,
       },
     },
-
+//single image path
+    thumbnail: {
+      type:DataTypes.STRING,
+      allowNull: true,
+    },
+//multiple image paths
     images: {
-      type: DataTypes.ARRAY(DataTypes.STRING),
-      allowNull: false,
+      type: DataTypes.JSON,
+      allowNull: true,
     },
 
     rating: {
