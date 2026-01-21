@@ -55,7 +55,7 @@ const Login = () => {
       if (decoded.role === "admin") {
         navigate("/admindash", { replace: true });
       } else {
-        navigate("/dashboard", { replace: true });
+        navigate("/", { replace: true });
       }
     } catch (error) {
       console.error("Login error:", error);
@@ -80,10 +80,10 @@ const Login = () => {
         <div className="w-full max-w-md">
           <h2 className="text-3xl font-semibold mb-6">Sign In</h2>
 
-          <form className="space-y-5">
+          <form className="space-y-5" onSubmit={handleSubmit}>
             <div>
               <input
-                type="text"
+                type="email"
                 name="email"
                 placeholder="Email"
                 value={formData.email}
