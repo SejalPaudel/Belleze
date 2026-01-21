@@ -11,7 +11,7 @@ app.use(cors({
 
 app.use(express.json())
 app.use("/api/user/", require('./routes/userRoute'))
-app.use("/api/user/", require('./routes/productRoute'))
+app.use("/api/product/", require('./routes/productRoute'))
 
 app.get("/", (req, res) => {
     res.json({ message: "Welcome to our App!!"});
