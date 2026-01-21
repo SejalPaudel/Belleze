@@ -23,4 +23,7 @@ const config = {
 
 export const createUserApi = (data) => ApiFormData.post("/api/user/register",data);
 export const loginUser = (data) => Api.post("/api/user/login", data);
-export const searchProducts = (keyword) => Api.get(`/api/user/search?keyword=${encodeURIComponent(keyword)}`);
+export const searchProducts = (keyword) => Api.get(`/api/product/search?keyword=${encodeURIComponent(keyword)}`);
+
+export const fetchProducts = () => Api.get("/api/product/getallproducts");
+export const fetchCategories = () => Api.get("/api/product/getcategories");
