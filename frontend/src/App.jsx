@@ -10,6 +10,7 @@ import ChangePassword from './pages/ChangePassword';
 // import EnterShippingDetails from './pages/EnterShippingDetails';
 // import ViewAllUsers from './pages/ViewAllUsers';
 import Header from './component/Header';
+import SearchPage from './pages/SearchPage';
 import EditProfile from './pages/EditProfile';
 import Profile from './pages/Profile';
 import Addproduct from './pages/Addproduct';
@@ -24,6 +25,7 @@ function App() {
         <Route path="/" element={<Dashboard/>} />
         <Route path="/login" element={<Login/>} />
         <Route path="/register" element={<Register/>} />
+        <Route path="/search" element={<SearchPage/>} />
         <Route path="/productdetails" element={<ProductViewDetails/>} />
         <Route path="/viewcategories" element={<ViewCategories/>} />
         <Route path="/changepassword" element={<ChangePassword/>} />

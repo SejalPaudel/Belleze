@@ -1,4 +1,51 @@
-const Product = require("../models/productModel.js");
+const Product = require("../models/productModel");
+
+
+//for dashboard
+const getAllProducts = async (req, res) => {
+    try {
+        const products = await Product.findAll({
+            order: [["createdAt", "DESC"]],
+        });
+
+        res.status(200).json({
+            success: true,
+            message: "Products fetched successfully",
+            results: products,
+        });
+
+    } catch (error) {
+        console.error(" getAllProducts error:", error);
+        res.status(500).json({
+            success: false,
+            message: "Server error"
+        });
+    }
+};
+
+
+//for dashboard (categories and getallproducts)
+const getCategories =async (req, res) => {
+   try {
+    const categories = await Product.findAll({
+      attributes: ['category'],
+      group: ['category']
+    });
+
+    res.status(200).json({
+      success: true,
+      data: categories
+    });
+
+  } catch (error) {
+    console.error("getCategories error:", error);
+
+    res.status(500).json({
+      success: false,
+      message: "Server error"
+    });
+  }
+}
 
 const addProduct = async (req, res) => {
   try {
@@ -96,20 +143,10 @@ const updateProduct = async (req, res) => {
   }
 };
 
-
-const getAllProducts = async (req, res) => { 
-  const products = await Product.findAll({
-    order: [["createdAt", "DESC"]],
-  });
-
-  res.json({
-    success: true,
-    products,
-  });
-};
-
 module.exports = {
-  addProduct,
-  updateProduct,
-  getAllProducts,
+    getAllProducts,
+    getCategories,
+    addProduct,
+  updateProduct
+ 
 };

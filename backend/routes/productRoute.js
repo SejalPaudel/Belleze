@@ -1,14 +1,16 @@
-const { addProduct, getAllProducts,updateProduct } = require("../controllers/productController");
+const { getAllProducts, getCategories, addProduct, updateProduct} = require("../controllers/productController");
+const { searchProducts } = require("../controllers/searchController");
 
-const express = require("express");
-const router = express.Router();
-
+const express = require("express").Router();
 const uploadProductImages = require("../helpers/multer");
 const authGuard = require("../helpers/authguard");
 const isAdmin = require("../helpers/isAdmin");
 
+express.get("/search", searchProducts)
+//for dashboard(fetch)
+express.get("/getallproducts", getAllProducts)
+express.get("/getcategories", getCategories)
 router.post("/addproduct",uploadProductImages,addProduct);
 router.put("/updateProduct/:id",authGuard,isAdmin,uploadProductImages,updateProduct);
-router.get("/getProducts", getAllProducts);
 
-module.exports = router;
+module.exports = express;
