@@ -1,6 +1,6 @@
 const { addProduct, getAllProducts,updateProduct } = require("../controllers/productController");
 
-const express = require("express").Router;
+const express = require("express").Router();
 
 const uploadProductImages = require("../helpers/multer");
 const authGuard = require("../helpers/authguard");
