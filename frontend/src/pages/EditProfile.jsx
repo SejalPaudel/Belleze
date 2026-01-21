@@ -1,29 +1,56 @@
-import React, { useState } from "react";
+import React, { useState,useEffect} from "react";
 import { useLocation, useNavigate } from "react-router-dom";
-
+import { getProfileApi, updateProfileApi } from "../services/api";
+import toast from "react-hot-toast";
 
 const EditProfile = () => {
   const navigate = useNavigate();
   const location = useLocation();
 
-  const initialData = location.state || {};
+  const initialData = location.state?.initialData;
 
   const [formData, setFormData] = useState({
-    username: initialData.username || "",
-    email: initialData.email || "",
-    phoneNumber: initialData.phoneNumber || "",
-    address: initialData.address || "",
-    dob: initialData.dob || "",
-    gender: initialData.gender || "",
+    username: "",
+    email: "",
+    phoneNumber: "",
+    address: "",
+    dob: "",
+    gender: "",
   });
+
+    useEffect(() => {
+    if (initialData) {
+      setFormData(initialData);
+    }
+
+    const fetchProfile = async () => {
+      try {
+        const { data } = await getProfileApi();
+        setFormData(data);
+      } catch (error) {
+        toast.error("Failed to load profile");
+      }
+    };
+
+    fetchProfile();
+  }, []);
 
   const handleChange = (e) => {
     const { name, value } = e.target;
     setFormData({ ...formData, [name]: value });
   };
 
-  const handleSave = () => {
-    navigate("/profile", { state: formData });
+  const handleSave = async () => {
+    try {
+      await updateProfileApi(formData);
+      toast.success("Profile updated successfully!");
+      navigate("/profile");
+    } catch (error) {
+      console.error(error);
+      const msg =
+        error.response?.data?.message || "Failed to update profile";
+      toast.error(msg);
+    }
   };
 
   return (

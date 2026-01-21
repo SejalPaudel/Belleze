@@ -1,10 +1,12 @@
-import React, { useState } from "react";
+import React, { useState, useEffect} from 'react';
 import { useNavigate } from "react-router-dom";
+import toast from "react-hot-toast";
+import { getProfileApi } from "../services/api";
 
 const Profile = () => {
   const navigate = useNavigate();
 
-  const [user] = useState({
+  const [user, setUser] = useState({
     username: "",
     email: "",
     phoneNumber: "",
@@ -12,6 +14,19 @@ const Profile = () => {
     dob: "",
     gender: "",
   });
+
+  useEffect(() => {
+    const fetchProfile = async () => {
+      try {
+        const { data } = await getProfileApi();
+        setUser(data);
+      } catch (error) {
+        toast.error("Failed to load profile");
+        console.error(error);
+      }
+    };
+    fetchProfile();
+  }, []);
 
   return (
     <div className="min-h-screen bg-gray-100 p-6">

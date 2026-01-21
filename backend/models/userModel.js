@@ -53,6 +53,13 @@ const User = sequelize.define(
     phoneNumber: {
       type: DataTypes.STRING,
       allowNull: true,
+    },
+    
+    dob: {
+      type: DataTypes.DATEONLY,
+    },
+    gender: {
+      type: DataTypes.STRING,
     }
   },
   {

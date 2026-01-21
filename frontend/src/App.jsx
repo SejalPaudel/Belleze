@@ -6,9 +6,9 @@ import Register from './pages/Register';
 import ProductViewDetails from './pages/ProductViewDetails';
 import ViewCategories from './pages/ViewCategories';
 import ChangePassword from './pages/ChangePassword';
-import Cart from './pages/Cart';
-import EnterShippingDetails from './pages/EnterShippingDetails';
-import ViewAllUsers from './pages/ViewAllUsers';
+// import Cart from './pages/Cart';
+// import EnterShippingDetails from './pages/EnterShippingDetails';
+// import ViewAllUsers from './pages/ViewAllUsers';
 import Header from './component/Header';
 import EditProfile from './pages/EditProfile';
 import Profile from './pages/Profile';
@@ -27,9 +27,9 @@ function App() {
         <Route path="/productdetails" element={<ProductViewDetails/>} />
         <Route path="/viewcategories" element={<ViewCategories/>} />
         <Route path="/changepassword" element={<ChangePassword/>} />
-        <Route path="/viewcart" element={<Cart/>} />
+        {/* <Route path="/viewcart" element={<Cart/>} />
         <Route path="/shippingdetails" element={<EnterShippingDetails/>} />
-        <Route path="/viewallusers" element={<ViewAllUsers/>} />
+        <Route path="/viewallusers" element={<ViewAllUsers/>} /> */}
         <Route path="/editprofile" element={<EditProfile/>} />
         <Route path="/profile" element={<Profile/>} />
         <Route path="/addproduct" element={<Addproduct/>} />

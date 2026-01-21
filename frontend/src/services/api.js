@@ -15,7 +15,7 @@ const Api=axios.create({
     }
 });
 
-const config = {
+const authConfig = {
     headers:{
         'authorization': `Bearer ${localStorage.getItem("token")||""}`,
     }
@@ -23,5 +23,7 @@ const config = {
 
 export const createUserApi = (data) => Api.post("/api/user/register",data);
 export const getAllProductsApi = () => Api.get("/api/product/getProducts");
-export const addProductApi = (formData) => ApiFormData.post("/api/product/addproduct", formData, config);
-export const updateProductApi = (id, formData) => ApiFormData.post(`/api/product/updateProduct/${id}`,formData,config);
+export const addProductApi = (data) => ApiFormData.post("/api/product/addproduct",data,authConfig);
+export const updateProductApi = (id, data) => ApiFormData.post(`/api/product/updateProduct/${id}`,data,authConfig);
+export const getProfileApi = () => Api.get("/api/user/profile",authConfig());
+export const updateProfileApi = (formData) => Api.put("/api/user/profile", data,authConfig);

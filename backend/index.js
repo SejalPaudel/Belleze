@@ -21,7 +21,7 @@ const startServer = async () => {
     await connectDB();
     await sequelize.sync();
     app.listen(5000, () => {
-        console.log(`Server is running on port ${5000}`);
+        console.log("Server running on port 5000");
     });
 };
 startServer();
