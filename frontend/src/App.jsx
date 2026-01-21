@@ -7,12 +7,15 @@ import ViewCategories from './pages/ViewCategories';
 import ChangePassword from './pages/ChangePassword';
 import Cart from './pages/Cart';
 import EnterShippingDetails from './pages/EnterShippingDetails';
-import ViewAllUsers from './pages/ViewAllUsers';
+
+import {Toaster} from 'react-hot-toast'
+
 function App() {
   
 
   return (
     <Router>
+      <Toaster/>
       <Routes>
         <Route path="/" element={<Dashboard/>} />
         <Route path="/login" element={<Login/>} />
@@ -22,7 +25,7 @@ function App() {
         <Route path="/changepassword" element={<ChangePassword/>} />
         <Route path="/viewcart" element={<Cart/>} />
         <Route path="/shippingdetails" element={<EnterShippingDetails/>} />
-        <Route path="/viewallusers" element={<ViewAllUsers/>} />
+        
         
 
       </Routes>
