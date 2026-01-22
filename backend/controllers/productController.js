@@ -1,116 +1,80 @@
 const Product = require("../models/productModel.js");
+const { Op } = require("sequelize"); // Needed for the Related Products filter
 
-const addProduct = async (req, res) => {
+// 1. STORY: Add-to-cart & Stock Management (Save/Admin side)
+const saveProduct = async (req, res) => {
   try {
-    const {
-      name,
-      category,
-      description,
-      price,
-      oldPrice,
-      stock,
-      ingredients,
-      howToUse,
-    } = req.body;
+    const { name, brand, description, price, originalPrice, stockCount, category } = req.body;
 
-  
-    if (!name || !description || !price) {
-      return res.status(400).json({
-        success: false,
-        message: "Name, description, and price are required",
-      });
-    }
-
-    // Single image
-    const thumbnail = req.files?.thumbnail
-      ? `/uploads/${req.files.thumbnail[0].filename}`
-      : null;
-
-    // Multiple images
-    const images = req.files?.images
-      ? req.files.images.map((file) => `/uploads/${file.filename}`)
-      : [];
+    const thumbnail = req.files['thumbnail'] ? req.files['thumbnail'][0].filename : null;
+    const images = req.files['images'] ? req.files['images'].map(file => file.filename).join(",") : "";
 
     const product = await Product.create({
-      name,
-      category,           
-      description,
-      price,
-      oldPrice,
-      stock,              
-      ingredients,
-      howToUse,
-      thumbnail,
-      images,
+      name, brand, description, price, originalPrice, stockCount, category, thumbnail, images
     });
 
-    return res.status(201).json({
-      success: true,
-      message: "Product created successfully",
-      product,
-    });
+    return res.status(201).json({ success: true, product });
   } catch (error) {
-    return res.status(500).json({
-      success: false,
-      error: error.message,
-    });
+    return res.status(500).json({ success: false, error: error.message });
   }
 };
 
-
-const updateProduct = async (req, res) => {
+// 2. STORY: User sees images clearly & Page displays full description
+const getProductDetails = async (req, res) => {
   try {
-    const product = await Product.findByPk(req.params.id);
+    const { id } = req.params;
+    const entry = await Product.findByPk(id);
 
-    if (!product) {
-      return res.status(404).json({
-        success: false,
-        message: "Product not found",
-      });
+    if (!entry) {
+      return res.status(404).json({ success: false, message: "Product not found" });
     }
 
-    const {
-      name,
-      category,
-      description,
-      price,
-      oldPrice,
-      stock,
-      ingredients,
-      howToUse,
-    } = req.body;
+    const product = entry.toJSON();
+    const baseUrl = "http://localhost:5000/uploads/";
+    
+    // Formatting for the "User sees images clearly" story
+    product.thumbnail = `${baseUrl}${product.thumbnail}`;
+    product.gallery = product.images 
+      ? product.images.split(",").map(img => `${baseUrl}${img}`) 
+      : [];
 
-    const thumbnail = req.files?.thumbnail
-      ? `/uploads/${req.files.thumbnail[0].filename}`
-      : product.thumbnail;
+    return res.status(200).json({
+      success: true,
+      message: "User story: Product details, price, and stock loaded",
+      product,
+    });
+  } catch (error) {
+    return res.status(500).json({ success: false, error: error.message });
+  }
+};
 
-    const images = req.files?.images?.length
-      ? req.files.images.map((file) => `/uploads/${file.filename}`)
-      : product.images;
+// 3. STORY: Related products may be shown
+const getRelatedProducts = async (req, res) => {
+  try {
+    const { currentProductId, category } = req.query;
 
-    await product.update({
-      name: name ?? product.name,
-      category: category ?? product.category,
-      description: description ?? product.description,
-      price: price ?? product.price,
-      oldPrice: oldPrice ?? product.oldPrice,
-      stock: stock ?? product.stock,
-      ingredients: ingredients ?? product.ingredients,
-      howToUse: howToUse ?? product.howToUse,
-      thumbnail,
-      images,
+    const related = await Product.findAll({
+      where: {
+        category: category,
+        id: { [Op.ne]: currentProductId } // Story logic: Don't show the same product
+      },
+      limit: 4 // Story logic: Show a small selection
+    });
+
+    const baseUrl = "http://localhost:5000/uploads/";
+    const formattedRelated = related.map(item => {
+      const p = item.toJSON();
+      p.thumbnail = `${baseUrl}${p.thumbnail}`;
+      return p;
     });
 
     return res.status(200).json({
       success: true,
-      message: "Product updated successfully",
-      product,
+      message: "User story: Related products loaded",
+      products: formattedRelated
     });
   } catch (error) {
-    return res.status(500).json({
-      success: false,
-      error: error.message,
-    });
+    return res.status(500).json({ success: false, error: error.message });
   }
 };
 
@@ -135,7 +99,8 @@ const getAllProducts = async (req, res) => {
 };
 
 module.exports = {
-  addProduct,
-  updateProduct,
+  saveProduct,
+  getProductDetails,
+  getRelatedProducts,
   getAllProducts,
 };

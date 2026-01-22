@@ -1,72 +1,129 @@
 import { useState } from "react";
 
 export default function ChangePassword() {
-  const [currentPassword, setCurrentPassword] = useState("");
-  const [newPassword, setNewPassword] = useState("");
-  const [confirmPassword, setConfirmPassword] = useState("");
+  const [formData, setFormData] = useState({
+    currentPassword: "",
+    newPassword: "",
+    confirmPassword: "",
+  });
+  
+  const [showPassword, setShowPassword] = useState(false);
+  const [status, setStatus] = useState({ type: "", message: "" });
+  const [loading, setLoading] = useState(false);
+
+  const handleUpdate = async (e) => {
+    e.preventDefault();
+    setStatus({ type: "", message: "" });
+
+    
+    if (formData.newPassword !== formData.confirmPassword) {
+      return setStatus({ type: "error", message: "New passwords do not match!" });
+    }
+
+    if (formData.newPassword.length < 6) {
+      return setStatus({ type: "error", message: "Password must be at least 6 characters." });
+    }
+
+    setLoading(true);
+
+    try {
+      
+      const storedUserId = localStorage.getItem("userId");
+
+      if (!storedUserId) {
+        setLoading(false);
+        return setStatus({ type: "error", message: "User session not found. Please log in again." });
+      }
+
+      // 3. API Call
+      const response = await fetch("http://localhost:5000/api/user/change-password", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+         
+        },
+        body: JSON.stringify({
+          userId: storedUserId,
+          currentPassword: formData.currentPassword,
+          newPassword: formData.newPassword
+        }),
+      });
+
+      const data = await response.json();
+
+      if (response.ok) {
+        setStatus({ type: "success", message: data.message });
+        setFormData({ currentPassword: "", newPassword: "", confirmPassword: "" });
+      } else {
+        setStatus({ type: "error", message: data.message });
+      }
+    } catch (err) {
+      setStatus({ type: "error", message: "Server connection failed." });
+    } finally {
+      setLoading(false);
+    }
+  };
 
   return (
-    <div className="min-h-screen w-full bg-pink-50 flex items-center justify-center px-6">
-      
-      <div className="w-full max-w-2xl bg-pink-100 rounded-[2.5rem] shadow-lg p-10 md:p-14">
+    <div className="min-h-screen bg-pink-50 flex items-center justify-center p-6">
+      <form onSubmit={handleUpdate} className="bg-white p-10 rounded-[2rem] shadow-xl w-full max-w-md space-y-5">
+        <h2 className="text-2xl font-bold text-pink-900 text-center">🔐 Update Password</h2>
 
-        <h1 className="text-4xl font-semibold text-pink-900 mb-10 text-center">
-          🔐 Change Password
-        </h1>
-
-        <div className="space-y-7">
-
-         
-          <div> 
-            <label className="block text-pink-900 font-medium mb-2">
-              Current Password
-            </label>
-            <input
-              type="password"
-              value={currentPassword}
-              onChange={(e) => setCurrentPassword(e.target.value)}
-              placeholder="Enter current password"
-              className="w-full px-6 py-4 rounded-2xl border-2 border-pink-300 focus:outline-none focus:border-pink-500 bg-pink-50"
-            />
+        {status.message && (
+          <div className={`p-3 rounded-lg text-center text-sm ${status.type === "error" ? "bg-red-100 text-red-600" : "bg-green-100 text-green-600"}`}>
+            {status.message}
           </div>
+        )}
 
-          <div>
-            <label className="block text-pink-900 font-medium mb-2">
-              New Password
-            </label>
-            <input
-              type="password"
-              value={newPassword}
-              onChange={(e) => setNewPassword(e.target.value)}
-              placeholder="Enter new password"
-              className="w-full px-6 py-4 rounded-2xl border-2 border-pink-300 focus:outline-none focus:border-pink-500 bg-pink-50"
-            />
-          </div>
+        <div className="space-y-4">
+          <input
+            type={showPassword ? "text" : "password"}
+            placeholder="Current Password"
+            className="w-full p-4 rounded-xl border border-pink-100 bg-pink-50/30 outline-pink-300"
+            value={formData.currentPassword}
+            onChange={(e) => setFormData({...formData, currentPassword: e.target.value})}
+            required
+          />
 
-          
-          <div>
-            <label className="block text-pink-900 font-medium mb-2">
-              Confirm New Password
-            </label>
-            <input
-              type="password"
-              value={confirmPassword}
-              onChange={(e) => setConfirmPassword(e.target.value)}
-              placeholder="Re-enter new password"
-              className="w-full px-6 py-4 rounded-2xl border-2 border-pink-300 focus:outline-none focus:border-pink-500 bg-pink-50"
-            />
-          </div>
+          <input
+            type={showPassword ? "text" : "password"}
+            placeholder="New Password"
+            className="w-full p-4 rounded-xl border border-pink-100 bg-pink-50/30 outline-pink-300"
+            value={formData.newPassword}
+            onChange={(e) => setFormData({...formData, newPassword: e.target.value})}
+            required
+          />
 
-          <button className="w-full mt-6 bg-pink-600 text-white py-4 rounded-2xl text-lg hover:bg-pink-700 transition">
-            Update Password
-          </button>
-
-          <p className="text-sm text-pink-700 text-center mt-4">
-             Make sure your password is strong and secure
-          </p>
-
+          <input
+            type={showPassword ? "text" : "password"}
+            placeholder="Confirm New Password"
+            className="w-full p-4 rounded-xl border border-pink-100 bg-pink-50/30 outline-pink-300"
+            value={formData.confirmPassword}
+            onChange={(e) => setFormData({...formData, confirmPassword: e.target.value})}
+            required
+          />
         </div>
-      </div>
+
+        <div className="flex items-center px-1">
+          <input 
+            type="checkbox" 
+            id="show-pass" 
+            className="w-4 h-4 accent-pink-600 cursor-pointer"
+            checked={showPassword}
+            onChange={() => setShowPassword(!showPassword)}
+          />
+          <label htmlFor="show-pass" className="ml-2 text-sm text-pink-700 cursor-pointer select-none">
+            Show Passwords
+          </label>
+        </div>
+
+        <button 
+          disabled={loading}
+          className="w-full bg-pink-600 text-white py-4 rounded-xl font-bold hover:bg-pink-700 transition disabled:opacity-50 shadow-md active:scale-95"
+        >
+          {loading ? "Updating..." : "Save New Password"}
+        </button>
+      </form>
     </div>
   );
 }
