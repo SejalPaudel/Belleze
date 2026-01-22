@@ -10,7 +10,7 @@ express.get("/search", searchProducts)
 //for dashboard(fetch)
 express.get("/getallproducts", getAllProducts)
 express.get("/getcategories", getCategories)
-router.post("/addproduct",uploadProductImages,addProduct);
-router.put("/updateProduct/:id",authGuard,isAdmin,uploadProductImages,updateProduct);
+express.post("/addproduct",authGuard,isAdmin,uploadProductImages,addProduct);
+express.put("/updateProduct/:id",authGuard,isAdmin,uploadProductImages,updateProduct);
 
 module.exports = express;
