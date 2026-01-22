@@ -4,24 +4,56 @@ const { sequelize } = require("../database/database");
 const User = sequelize.define(
   "User",
   {
-    id: {
+    user_id: {
       type: DataTypes.INTEGER,
-      autoIncrement: true,
       primaryKey: true,
+      autoIncrement: true,
     },
-    fullName: {
+
+    username: {
       type: DataTypes.STRING,
-      allowNull: false,
+      unique: true,
+      allowNull: true,
     },
+
     email: {
       type: DataTypes.STRING,
       allowNull: false,
       unique: true,
+      validate: {
+        isEmail: true,
+      },
     },
+
     password: {
       type: DataTypes.STRING,
       allowNull: false,
     },
+
+    role: {
+      type: DataTypes.ENUM("user", "admin"),
+      defaultValue: "user",
+    },
+
+    is_verified: {
+      type: DataTypes.BOOLEAN,
+      defaultValue: false,
+    },
+
+    is_active: {
+      type: DataTypes.BOOLEAN,
+      defaultValue: true,
+    },
+
+    address: {
+      type: DataTypes.STRING,
+      allowNull: true,
+    },
+
+    phoneNumber: {
+      type: DataTypes.STRING,
+      allowNull: true,
+    }
   },
   {
     tableName: "users",

@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 const { 
   saveProduct, 
   getProductDetails, 
@@ -36,5 +37,16 @@ express.get("/getDetails/:id", getProductDetails);
 
 // GET - Get related products
 express.get("/getRelated", getRelatedProducts);
+=======
+const { getAllProducts, getCategories } = require("../controllers/productController");
+const { searchProducts } = require("../controllers/searchController");
+
+const express = require("express").Router();
+
+express.get("/search", searchProducts)
+//for dashboard(fetch)
+express.get("/getallproducts", getAllProducts)
+express.get("/getcategories", getCategories)
+>>>>>>> 28a82d81722b20708b24bbac7c6f4dd78336cc5e
 
 module.exports = express;

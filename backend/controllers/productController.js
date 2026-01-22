@@ -1,5 +1,6 @@
-const Product = require("../models/productModel.js");
-const { Op } = require("sequelize"); // Needed for the Related Products filter
+const Product = require("../models/productModel");
+const { Op } = require("sequelize"); 
+
 
 // 1. STORY: Add-to-cart & Stock Management (Save/Admin side)
 const saveProduct = async (req, res) => {
@@ -79,28 +80,58 @@ const getRelatedProducts = async (req, res) => {
 };
 
 
+//for dashboard
 const getAllProducts = async (req, res) => {
-  try {
-    const products = await Product.findAll({
-      order: [["createdAt", "DESC"]],
-    });
+    try {
+        const products = await Product.findAll({
+            order: [["createdAt", "DESC"]],
+        });
 
-    return res.status(200).json({
-      success: true,
-      count: products.length,
-      products,
-    });
-  } catch (error) {
-    return res.status(500).json({
-      success: false,
-      error: error.message,
-    });
-  }
+        res.status(200).json({
+            success: true,
+            message: "Products fetched successfully",
+            results: products,
+        });
+
+    } catch (error) {
+        console.error(" getAllProducts error:", error);
+        res.status(500).json({
+            success: false,
+            message: "Server error"
+        });
+    }
 };
 
+
+//for dashboard (categories and getallproducts)
+const getCategories =async (req, res) => {
+   try {
+    const categories = await Product.findAll({
+      attributes: ['category'],
+      group: ['category']
+    });
+
+    res.status(200).json({
+      success: true,
+      data: categories
+    });
+
+  } catch (error) {
+    console.error("getCategories error:", error);
+
+    res.status(500).json({
+      success: false,
+      message: "Server error"
+    });
+  }
+}
+
+
 module.exports = {
-  saveProduct,
-  getProductDetails,
-  getRelatedProducts,
-  getAllProducts,
+    saveProduct,
+    getProductDetails,
+    getRelatedProducts,
+    getAllProducts,
+    getCategories
+ 
 };
