@@ -27,3 +27,5 @@ export const searchProducts = (keyword) => Api.get(`/api/product/search?keyword=
 
 export const fetchProducts = () => Api.get("/api/product/getallproducts");
 export const fetchCategories = () => Api.get("/api/product/getcategories");
+
+export const deleteProductApi = (id) => Api.delete(`/api/product/deleteproduct/${id}`)
