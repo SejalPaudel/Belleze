@@ -1,22 +1,23 @@
 import { useState } from "react";
+import { useNavigate } from "react-router-dom"; // 1. Import useNavigate
 
 export default function Cart() {
+  const navigate = useNavigate(); // 2. Initialize the navigate function
+
   const [cartItems, setCartItems] = useState([
     {
       id: 1,
       name: "Glow Radiance Face Serum",
       price: 2999,
       quantity: 2,
-      image:
-        "https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9",
+      image: "https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9",
     },
     {
       id: 2,
       name: "Matte Finish Lipstick",
       price: 1599,
       quantity: 1,
-      image:
-        "https://images.unsplash.com/photo-1585386959984-a4155224a1ad",
+      image: "https://images.unsplash.com/photo-1585386959984-a4155224a1ad",
     },
   ]);
 
@@ -38,18 +39,14 @@ export default function Cart() {
   return (
     <div className="min-h-screen w-full bg-pink-50 overflow-y-auto">
       <div className="max-w-7xl mx-auto px-6 py-14">
-
         <h1 className="text-4xl font-semibold text-pink-900 mb-12 text-center">
           🛒 Your Shopping Cart
         </h1>
 
         {cartItems.length === 0 ? (
-          <p className="text-center text-pink-700 text-lg">
-            Your cart is empty
-          </p>
+          <p className="text-center text-pink-700 text-lg">Your cart is empty</p>
         ) : (
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-12">
-
             <div className="lg:col-span-2 space-y-8">
               {cartItems.map((item) => (
                 <div
@@ -67,15 +64,11 @@ export default function Cart() {
                       <h2 className="text-2xl font-semibold text-pink-900">
                         {item.name}
                       </h2>
-                      <p className="text-pink-600 mt-2">
-                        Rs. {item.price}
-                      </p>
+                      <p className="text-pink-600 mt-2">Rs. {item.price}</p>
                     </div>
 
                     <div className="flex items-center gap-5 mt-4">
-                      <span className="text-pink-900 font-medium">
-                        Quantity
-                      </span>
+                      <span className="text-pink-900 font-medium">Quantity</span>
                       <div className="flex border-2 border-pink-300 rounded-2xl overflow-hidden">
                         <button
                           onClick={() => updateQty(item.id, -1)}
@@ -100,24 +93,26 @@ export default function Cart() {
                     </p>
                   </div>
                   <button
-                    onClick={() => setCartItems(cartItems.filter((i) => i.id !== item.id))}
-                    aria-label="Remove item"
-                    className="ml-6 p-2 rounded-full hover:bg-pink-300 transition">
-                  <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    className="h-6 w-6 text-pink-700"
-                    fill="none"
-                    viewBox="0 0 24 24"
-                    stroke="currentColor"
-                    strokeWidth={2}
+                    onClick={() =>
+                      setCartItems(cartItems.filter((i) => i.id !== item.id))
+                    }
+                    className="ml-6 p-2 rounded-full hover:bg-pink-300 transition"
                   >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    d="M6 18L18 6M6 6l12 12"
-                  />
-                  </svg>
-                 </button>
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      className="h-6 w-6 text-pink-700"
+                      fill="none"
+                      viewBox="0 0 24 24"
+                      stroke="currentColor"
+                      strokeWidth={2}
+                    >
+                      <path
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        d="M6 18L18 6M6 6l12 12"
+                      />
+                    </svg>
+                  </button>
                 </div>
               ))}
             </div>
@@ -144,7 +139,11 @@ export default function Cart() {
                 <span>Rs. {totalPrice}</span>
               </div>
 
-              <button className="w-full bg-pink-600 text-white py-4 rounded-2xl text-lg hover:bg-pink-700 transition">
+              {/* 3. Add the onClick handler here */}
+              <button
+                onClick={() => navigate("/shippingdetails")}
+                className="w-full bg-pink-600 text-white py-4 rounded-2xl text-lg font-semibold hover:bg-pink-700 transition"
+              >
                 Proceed to Checkout
               </button>
 
