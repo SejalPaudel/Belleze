@@ -1,6 +1,9 @@
+const { loginUser, sendOtp, verifyOtp, resetPassword } = require("../controllers/auth/authController");
+
 const express = require("express").Router();
 
-const { sendOtp, verifyOtp, resetPassword} = require("../controllers/authController");
+
+express.post("/login", loginUser)
 
 express.post("/forgot-password/send-otp", sendOtp);
 express.post("/forgot-password/verify-otp", verifyOtp);
