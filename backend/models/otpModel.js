@@ -13,7 +13,7 @@ const OTP = sequelize.define("OTP", {
   expiresAt: {
     type: DataTypes.DATE,
     allowNull: false
-  }
+  },
 });
 
 module.exports = OTP;

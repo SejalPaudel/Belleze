@@ -1,12 +1,51 @@
-const { getAllProducts, getCategories, getProducts } = require("../controllers/productController");
-const { searchProducts } = require("../controllers/searchController");
+const { 
+  saveProduct, 
+  getProductDetails, 
+  getRelatedProducts, 
+  getAllProducts, 
+  addProduct
+} = require("../controllers/productController");
 
 const express = require("express").Router();
+const multer = require("multer");
+const path = require("path");
+
+// --- Define Multer Logic right here so you don't need an external file ---
+const storage = multer.diskStorage({
+  destination: (req, file, cb) => {
+    cb(null, "uploads/"); 
+  },
+  filename: (req, file, cb) => {
+    cb(null, Date.now() + path.extname(file.originalname));
+  },
+});
+
+const upload = multer({ storage: storage });
+const uploadProductImages = upload.fields([
+  { name: "thumbnail", maxCount: 1 }, 
+  { name: "images", maxCount: 10 },
+]);
+
+// POST - Save product with images
+express.post("/saveProduct", uploadProductImages, saveProduct);
+
+
+
+// GET - Get single product details
+express.get("/getDetails/:id", getProductDetails);
+
+// GET - Get related products
+express.get("/getRelated", getRelatedProducts);
+
+const { getAllProducts, getCategories } = require("../controllers/productController");
+const { searchProducts } = require("../controllers/searchController");
+
+
 
 express.get("/search", searchProducts)
 //for dashboard(fetch)
 express.get("/getallproducts", getAllProducts)
 express.get("/getcategories", getCategories)
-express.get("/products", getProducts);
+express.get("/addproduct", addProduct)
 
 module.exports = express;
