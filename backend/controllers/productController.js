@@ -1,6 +1,7 @@
 const Product = require("../models/productModel");
 
 
+
 //for dashboard
 const getAllProducts = async (req, res) => {
     try {
@@ -48,8 +49,20 @@ const getCategories =async (req, res) => {
 }
 
 
+const getProducts = async (req, res) => {
+  try {
+    const products = await Product.findAll();
+    res.json(products);
+  } catch (error) {
+    res.status(500).json({ message: error.message });
+  }
+};
+
+
+
 module.exports = {
     getAllProducts,
-    getCategories
+    getCategories,
+    getProducts
  
 };
