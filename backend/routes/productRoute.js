@@ -1,5 +1,6 @@
 const { getAllProducts, getCategories, saveProduct, getProductDetails, getRelatedProducts, deleteProduct } = require("../controllers/productController");
 const { searchProducts } = require("../controllers/searchController");
+const authGuard = require("../helpers/authGuard");
 
 
 const express = require("express").Router();
@@ -16,5 +17,5 @@ express.get("/search", searchProducts)
 //for dashboard(fetch)
 express.get("/getallproducts", getAllProducts)
 express.get("/getcategories", getCategories)
-express.delete("/deleteproduct/:id", deleteProduct)
+express.delete("/deleteproduct/:id",authGuard, deleteProduct)
 module.exports = express;

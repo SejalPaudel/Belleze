@@ -127,19 +127,35 @@ const getCategories =async (req, res) => {
 }
 
 const deleteProduct = async (req, res) => {
-  const {id} = req.params;
-
   try {
-    const deleted = await ProductServices.deleteProductById(id);
 
-    if (!deleted) {
+    const productId = req.params.id;
+    const userRole = req.user.role;
+
+    if (userRole !== "admin") {
+      return res.status(403).json({
+        success: false,
+        message: "Unauthorized: Admins only"
+      })
+    }
+
+    if (!productId) {
+      return res.status(400).json({
+        success: false,
+        message: "Product ID is required"
+      })
+    }
+    const product = await Product.findByPk(productId);
+    if (!product) {
       return res.status(404).json({
         success: false,
         message: "Product not found"
       })
     }
 
-    res.status(200).json({
+    await product.destroy();
+
+    return res.status(200).json({
       success: true,
       message: "Product deleted successfully"
     })

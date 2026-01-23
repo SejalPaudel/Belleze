@@ -126,7 +126,7 @@ const getMe = async (req, res) => {
     try {
       const user = await User.findByPk(id)
       return res.json({ success:true,user:{
-        id: user.user_id,
+        id: user.id,
         username: user.username,
         email: user.email,
         role: user.role
