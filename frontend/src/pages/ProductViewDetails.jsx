@@ -1,13 +1,14 @@
 import { useState } from "react";
+import { useNavigate } from "react-router-dom";
 import toast, { Toaster } from "react-hot-toast";
 
 export default function ProductViewDetails() {
+  const navigate = useNavigate();
   const [quantity, setQuantity] = useState(1);
   const [mainImage, setMainImage] = useState("https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9");
 
   const stockCount = 15;
 
-  // Mock Data for Reviews
   const reviews = [
     { id: 1, user: "Elena G.", rating: 5, date: "Oct 12, 2025", comment: "The glow is real! My skin feels so much more elastic after just one week.", avatar: "https://i.pravatar.cc/150?u=elena" },
     { id: 2, user: "Marcus V.", rating: 4, date: "Sept 28, 2025", comment: "Great texture, non-greasy. Just wish the bottle was a bit larger.", avatar: "https://i.pravatar.cc/150?u=marcus" },
@@ -21,7 +22,6 @@ export default function ProductViewDetails() {
   ];
 
   const handleAddToCart = () => {
-    // Navigation logic/Toast Trigger
     toast.success(`${quantity} Item(s) added to cart!`, {
       duration: 3000,
       position: 'bottom-right',
@@ -39,10 +39,8 @@ export default function ProductViewDetails() {
       
       <div className="max-w-7xl mx-auto px-6 py-12">
         
-        {/* 1. MAIN PRODUCT SECTION */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 bg-white rounded-[2.5rem] shadow-xl p-8 md:p-12 border border-pink-100">
           
-          {/* LEFT – IMAGES */}
           <div className="space-y-5">
             <div className="overflow-hidden rounded-3xl bg-pink-50 aspect-square lg:aspect-auto lg:h-[600px]">
               <img src={mainImage} alt="Main" className="w-full h-full object-cover transition duration-500 hover:scale-105" />
@@ -59,7 +57,6 @@ export default function ProductViewDetails() {
             </div>
           </div>
 
-          {/* RIGHT – DETAILS */}
           <div className="flex flex-col gap-6">
             <div className="flex justify-between">
               <span className="text-pink-600 font-bold tracking-tighter uppercase text-sm">Glow Series</span>
@@ -93,7 +90,6 @@ export default function ProductViewDetails() {
           </div>
         </div>
 
-        {/* 2. OTHER PRODUCTS (Accessories) */}
         <div className="mt-24">
           <div className="flex justify-between items-end mb-8">
             <div>
@@ -116,7 +112,6 @@ export default function ProductViewDetails() {
           </div>
         </div>
 
-        {/* 3. REVIEWS SECTION */}
         <div className="mt-24 bg-white rounded-[3rem] p-10 shadow-sm border border-pink-100">
           <div className="flex flex-col md:flex-row justify-between items-start md:items-center mb-12 gap-4">
             <div>
@@ -127,7 +122,10 @@ export default function ProductViewDetails() {
                 <span className="text-pink-500 text-sm">(124 Total Reviews)</span>
               </div>
             </div>
-            <button className="bg-pink-50 text-pink-700 px-6 py-3 rounded-xl font-bold hover:bg-pink-100 transition">
+            <button 
+              onClick={() => navigate("/addreview")}
+              className="bg-pink-50 text-pink-700 px-6 py-3 rounded-xl font-bold hover:bg-pink-100 transition"
+            >
               Write a Review
             </button>
           </div>
