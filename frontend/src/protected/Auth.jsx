@@ -15,6 +15,23 @@ export const isTokenExpired = (token) => {
         return true;
     }
 };
+
+export const getDecodedToken = () => {
+    const token = getToken();
+
+    if (!token || isTokenExpired(token)) {
+      localStorage.removeItem("token");
+      return null;
+    }
+
+    try {
+      return jwtDecode(token);
+    } catch (e) {
+      localStorage.removeItem("token");
+      return null;
+    }
+};
+
 export const getUserRole = () => {
     const token = getToken();
     if (!token || isTokenExpired(token)) {
@@ -28,4 +45,15 @@ export const getUserRole = () => {
         localStorage.removeItem("token");
         return null;
     }
+};
+
+export const getUser = () => {
+    const decoded = getDecodedToken();
+    if (!decoded) return null;
+
+    return {
+      id: decoded.id,
+      name: decoded.name,
+      email: decoded.email,
+    };
 };
