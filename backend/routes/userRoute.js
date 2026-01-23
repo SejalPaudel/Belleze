@@ -1,6 +1,6 @@
 const { loginUser, registerUser } = require("../controllers/auth/authController");
 const { getUserProfile, updateUserProfile } = require("../controllers/userController");
-const protect = require("../helpers/profile");
+const protect = require("../helpers/protect");
 const express = require("express").Router();
 
 express.post("/login", loginUser)
