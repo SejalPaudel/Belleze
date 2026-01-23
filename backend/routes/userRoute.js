@@ -1,13 +1,11 @@
-const { loginUser } = require("../controllers/auth/authController");
+const { loginUser, getMe } = require("../controllers/auth/authController");
 const { changePassword } = require("../controllers/userController");
-
+const authGuard = require('../helpers/authGuard'); 
 const express = require("express").Router();
 
 express.post("/login", loginUser)
 
-
-// const authGuard = require('../helpers/authGuard'); 
-
+express.get("/me", authGuard, getMe)
 express.post("/change-password", changePassword);
 
 

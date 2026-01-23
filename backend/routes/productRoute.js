@@ -1,4 +1,4 @@
-const { getAllProducts, getCategories, saveProduct, getProductDetails, getRelatedProducts } = require("../controllers/productController");
+const { getAllProducts, getCategories, saveProduct, getProductDetails, getRelatedProducts, deleteProduct } = require("../controllers/productController");
 const { searchProducts } = require("../controllers/searchController");
 
 

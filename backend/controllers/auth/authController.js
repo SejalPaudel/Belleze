@@ -33,7 +33,8 @@ const loginUser = async (req, res) => {
             {
                 id: user.user_id,
                 role: user.role,
-                email: user.email
+                email: user.email,
+                username: user.username
             },
             process.env.JWT_SECRET,
             { expiresIn: "1d" }
@@ -120,6 +121,24 @@ const registerUser = async (req, res) => {
     }
 };
 
+const getMe = async (req, res) => {
+    const id=req.user.id
+    try {
+      const user = await User.findByPk(id)
+      return res.json({ success:true,user:{
+        id: user.user_id,
+        username: user.username,
+        email: user.email,
+        role: user.role
+      }, message: "User fetched successfully" })
+    } catch (error) {
+      return res.status(500).json({
+        message: "Error fetching users",
+        error: error.message,
+      });
+    }
+}
+
 module.exports = {
-    loginUser,registerUser
+    loginUser,registerUser, getMe
 };
