@@ -3,14 +3,13 @@ import {Toaster} from "react-hot-toast";
 import Dashboard from './pages/Dashboard';
 import Login from './pages/Login';
 import Register from './pages/Register';
-// import ProductViewDetails from './pages/ProductViewDetails';
-// import ViewCategories from './pages/ViewCategories';
-// import ChangePassword from './pages/ChangePassword';
-// import Cart from './pages/Cart';
-// import EnterShippingDetails from './pages/EnterShippingDetails';
-// import ViewAllUsers from './pages/ViewAllUsers';
+import ProductViewDetails from './pages/ProductViewDetails';
+import ViewCategories from './pages/ViewCategories';
+import ChangePassword from './pages/ChangePassword';
+import Cart from './pages/Cart';
+import EnterShippingDetails from './pages/EnterShippingDetails';
 import Header from './component/Header';
-// import SearchPage from './pages/SearchPage';
+import SearchPage from './pages/SearchPage';
 import EditProfile from './pages/EditProfile';
 import Profile from './pages/Profile';
 
@@ -28,13 +27,12 @@ return (
         <Route path="/" element={<Dashboard/>} />
         <Route path="/login" element={<Login/>} />
         <Route path="/register" element={<Register/>} />
-        {/* <Route path="/search" element={<SearchPage/>} />
+        <Route path="/search" element={<SearchPage/>} />
         <Route path="/productdetails" element={<ProductViewDetails/>} />
         <Route path="/viewcategories" element={<ViewCategories/>} />
         <Route path="/changepassword" element={<ChangePassword/>} />
         <Route path="/viewcart" element={<Cart/>} />
-        <Route path="/shippingdetails" element={<EnterShippingDetails/>} /> */}
-        {/* <Route path="/viewallusers" element={<ViewAllUsers/>} /> */}
+        <Route path="/shippingdetails" element={<EnterShippingDetails/>}/>
         <Route path="/editprofile" element={<EditProfile/>} />
         <Route path="/profile" element={<Profile/>} />
         <Route path="/addproduct" element={<ProtectedRoute allowedRoles={["admin"]} element={<Addproduct />} />}/>

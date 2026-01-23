@@ -15,14 +15,14 @@ const Api=axios.create({
     }
 });
 
-const authConfig = {
-    headers:{
-        'Authorization': `Bearer ${localStorage.getItem("token")||""}`,
-    }
-}
+const authConfig = () => ({
+  headers: {
+    Authorization: `Bearer ${localStorage.getItem("token") || ""}`,
+  },
+});
 
 export const loginUser = (data) => Api.post("/api/user/login", data);
-export const createUserApi = (data) => ApiFormData.post("/api/user/register", data);
+export const createUserApi = (data) => Api.post("/api/user/register", data);
 
 export const fetchProducts = () => Api.get("/api/product/getallproducts");
 export const fetchCategories = () => Api.get("/api/product/getcategories");

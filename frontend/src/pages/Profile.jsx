@@ -22,7 +22,7 @@ const Profile = () => {
         setUser(data);
       } catch (error) {
         toast.error("Failed to load profile");
-        console.error(error);
+        console.error("PROFILE LOAD ERROR:",error.response?.data);
       }
     };
     fetchProfile();

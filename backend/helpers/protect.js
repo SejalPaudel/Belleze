@@ -3,6 +3,7 @@ const User = require("../models/userModel");
 
 const protect = async (req, res, next) => {
   try {
+        console.log("AUTH HEADER:", req.headers.authorization);
     const authHeader = req.headers.authorization;
 
     if (!authHeader || !authHeader.startsWith("Bearer ")) {
@@ -11,9 +12,8 @@ const protect = async (req, res, next) => {
 
     const token = authHeader.split(" ")[1];
     const decoded = jwt.verify(token, process.env.JWT_SECRET);
-
-    // Match decoded.user_id with your Sequelize PK
-    const user = await User.findByPk(decoded.user_id, {
+    console.log("DECODED TOKEN:", decoded);
+    const user = await User.findByPk(decoded.id, {
       attributes: [
         "user_id",
         "username",
@@ -24,6 +24,7 @@ const protect = async (req, res, next) => {
         "gender",
       ],
     });
+      console.log("USER FOUND:", user);
 
     if (!user) {
       return res.status(401).json({ message: "User not found" });

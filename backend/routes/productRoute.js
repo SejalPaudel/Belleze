@@ -3,7 +3,7 @@ const { searchProducts } = require("../controllers/searchController");
 
 const express = require("express").Router();
 const uploadProductImages = require("../helpers/multer");
-const authGuard = require("../helpers/authguard");
+const authGuard = require("../helpers/authGuard");
 const isAdmin = require("../helpers/isAdmin");
 
 express.get("/search", searchProducts)
