@@ -4,7 +4,7 @@ const { sequelize } = require("../database/database");
 const Product = sequelize.define(
   "Product",
   {
-    id: {
+    product_id: {
       type: DataTypes.INTEGER,
       autoIncrement: true,
       primaryKey: true,
