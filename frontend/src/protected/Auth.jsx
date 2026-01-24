@@ -52,8 +52,8 @@ export const getUser = () => {
     if (!decoded) return null;
 
     return {
-      id: decoded.id,
-      name: decoded.name,
+      id: decoded.user_id,
+      name: decoded.username,
       email: decoded.email,
     };
 };

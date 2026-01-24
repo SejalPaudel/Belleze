@@ -55,7 +55,7 @@ const Login = () => {
       if (decoded.role === "admin") {
         navigate("/admindash", { replace: true });
       } else {
-        navigate("/", { replace: true });
+        navigate("/userdash", { replace: true });
       }
     } catch (error) {
       console.error("Login error:", error);
