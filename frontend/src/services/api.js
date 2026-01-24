@@ -16,18 +16,25 @@ const Api=axios.create({
     }
 });
 
-const config = {
-    headers:{
-        'authorization': `Bearer $(localStorage.getItem("token")}`
-    }
-}
+const authConfig = () => ({
+  headers: {
+    Authorization: `Bearer ${localStorage.getItem("token") || ""}`,
+  },
+});
 
-export const createUserApi = (data) => ApiFormData.post("/api/user/register",data);
 export const loginUser = (data) => Api.post("/api/user/login", data);
-export const searchProducts = (keyword) => Api.get(`/api/product/search?keyword=${encodeURIComponent(keyword)}`);
+export const createUserApi = (data) => Api.post("/api/user/register", data);
 
 export const fetchProducts = () => Api.get("/api/product/getallproducts");
 export const fetchCategories = () => Api.get("/api/product/getcategories");
+export const addProductApi = (data) => ApiFormData.post("/api/product/addproduct", data, authConfig());
+export const updateProductApi = (id, data) => ApiFormData.put(`/api/product/updateProduct/${id}`, data, authConfig());
+export const searchProducts = (keyword) => Api.get(`/api/product/search?keyword=${encodeURIComponent(keyword)}`);
+
+export const getProfileApi = () => Api.get("/api/user/profile", authConfig());
+export const updateProfileApi = (data) => Api.put("/api/user/profile", data, authConfig());
+
+
 
 export const deleteProductApi = (id) => Api.delete(`/api/product/deleteproduct/${id}`)
 

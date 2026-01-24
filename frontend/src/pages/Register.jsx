@@ -1,17 +1,19 @@
 import React, { useState } from "react";
 import toast from 'react-hot-toast';
 import { createUserApi } from "../services/api";
+import { useNavigate } from "react-router-dom";
 
 const Register = () => {
+ const navigate = useNavigate(); 
  const [formData, setFormData] = useState({
     username: "",
     email: "",
     password: "",
     confirmPassword: "",
-    dob: "",
     address: "",
     phoneNumber: "",
   });
+  const [loading, setLoading] = useState(false);
 
   const handleChange = (e) => {
     setFormData({
@@ -41,7 +43,7 @@ const Register = () => {
       return false;
     }
 
-    if (!formData.phoneNumber) {
+    if (!formData.phoneNumber.trim()){
       toast.error("Phone number is required");
       return false;
     }
@@ -53,24 +55,36 @@ const Register = () => {
     e.preventDefault();
     if (!validate()) return;
 
+    setLoading(true);
+
   try {
       const dataToSubmit = {
         username: formData.username,
         email: formData.email,
         password: formData.password,
-        dob: formData.dob,
+        confirmPassword: formData.confirmPassword,
         address: formData.address,
         phoneNumber: formData.phoneNumber,
   };
   const response = await createUserApi(dataToSubmit);
 
       if (response.data.success) {
-        toast.success("User registrated successfully!");
+        toast.success("User registered successfully!");
+        navigate("/login")
       } else {
         toast.error("User registration failed");
       }
     } catch (error) {
+      console.error("API call error:", error);
+  if (error.response && error.response.data && error.response.data.message) {
+    toast.error(error.response.data.message);
+  } else if (error.message) {
+    toast.error(error.message);
+  } else {
       toast.error("Something went wrong");
+    }
+  }finally{
+      setLoading(false);
     }
   };
 
@@ -131,15 +145,7 @@ const Register = () => {
               onChange={handleChange}
               className="w-full border rounded-lg px-4 py-3 focus:ring-2 focus:ring-pink-500"
             />
-
-            <input
-              type="date"
-              name="dob"
-              value={formData.dob}
-              onChange={handleChange}
-              className="w-full border rounded-lg px-4 py-3 focus:ring-2 focus:ring-pink-500"
-            />
-
+           
             <input
               type="text"
               name="address"
@@ -160,9 +166,10 @@ const Register = () => {
 
             <button
               type="submit"
+              disabled={loading}
               className="w-full bg-gradient-to-r from-pink-500 to-pink-400 text-white py-3 rounded-lg hover:opacity-90 transition"
             >
-              Create Account
+               {loading ? "Creating Account..." : "Create Account"}
             </button>
           </form>
 
