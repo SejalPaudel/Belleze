@@ -5,6 +5,7 @@ import { fetchProducts, fetchCategories } from "../services/api";
 const Dashboard = () => {
   const [products, setProducts] = useState([]);
   const [categories, setCategories] = useState([]);
+  const [recommended, setRecommendation] =useState([]);
 
   const[loading, setLoading] = useState(true);
 
@@ -13,9 +14,15 @@ const Dashboard = () => {
       try {
         const productRes = await fetchProducts();
         const categoryRes = await fetchCategories();
+        
+        const fetchedProducts = productRes.data.results || [];
+        const fetchedCategories = categoryRes.data.results || [];
 
-        setProducts(productRes.data.results || []);
-        setCategories(categoryRes.data.results || []);
+        setProducts(fetchedProducts);
+        setCategories(fetchedCategories);
+
+        // Example recommended: first 3 products
+        setRecommendation(fetchedProducts.slice(0, 3));
       } catch (error) {
         console.error("API Error:", error.message);
       }finally{
@@ -64,7 +71,7 @@ const Dashboard = () => {
         {/* Left Image */}
         <div className="flex justify-center md:justify-start">
           <img
-            src="\src\assets\dash2.png"
+            src="/src/assets/dash2.png"
             alt="Featured Product"
             className="w-full max-w-sm h-auto object-cover rounded-xl shadow-md"
           />
@@ -86,7 +93,7 @@ const Dashboard = () => {
       </div>
 
       <div className='max-w-7xl mx-auto'>
-        {loading ? <p>Loading...</p> : <DashboardMain products={products} categories={categories} />}
+        {loading ? <p>Loading...</p> : <DashboardMain products={products} categories={categories} recommended={recommended} />}  
       </div>
     </div>
   )

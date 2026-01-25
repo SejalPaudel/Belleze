@@ -1,4 +1,5 @@
-const { addToCart, getCartByUser, viewCart } = require("../controllers/cartController");
+const { addToCart, getCartByUser, viewCart, updateCartQuantity, clearCart } = require("../controllers/cartController");
+const authGuard = require("../helpers/authGuard");
 
 const express = require("express").Router();
 
@@ -10,4 +11,6 @@ express.get("/get/:userId", getCartByUser);
 
 express.get("/", viewCart);
 
+express.put("/updatecartquantity/:productId",authGuard, updateCartQuantity);
+express.delete("/clearcart",authGuard, clearCart);
 module.exports = express;

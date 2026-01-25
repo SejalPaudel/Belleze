@@ -1,53 +1,26 @@
-const { 
-  saveProduct, 
-  getProductDetails, 
-  getRelatedProducts, 
-  getAllProducts, 
-  addProduct,
-  getCategories
-} = require("../controllers/productController");
 
-const express = require("express").Router();
-const multer = require("multer");
-const path = require("path");
-const { searchProducts } = require("../../frontend/src/services/api");
+const { addProduct, getAllProducts,updateProduct, saveProduct, getProductDetails, getRelatedProducts, getCategories, deleteProduct } = require("../controllers/productController");
+const { searchProducts } = require("../controllers/searchController");
+const { getAllProducts, getCategories } = require("../controllers/productController");
+const { searchProducts } = require("../controllers/searchController");
+const authGuard = require("../helpers/authGuard");
 
-// --- Define Multer Logic right here so you don't need an external file ---
-const storage = multer.diskStorage({
-  destination: (req, file, cb) => {
-    cb(null, "uploads/"); 
-  },
-  filename: (req, file, cb) => {
-    cb(null, Date.now() + path.extname(file.originalname));
-  },
-});
+const express = require("express").Router;
 
-const upload = multer({ storage: storage });
-const uploadProductImages = upload.fields([
-  { name: "thumbnail", maxCount: 1 }, 
-  { name: "images", maxCount: 10 },
-]);
+const uploadProductImages = require("../helpers/multer");
+const isAdmin = require("../helpers/isAdmin");
 
-// POST - Save product with images
-express.post("/saveProduct", uploadProductImages, saveProduct);
+express.get("/getProducts",getAllProducts);
 
-
-
-// GET - Get single product details
+express.post("/saveProduct", saveProduct);
 express.get("/getDetails/:id", getProductDetails);
-
-// GET - Get related products
 express.get("/getRelated", getRelatedProducts);
-
-
-
-
-
 
 express.get("/search", searchProducts)
 //for dashboard(fetch)
 express.get("/getallproducts", getAllProducts)
 express.get("/getcategories", getCategories)
-express.get("/addproduct", addProduct)
+express.post("/addproduct",authGuard,isAdmin,uploadProductImages,addProduct);
+express.put("/updateProduct/:id",authGuard,isAdmin,uploadProductImages,updateProduct);
 
 module.exports = express;

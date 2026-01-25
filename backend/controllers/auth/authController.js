@@ -35,7 +35,8 @@ const loginUser = async (req, res) => {
             {
                 id: user.user_id,
                 role: user.role,
-                email: user.email
+                email: user.email,
+                username: user.username
             },
             process.env.JWT_SECRET,
             { expiresIn: "1d" }
@@ -58,6 +59,7 @@ const loginUser = async (req, res) => {
 
 const registerUser = async (req, res) => {
     try {
+        console.log("REQUEST BODY:", req.body);
         const { username, email, password, confirmPassword, address, phoneNumber, } = req.body;
 
         if (!username || !email || !password || !phoneNumber) {

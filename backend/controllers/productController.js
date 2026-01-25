@@ -137,12 +137,120 @@ const getProducts = async (req, res) => {
   }
 };
 
+const deleteProduct = async (req, res) => {
+  try {
+
+    const productId = req.params.id;
+    const userRole = req.user.role;
+
+    if (userRole !== "admin") {
+      return res.status(403).json({
+        success: false,
+        message: "Unauthorized: Admins only"
+      })
+    }
+
+    if (!productId) {
+      return res.status(400).json({
+        success: false,
+        message: "Product ID is required"
+      })
+    }
+    const product = await Product.findByPk(productId);
+    if (!product) {
+      return res.status(404).json({
+        success: false,
+        message: "Product not found"
+      })
+    }
+
+    await product.destroy();
+
+    return res.status(200).json({
+      success: true,
+      message: "Product deleted successfully"
+    })
+  } catch (error) {
+    res.status(500).json({
+      success: false,
+      message: "Failed to delete product"
+    })
+  }
+}
+
 const addProduct = async (req, res) => {
-  const { name, price, stock, image } = req.body;
-  const product = await Product.create({ name, price, stock, image });
-  res.status(201).json(product);
+  try {
+    const { name, category, description, price, oldPrice, stock, ingredients, howToUse } = req.body;
+
+    if (!name || !description || !price || !stock || !req.files?.thumbnail) {
+      return res.status(400).json({ 
+        success: false, 
+        message: "Name, description, price, stock, and thumbnail are required" 
+      });
+    }
+
+    // Single image
+    const thumbnail = `/uploads/${req.files.thumbnail[0].filename}`;
+
+    // Multiple images
+    const images = req.files?.images ? req.files.images.map(f => `/uploads/${f.filename}`) : [];
+
+    const product = await Product.create({
+      name,
+      category: category || "Beauty & Cosmetics",
+      description,
+      price: Number(price),
+      oldPrice: oldPrice ? Number(oldPrice) : null,
+      stock: Number(stock),
+      ingredients,
+      howToUse,
+      thumbnail,
+      images,
+    });
+
+    return res.status(201).json({
+      success: true,
+      message: "Product created successfully",
+      product
+    });
+  } catch (error) {
+    console.error("addProduct error:", error); 
+    return res.status(500).json({ success: false, error: error.message });
+  }
 };
 
+const updateProduct = async (req, res) => {
+  try {
+    const product = await Product.findByPk(req.params.id);
+
+    if (!product) {
+      return res.status(404).json({ success: false, message: "Product not found" });
+    }
+
+    const thumbnail = req.files?.thumbnail
+      ? `/uploads/${req.files.thumbnail[0].filename}`
+      : product.thumbnail;
+
+    const images = req.files?.images?.length
+      ? req.files.images.map(file => `/uploads/${file.filename}`)
+      : product.images;
+
+    await product.update({
+      ...req.body,
+      thumbnail,
+      images,
+    });
+
+    res.json({
+      success: true,
+      message: "Product updated successfully",
+      product,
+    });
+  } catch (error) {
+    console.error("updateProduct error:", error);
+    return res.status(500).json({ success: false, error: error.message });
+  }
+};
 
 module.exports = {
     saveProduct,
@@ -151,6 +259,7 @@ module.exports = {
     getAllProducts,
     getCategories,
     getProducts,
-    addProduct
- 
+    addProduct,
+    deleteProduct,
+    updateProduct
 };
