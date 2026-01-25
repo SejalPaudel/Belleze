@@ -18,6 +18,7 @@ import AddToCart from './pages/AddtoCart';
 import ProductSort from './pages/SortProducts';
 import SkinTypeQuiz from './pages/SkinQuiz';
 import EditReview from './pages/EditReview';
+import ViewProductList from './pages/ViewProductList';
 
 function App() {
   
@@ -45,6 +46,7 @@ function App() {
         <Route path="/sortproducts" element={<ProductSort/>} />
         <Route path="/skinquiz" element={<SkinTypeQuiz/>} />
         <Route path="/editreview" element={<EditReview/>} />
+        <Route path="/viewproductlist" element={<ViewProductList/>} />
         
 
       </Routes>

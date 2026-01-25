@@ -3,12 +3,14 @@ const {
   getProductDetails, 
   getRelatedProducts, 
   getAllProducts, 
-  addProduct
+  addProduct,
+  getCategories
 } = require("../controllers/productController");
 
 const express = require("express").Router();
 const multer = require("multer");
 const path = require("path");
+const { searchProducts } = require("../../frontend/src/services/api");
 
 // --- Define Multer Logic right here so you don't need an external file ---
 const storage = multer.diskStorage({
@@ -37,8 +39,8 @@ express.get("/getDetails/:id", getProductDetails);
 // GET - Get related products
 express.get("/getRelated", getRelatedProducts);
 
-const { getAllProducts, getCategories } = require("../controllers/productController");
-const { searchProducts } = require("../controllers/searchController");
+
+
 
 
 
