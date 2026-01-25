@@ -1,5 +1,5 @@
 const jwt = require('jsonwebtoken');
-const JWT_SECRET = process.env.JWT_TOKEN ;
+const JWT_SECRET = process.env.JWT_SECRET;
 const authGuard = (req, res, next) => {
     const authHeader = req.headers.authorization;
     if (!authHeader || !authHeader.startsWith('Bearer ')) {
@@ -10,6 +10,10 @@ const authGuard = (req, res, next) => {
     try {
         const decoded = jwt.verify(token, JWT_SECRET);
         req.user = decoded;
+        req.user = {
+            id: decoded.user_id,
+            role: decoded.role
+        };
         next();
     } catch (error) {
         return res.status(401).json({ success: false,
