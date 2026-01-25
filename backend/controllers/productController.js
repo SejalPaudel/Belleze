@@ -1,23 +1,7 @@
 const Product = require("../models/productModel");
 const { Op } = require("sequelize"); 
 
-// 1. STORY: Add-to-cart & Stock Management (Save/Admin side)
-const saveProduct = async (req, res) => {
-  try {
-    const { name, brand, description, price, originalPrice, stockCount, category } = req.body;
 
-    const thumbnail = req.files['thumbnail'] ? req.files['thumbnail'][0].filename : null;
-    const images = req.files['images'] ? req.files['images'].map(file => file.filename).join(",") : "";
-
-    const product = await Product.create({
-      name, brand, description, price, originalPrice, stockCount, category, thumbnail, images
-    });
-
-    return res.status(201).json({ success: true, product });
-  } catch (error) {
-    return res.status(500).json({ success: false, error: error.message });
-  }
-};
 
 // 2. STORY: User sees images clearly & Page displays full description
 const getProductDetails = async (req, res) => {
@@ -170,7 +154,7 @@ const addProduct = async (req, res) => {
   try {
     const { name, category, description, price, oldPrice, stock, ingredients, howToUse } = req.body;
 
-    if (!name || !description || !price || !stock || !req.files?.thumbnail) {
+    if (!name || !description || !price || !stock || req.files ||!req.files?.thumbnail || req.files.thumbnail.length === 0) {
       return res.status(400).json({ 
         success: false, 
         message: "Name, description, price, stock, and thumbnail are required" 
@@ -241,7 +225,7 @@ const updateProduct = async (req, res) => {
 };
 
 module.exports = {
-    saveProduct,
+    // saveProduct,
     getProductDetails,
     getRelatedProducts,
     getAllProducts,

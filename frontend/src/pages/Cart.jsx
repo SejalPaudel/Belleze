@@ -1,34 +1,42 @@
+import { useEffect } from "react";
 import { useState } from "react";
 import { useNavigate } from "react-router-dom"; // 1. Import useNavigate
+import { updateCartQuantity } from "../services/api";
 
 export default function Cart() {
   const navigate = useNavigate(); // 2. Initialize the navigate function
 
-  const [cartItems, setCartItems] = useState([
-    {
-      id: 1,
-      name: "Glow Radiance Face Serum",
-      price: 2999,
-      quantity: 2,
-      image: "https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9",
-    },
-    {
-      id: 2,
-      name: "Matte Finish Lipstick",
-      price: 1599,
-      quantity: 1,
-      image: "https://images.unsplash.com/photo-1585386959984-a4155224a1ad",
-    },
-  ]);
+  const [cartItems, setCartItems] = useState([]);
 
-  const updateQty = (id, change) => {
-    setCartItems((items) =>
-      items.map((item) =>
-        item.id === id
-          ? { ...item, quantity: Math.max(1, item.quantity + change) }
-          : item
-      )
-    );
+  useEffect(() => {
+    const loadCart = async () => {
+      try {
+        const res = await fetchCart();
+        setCartItems(res.data.cartItems);
+      } catch (error) {
+        console.error("Error fetching cart items:", error);
+      }
+    }
+    loadCart();
+  }, []);
+
+  const updateQty = async (id, change) => {
+    const item = cartItems.find((i) => i.id === id);
+    if (!item) return;
+
+    const newQty = Math.max(1, item.quantity + change);
+
+    try {
+      await updateCartQuantity(item.productId, newQty);
+
+      setCartItems((items) =>
+        items.map((i) =>
+          i.id === id ? { ...i, quantity: newQty } : i
+       )
+      );
+    } catch (error) {
+      console.error("Failed to update cart quantity:", error);
+    }
   };
 
   const totalPrice = cartItems.reduce(

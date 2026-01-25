@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { getUser } from "../../protected/Auth";
+import { logout } from "../../services/auth";
 
 const HeaderProfile = () => {
   const [user, setUser] = useState(null);
@@ -61,12 +62,8 @@ const HeaderProfile = () => {
         </Link>
 
         <button
-          onClick={() => {
-            localStorage.removeItem("token"); // log out
-            window.location.href = "/login";
-          }}
-          className="w-full text-left px-4 py-2 text-red-500 hover:bg-gray-100"
-        >
+          onClick={logout}
+          className="w-full text-left px-4 py-2 text-red-500 hover:bg-gray-100">
           Logout
         </button>
       </div>

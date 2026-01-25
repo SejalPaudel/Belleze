@@ -54,7 +54,7 @@ const User = sequelize.define(
       type: DataTypes.STRING,
       allowNull: true,
     },
-    
+
     dob: {
       type: DataTypes.DATEONLY,
     },

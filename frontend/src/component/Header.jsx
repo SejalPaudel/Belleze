@@ -2,10 +2,6 @@ import React from 'react';
 import { Link } from "react-router-dom";
 import { 
   FaSearch, 
-  FaShoppingBag, 
-  FaUser, 
-  FaSignInAlt,
-  FaBell 
 } from "react-icons/fa";
 import HeaderProfile from './dashboard/HeaderProfile';
 
