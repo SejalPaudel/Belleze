@@ -66,17 +66,31 @@ const Addproduct = () => {
       return;
     }
 
+    
+
     try {
       const data = new FormData();
-      Object.entries(formData).forEach(([key, value]) => {
-        if (key === "images") {
-          value.forEach((img) => data.append("images", img));
-        } else if (key === "thumbnail") {
-          data.append("thumbnail", value);
-        } else {
-          data.append(key, value);
-        }
-      });
+      data.append("thumbnail", thumbnail);
+      formData.images.forEach((img) => data.append("images", img));
+
+     // append other fields
+      data.append("name", name);
+      data.append("category", category);
+      data.append("description", description);
+      data.append("price", price);
+      data.append("oldPrice", formData.oldPrice);
+      data.append("stock", stock);
+      data.append("ingredients", formData.ingredients);
+      data.append("howToUse", formData.howToUse);
+      // Object.entries(formData).forEach(([key, value]) => {
+      //   if (key === "images") {
+      //     value.forEach((img) => data.append("images", img));
+      //   } else if (key === "thumbnail") {
+      //     data.append("thumbnail", value);
+      //   } else {
+      //     data.append(key, value);
+      //   }
+      // });
 
       const response = await addProductApi(data);
 
