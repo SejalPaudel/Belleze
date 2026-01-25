@@ -20,12 +20,6 @@ const AddReview = () => {
         </div>
         <h2 className="text-3xl font-bold text-pink-950">Review Submitted!</h2>
         <p className="text-pink-600 mt-2">Thank you for sharing your glow with the Belleze community.</p>
-        <button 
-          onClick={() => setIsSubmitted(false)}
-          className="mt-8 text-pink-700 font-bold hover:underline"
-        >
-          Write another review
-        </button>
       </div>
     );
   }
@@ -83,19 +77,6 @@ const AddReview = () => {
               className="w-full p-5 bg-pink-50/30 border border-pink-100 rounded-3xl focus:ring-2 focus:ring-pink-300 focus:bg-white outline-none transition-all placeholder-pink-300 text-pink-950 shadow-inner"
               placeholder="How does the product feel on your skin? What results did you notice?"
             ></textarea>
-          </div>
-
-          <div className="flex items-center gap-4 p-4 border-2 border-dashed border-pink-100 rounded-3xl bg-pink-50/20 hover:bg-pink-50 transition cursor-pointer group">
-            <div className="bg-white p-3 rounded-2xl shadow-sm group-hover:bg-pink-500 group-hover:text-white transition-colors">
-              <svg xmlns="http://www.w3.org/2000/svg" className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z" />
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 13a3 3 0 11-6 0 3 3 0 016 0z" />
-              </svg>
-            </div>
-            <div>
-              <p className="text-sm font-bold text-pink-900">Add Photos</p>
-              <p className="text-xs text-pink-400">Share your before & after</p>
-            </div>
           </div>
 
           <button

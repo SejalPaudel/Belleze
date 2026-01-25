@@ -11,6 +11,8 @@ import {Toaster} from 'react-hot-toast'
 import Header from './component/Header';
 import SearchPage from './pages/SearchPage';
 import AddReview from './pages/AddReview';
+import ViewOrders from './pages/ViewOrders';
+import PlaceOrder from './pages/placeOrder';
 
 function App() {
   
@@ -24,12 +26,14 @@ function App() {
         <Route path="/login" element={<Login/>} />
         <Route path="/register" element={<Register/>} />
         <Route path="/productdetails" element={<ProductViewDetails/>} />
-        <Route path="/viewcategories" element={<ViewCategories/>} />
+        <Route path="/shop" element={<ViewCategories/>} />
         <Route path="/changepassword" element={<ChangePassword/>} />
         <Route path="/viewcart" element={<Cart/>} />
         <Route path="/shippingdetails" element={<EnterShippingDetails/>} />
         <Route path="/search" element={<SearchPage/>} />
         <Route path="/addreview" element={<AddReview/>} />
+        <Route path="/vieworders" element={<ViewOrders/>} />
+        <Route path="/placeorders" element={<PlaceOrder/>} />
       </Routes>
     </Router>
   )
