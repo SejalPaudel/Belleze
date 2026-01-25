@@ -8,7 +8,7 @@ import ViewCategories from './pages/ViewCategories';
 import ChangePassword from './pages/ChangePassword';
 import Cart from './pages/Cart';
 import EnterShippingDetails from './pages/EnterShippingDetails';
-import {Toaster} from 'react-hot-toast'
+
 
 import Header from './component/Header';
 import SearchPage from './pages/SearchPage';

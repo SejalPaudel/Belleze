@@ -41,4 +41,6 @@ export const saveShippingApi = (data) => Api.post(`/api/shipping/saveShipping`, 
 export const getAllShippingApi =() => Api.get(`/api/shipping/getAllShipping`, config);
 export const changePasswordApi = (data) => Api.put('/api/user/change-password', data, authConfig());
 
+export const getProductByIdApi = (id) => Api.get(`/api/product/getProductById/${id}`)
+
 

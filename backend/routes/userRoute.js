@@ -10,7 +10,7 @@ express.post("/register", registerUser)
 express.get("/profile",protect,getUserProfile);
 express.put("/profile",protect, updateUserProfile);
 
-express.get("/me", authGuard, getMe)
+// express.get("/me", authGuard, getMe)
 express.post("/change-password", changePassword);
 
 
