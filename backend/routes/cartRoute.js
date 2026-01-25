@@ -1,11 +1,9 @@
-const { addToCart, getCartByUser } = require("../controllers/cartController");
+const {getCartByUser } = require("../controllers/cartController");
+const authGuard = require("../helpers/authguard");
 
 const express = require("express").Router();
 
-// Route to add an item to the cart
-express.post("/add", addToCart);
-
 // Route to get all cart items for a specific user
-express.get("/get/:userId", getCartByUser);
+express.get("/getCart",authGuard, getCartByUser,);
 
 module.exports = express;

@@ -1,26 +1,6 @@
 const Product = require("../models/productModel");
 const { Op } = require("sequelize"); 
 
-
-// 1. STORY: Add-to-cart & Stock Management (Save/Admin side)
-const saveProduct = async (req, res) => {
-  try {
-    const { name, brand, description, price, originalPrice, stockCount, category } = req.body;
-
-    const thumbnail = req.files['thumbnail'] ? req.files['thumbnail'][0].filename : null;
-    const images = req.files['images'] ? req.files['images'].map(file => file.filename).join(",") : "";
-
-    const product = await Product.create({
-      name, brand, description, price, originalPrice, stockCount, category, thumbnail, images
-    });
-
-    return res.status(201).json({ success: true, product });
-  } catch (error) {
-    return res.status(500).json({ success: false, error: error.message });
-  }
-};
-
-// 2. STORY: User sees images clearly & Page displays full description
 const getProductDetails = async (req, res) => {
   try {
     const { id } = req.params;
@@ -32,8 +12,7 @@ const getProductDetails = async (req, res) => {
 
     const product = entry.toJSON();
     const baseUrl = "http://localhost:5000/uploads/";
-    
-    // Formatting for the "User sees images clearly" story
+  
     product.thumbnail = `${baseUrl}${product.thumbnail}`;
     product.gallery = product.images 
       ? product.images.split(",").map(img => `${baseUrl}${img}`) 
@@ -49,7 +28,7 @@ const getProductDetails = async (req, res) => {
   }
 };
 
-// 3. STORY: Related products may be shown
+// Related products may be shown
 const getRelatedProducts = async (req, res) => {
   try {
     const { currentProductId, category } = req.query;
@@ -57,9 +36,9 @@ const getRelatedProducts = async (req, res) => {
     const related = await Product.findAll({
       where: {
         category: category,
-        id: { [Op.ne]: currentProductId } // Story logic: Don't show the same product
+        id: { [Op.ne]: currentProductId }
       },
-      limit: 4 // Story logic: Show a small selection
+      limit: 4 
     });
 
     const baseUrl = "http://localhost:5000/uploads/";
@@ -76,6 +55,38 @@ const getRelatedProducts = async (req, res) => {
     });
   } catch (error) {
     return res.status(500).json({ success: false, error: error.message });
+  }
+};
+
+const getProducts = async (req, res) => {
+  try {
+    const entries = await Product.findAll({
+      order: [["createdAt", "DESC"]], // Show newest products first
+    });
+
+    const baseUrl = "http://localhost:5000/uploads/";
+
+    // Mapping the data to ensure the frontend gets clean image URLs
+    const products = entries.map((entry) => {
+      const p = entry.toJSON();
+      return {
+        ...p,
+        thumbnail: p.thumbnail ? `${baseUrl}${p.thumbnail}` : null,
+        gallery: p.images ? p.images.split(",").map(img => `${baseUrl}${img}`) : []
+      };
+    });
+
+    return res.status(200).json({
+      success: true,
+      count: products.length,
+      products: products,
+    });
+  } catch (error) {
+    return res.status(500).json({
+      success: false,
+      message: "Failed to fetch products",
+      error: error.message,
+    });
   }
 };
 
@@ -128,9 +139,9 @@ const getCategories =async (req, res) => {
 
 
 module.exports = {
-    saveProduct,
     getProductDetails,
     getRelatedProducts,
+    getProducts,
     getAllProducts,
     getCategories
  

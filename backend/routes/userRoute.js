@@ -8,7 +8,7 @@ express.post("/login", loginUser)
 
 // const authGuard = require('../helpers/authGuard'); 
 
-express.post("/change-password", changePassword);
+express.post("/changepassword", changePassword);
 
 
 module.exports = express;

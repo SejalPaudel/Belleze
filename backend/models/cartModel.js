@@ -1,5 +1,6 @@
 const { DataTypes } = require("sequelize");
 const { sequelize } = require("../database/database");
+const Product = require("./productModel");
 
 const Cart = sequelize.define(
   "Cart",
@@ -9,11 +10,11 @@ const Cart = sequelize.define(
       autoIncrement: true,
       primaryKey: true,
     },
-    userId: {
+    user_id: {
       type: DataTypes.INTEGER,
       allowNull: false,
     },
-    productId: {
+    product_id: {
       type: DataTypes.INTEGER,
       allowNull: false,
     },
@@ -25,8 +26,10 @@ const Cart = sequelize.define(
   },
   {
     tableName: "cart_details",
-    timestamps: true, // Adds createdAt and updatedAt automatically
+    timestamps: true, 
   }
 );
+
+Cart.belongsTo(Product, { foreignKey: 'product_id' });
 
 module.exports = Cart;
