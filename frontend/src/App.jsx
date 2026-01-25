@@ -28,11 +28,11 @@ function App() {
         <Route path="/productdetails" element={<ProductViewDetails/>} />
         <Route path="/shop" element={<ViewCategories/>} />
         <Route path="/changepassword" element={<ChangePassword/>} />
-        <Route path="/viewcart" element={<Cart/>} />
-        <Route path="/shippingdetails" element={<EnterShippingDetails/>} />
+        <Route path="/cart" element={<Cart/>} />
+        <Route path="/shipping" element={<EnterShippingDetails/>} />
         <Route path="/search" element={<SearchPage/>} />
         <Route path="/addreview" element={<AddReview/>} />
-        <Route path="/vieworders" element={<ViewOrders/>} />
+        <Route path="/orders" element={<ViewOrders/>} />
         <Route path="/placeorders" element={<PlaceOrder/>} />
       </Routes>
     </Router>
