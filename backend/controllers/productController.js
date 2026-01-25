@@ -180,9 +180,12 @@ const deleteProduct = async (req, res) => {
 
 const addProduct = async (req, res) => {
   try {
+    console.log("req.user", req.user)
+    console.log("req.body", req.body)
+    console.log("req.files", req.files)
     const { name, category, description, price, oldPrice, stock, ingredients, howToUse } = req.body;
 
-    if (!name || !description || !price || !stock || !req.files?.thumbnail) {
+    if (!name || !description || !price || !stock ) {
       return res.status(400).json({ 
         success: false, 
         message: "Name, description, price, stock, and thumbnail are required" 

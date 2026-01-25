@@ -16,9 +16,10 @@ const Api=axios.create({
     }
 });
 
-const authConfig = () => ({
+const authConfig = (extraHeaders = {}) => ({
   headers: {
     Authorization: `Bearer ${localStorage.getItem("token") || ""}`,
+    ...extraHeaders,
   },
 });
 
