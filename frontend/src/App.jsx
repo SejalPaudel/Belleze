@@ -8,6 +8,8 @@ import ViewCategories from './pages/ViewCategories';
 import ChangePassword from './pages/ChangePassword';
 import Cart from './pages/Cart';
 import EnterShippingDetails from './pages/EnterShippingDetails';
+
+
 import Header from './component/Header';
 import SearchPage from './pages/SearchPage';
 import EditProfile from './pages/EditProfile';
@@ -16,7 +18,7 @@ import Profile from './pages/Profile';
 import ProtectedRoute from "./protected/ProtectedRoute";
 import Addproduct from './pages/Addproduct';
 import AdminDashboard from "./pages/AdminDashboard";
-
+import Footer from './component/Footer';
 function App() {
 
 return (
@@ -24,7 +26,8 @@ return (
       <Toaster/>
       <Header/>
       <Routes>
-        <Route path="/" element={<Dashboard/>} />
+        <Route path="/" element={<Dashboard/>}/>
+        <Route path="/userdash" element={<ProtectedRoute allowedRoles={["user"]} element={<Dashboard/>} />}/>
         <Route path="/login" element={<Login/>} />
         <Route path="/register" element={<Register/>} />
         <Route path="/search" element={<SearchPage/>} />
@@ -38,6 +41,7 @@ return (
         <Route path="/addproduct" element={<ProtectedRoute allowedRoles={["admin"]} element={<Addproduct />} />}/>
        <Route path="/admindash" element={<AdminDashboard />} />
       </Routes>
+      <Footer />
     </Router>
   )
 }

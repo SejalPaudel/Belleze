@@ -1,4 +1,5 @@
 import axios from 'axios';
+
 const ApiFormData = axios.create({
     baseURL: import.meta.env.VITE_API_BASE_URL,
     withCredentials:true,
@@ -34,3 +35,13 @@ export const searchProducts = (keyword) => Api.get(`/api/product/search?keyword=
 export const getProfileApi = () => Api.get("/api/user/profile", authConfig());
 export const updateProfileApi = (data) => Api.put("/api/user/profile", data, authConfig());
 
+export const updateCartQuantity = (productId, quantity ) => Api.put(`/api/cart/updateCart/${productId}`, { quantity }, authConfig());
+export const addToCartApi = (data) => Api.post("/api/cart/add", data, authConfig());
+export const getCartByUserApi = (userId) => Api.get(`/api/cart/get/${userId}`, authConfig());
+export const clearCartApi = () => Api.delete("/api/cart/clearcart", authConfig());
+
+export const deleteProductApi = (id) => Api.delete(`/api/product/deleteproduct/${id}`, authConfig())
+
+export const saveShippingApi = (data) => Api.post(`/api/shipping/saveShipping`, data, authConfig());
+export const getAllShippingApi =() => Api.get(`/api/shipping/getAllShipping`, config);
+export const changePasswordApi = (data) => Api.put('/api/user/change-password', data, authConfig());

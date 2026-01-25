@@ -1,5 +1,6 @@
 import { Navigate } from "react-router-dom";
-import { getUserRole } from "./Auth";
+import { getUserRole} from "./Auth";
+
  
 const ProtectedRoute = ({ element, allowedRoles }) => {
   const role = getUserRole();

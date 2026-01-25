@@ -33,11 +33,6 @@ const Register = () => {
       return false;
     }
 
-    if (!/\S+@\S+\.\S+/.test(formData.email)) {
-      toast.error("Invalid email format");
-      return false;
-    }
-
     if (!formData.password) {
       toast.error("Password is required");
       return false;
