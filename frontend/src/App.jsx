@@ -13,6 +13,7 @@ import SearchPage from './pages/SearchPage';
 import AddReview from './pages/AddReview';
 import ViewOrders from './pages/ViewOrders';
 import PlaceOrder from './pages/placeOrder';
+import ViewAllUsers from './pages/ViewAllUsers';
 
 function App() {
   
@@ -27,13 +28,15 @@ function App() {
         <Route path="/register" element={<Register/>} />
         <Route path="/productdetails" element={<ProductViewDetails/>} />
         <Route path="/shop" element={<ViewCategories/>} />
-        <Route path="/changepassword" element={<ChangePassword/>} />
+        <Route path="/changepassword" element={<ProtectedRoute allowedRoles={["user","admin"]}element={<ChangePassword/>} />} />
         <Route path="/cart" element={<Cart/>} />
         <Route path="/shipping" element={<EnterShippingDetails/>} />
         <Route path="/search" element={<SearchPage/>} />
         <Route path="/addreview" element={<AddReview/>} />
         <Route path="/orders" element={<ViewOrders/>} />
         <Route path="/placeorders" element={<PlaceOrder/>} />
+        <Route path="/viewallusers" element={<ViewAllUsers/>} />
+
       </Routes>
     </Router>
   )

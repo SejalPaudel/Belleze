@@ -26,43 +26,24 @@ export default function ChangePassword() {
 
     setLoading(true);
 
-    try {
-      
-      const storedUserId = localStorage.getItem("userId");
-
-      if (!storedUserId) {
-        setLoading(false);
-        return setStatus({ type: "error", message: "User session not found. Please log in again." });
-      }
-
-      // 3. API Call
-      const response = await fetch("http://localhost:5000/api/user/change-password", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-         
-        },
-        body: JSON.stringify({
-          userId: storedUserId,
-          currentPassword: formData.currentPassword,
-          newPassword: formData.newPassword
-        }),
+   try {
+      // 2️⃣ Call backend API (JWT auth handled automatically)
+      const response = await changePasswordApi({
+        currentPassword: formData.currentPassword,
+        newPassword: formData.newPassword,
       });
 
-      const data = await response.json();
-
-      if (response.ok) {
-        setStatus({ type: "success", message: data.message });
-        setFormData({ currentPassword: "", newPassword: "", confirmPassword: "" });
-      } else {
-        setStatus({ type: "error", message: data.message });
-      }
+      // 3️⃣ Success
+      setStatus({ type: "success", message: response.data.message });
+      setFormData({ currentPassword: "", newPassword: "", confirmPassword: "" });
     } catch (err) {
-      setStatus({ type: "error", message: "Server connection failed." });
+      // 4️⃣ Error handling
+      const errorMessage = err.response?.data?.message || "Server connection failed.";
+      setStatus({ type: "error", message: errorMessage });
     } finally {
       setLoading(false);
     }
-  };
+  }
 
   return (
     <div className="min-h-screen bg-pink-50 flex items-center justify-center p-6">

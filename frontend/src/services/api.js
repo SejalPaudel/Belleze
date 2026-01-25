@@ -14,17 +14,17 @@ const Api = axios.create({
     "Content-Type": "application/json"
   }
 });//for plane json
-const config ={
+const authConfig ={
     headers: {
         "authorization" : `Bearer ${localStorage.getItem("token")}`
     }
 }
 
-export const saveShippingApi = (data) => Api.post(`/api/shipping/saveShipping`, data, config);
-export const getAllShippingApi =() => Api.get(`/api/shipping/getAllShipping`, config);
-export const changePasswordApi = (data) => Api.put('/api/user/change-password', data,config);
-export const placeOrderApi = (data) => Api.post("/api/orders/place", data, config);
-export const getOrdersApi = (userId) => Api.get(`/api/orders/get_all?user_id=${userId}`, config);
+export const saveShippingApi = (data) => Api.post(`/api/shipping/saveShipping`, data, authConfig());
+export const getAllShippingApi =() => Api.get(`/api/shipping/getAllShipping`, authConfig());
+export const changePasswordApi = (data) => Api.put('/api/user/changepassword', data,authConfig());
+export const placeOrderApi = (data) => Api.post("/api/orders/place", data, authConfig());
+export const getOrdersApi = (userId) => Api.get(`/api/orders/get_all?user_id=${userId}`, authConfig());
 
 export const createUserApi = (data) => ApiFormData.post("/api/user/register",data);
 export const loginUser = (data) => Api.post("/api/user/login", data);
