@@ -63,6 +63,7 @@ const getRelatedProducts = async (req, res) => {
 };
 
 
+
 //for dashboard
 const getAllProducts = async (req, res) => {
     try {
@@ -109,6 +110,16 @@ const getCategories =async (req, res) => {
   }
 }
 
+
+const getProducts = async (req, res) => {
+  try {
+    const products = await Product.findAll();
+    res.json(products);
+  } catch (error) {
+    res.status(500).json({ message: error.message });
+  }
+};
+
 const deleteProduct = async (req, res) => {
   try {
 
@@ -152,9 +163,12 @@ const deleteProduct = async (req, res) => {
 
 const addProduct = async (req, res) => {
   try {
+    console.log("req.user", req.user)
+    console.log("req.body", req.body)
+    console.log("req.files", req.files)
     const { name, category, description, price, oldPrice, stock, ingredients, howToUse } = req.body;
 
-    if (!name || !description || !price || !stock || req.files ||!req.files?.thumbnail || req.files.thumbnail.length === 0) {
+    if (!name || !description || !price || !stock ) {
       return res.status(400).json({ 
         success: false, 
         message: "Name, description, price, stock, and thumbnail are required" 
@@ -224,15 +238,27 @@ const updateProduct = async (req, res) => {
   }
 };
 
+const getProductById = async (req, res) => {
+  try {
+    const product = await Product.findByPk(req.params.id);
+
+    if (!product) {
+      return res.status(404).json({ message: "Product not found" });
+    }
+
+    res.json(product);
+  } catch (error) {
+    res.status(500).json({ message: "Server Error" });
+  }
+};
 module.exports = {
-    // saveProduct,
     getProductDetails,
     getRelatedProducts,
     getAllProducts,
     getCategories,
-    deleteProduct,
+    getProducts,
     addProduct,
-    updateProduct
-
- 
+    deleteProduct,
+    updateProduct,
+    getProductById
 };

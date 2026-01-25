@@ -1,10 +1,9 @@
 
-const { addProduct, getAllProducts,updateProduct, getProductDetails, getRelatedProducts, getCategories, deleteProduct } = require("../controllers/productController");
+const { addProduct, getAllProducts,updateProduct, getProductDetails, getRelatedProducts, getCategories, deleteProduct, getProductById } = require("../controllers/productController");
 const { searchProducts } = require("../controllers/searchController");
 
 
 const express = require("express").Router();
-
 const uploadProductImages = require("../helpers/multer");
 const isAdmin = require("../helpers/isAdmin");
 const authGuard = require("../helpers/authGuard");
@@ -21,7 +20,6 @@ express.get("/getallproducts", getAllProducts)
 express.get("/getcategories", getCategories)
 
 express.put("/updateProduct/:id",authGuard,isAdmin,uploadProductImages,updateProduct);
-
+express.get("/getProductById/:id", getProductById);
 express.delete("/deleteproduct/:id",authGuard, deleteProduct)
-
 module.exports = express;

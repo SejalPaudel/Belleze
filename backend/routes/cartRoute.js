@@ -1,4 +1,4 @@
-const { addToCart, getCartByUser, updateCartQuantity, clearCart } = require("../controllers/cartController");
+const { addToCart, getCartByUser, viewCart, updateCartQuantity, clearCart } = require("../controllers/cartController");
 const authGuard = require("../helpers/authGuard");
 
 const express = require("express").Router();
@@ -8,6 +8,8 @@ express.post("/add", addToCart);
 
 // Route to get all cart items for a specific user
 express.get("/get/:userId", getCartByUser);
+
+express.get("/", viewCart);
 
 express.put("/updatecart/:productId",authGuard, updateCartQuantity);
 express.delete("/clearcart",authGuard, clearCart);

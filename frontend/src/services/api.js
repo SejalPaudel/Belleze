@@ -16,9 +16,10 @@ const Api=axios.create({
     }
 });
 
-const authConfig = () => ({
+const authConfig = (extraHeaders = {}) => ({
   headers: {
     Authorization: `Bearer ${localStorage.getItem("token") || ""}`,
+    ...extraHeaders,
   },
 });
 
@@ -44,6 +45,9 @@ export const deleteProductApi = (id) => Api.delete(`/api/product/deleteproduct/$
 export const saveShippingApi = (data) => Api.post(`/api/shipping/saveShipping`, data, authConfig());
 export const getAllShippingApi =() => Api.get(`/api/shipping/getAllShipping`, config);
 export const changePasswordApi = (data) => Api.put('/api/user/change-password', data, authConfig());
+
+export const getProductByIdApi = (id) => Api.get(`/api/product/getProductById/${id}`)
+
 
 //Wishlist APIs
 export const addToWishListApi = (data) => Api.post("/api/wishlist/addwishlist", data, authConfig());
