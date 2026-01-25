@@ -44,3 +44,9 @@ export const deleteProductApi = (id) => Api.delete(`/api/product/deleteproduct/$
 export const saveShippingApi = (data) => Api.post(`/api/shipping/saveShipping`, data, authConfig());
 export const getAllShippingApi =() => Api.get(`/api/shipping/getAllShipping`, config);
 export const changePasswordApi = (data) => Api.put('/api/user/change-password', data, authConfig());
+
+//Wishlist APIs
+export const addToWishListApi = (data) => Api.post("/api/wishlist/addwishlist", data, authConfig());
+export const getWishListApi = () => Api.get("/api/wishlist/getwishlist", authConfig());
+export const removeFromWishListApi = (productId) => Api.delete(`/api/wishlist/removewishlist/${productId}`, authConfig());
+export const moveToCartApi = (productId) => Api.post(`/api/wishlist/movetocart/${productId}`, {}, authConfig());
