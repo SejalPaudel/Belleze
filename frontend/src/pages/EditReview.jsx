@@ -12,7 +12,6 @@ const EditReview = () => {
   const [error, setError] = useState("");
   const [success, setSuccess] = useState("");
 
-  // Fetch existing review (prefill form)
   useEffect(() => {
     const fetchReview = async () => {
       try {
@@ -35,7 +34,6 @@ const EditReview = () => {
     fetchReview();
   }, [reviewId]);
 
-  // Submit edited review
   const handleSubmit = async (e) => {
     e.preventDefault();
     setError("");
@@ -73,9 +71,9 @@ const EditReview = () => {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gray-100 px-4">
-      <div className="w-full max-w-md bg-white rounded-lg shadow-md p-6">
-        <h2 className="text-2xl font-semibold mb-4 text-center">
+    <div className="min-h-screen flex items-center justify-center bg-white px-4">
+      <div className="w-full max-w-md bg-white rounded-lg shadow-md p-6 border">
+        <h2 className="text-2xl font-semibold mb-4 text-center text-gray-800">
           Edit Your Review
         </h2>
 
@@ -100,7 +98,7 @@ const EditReview = () => {
             <select
               value={rating}
               onChange={(e) => setRating(Number(e.target.value))}
-              className="w-full border rounded px-3 py-2 focus:outline-none focus:ring focus:ring-blue-200"
+              className="w-full border rounded px-3 py-2 focus:outline-none focus:ring focus:ring-pink-200"
             >
               {[1, 2, 3, 4, 5].map((num) => (
                 <option key={num} value={num}>
@@ -119,7 +117,7 @@ const EditReview = () => {
               rows="4"
               value={comment}
               onChange={(e) => setComment(e.target.value)}
-              className="w-full border rounded px-3 py-2 focus:outline-none focus:ring focus:ring-blue-200"
+              className="w-full border rounded px-3 py-2 focus:outline-none focus:ring focus:ring-pink-200"
               placeholder="Update your review..."
             />
           </div>
@@ -129,7 +127,7 @@ const EditReview = () => {
             <button
               type="submit"
               disabled={loading}
-              className="w-full bg-blue-600 text-white py-2 rounded hover:bg-blue-700 transition disabled:opacity-50"
+              className="w-full bg-pink-500 text-white py-2 rounded hover:bg-pink-600 transition disabled:opacity-50"
             >
               {loading ? "Saving..." : "Save Changes"}
             </button>
@@ -137,7 +135,7 @@ const EditReview = () => {
             <button
               type="button"
               onClick={() => navigate(-1)}
-              className="w-full bg-gray-300 text-gray-800 py-2 rounded hover:bg-gray-400 transition"
+              className="w-full bg-pink-100 text-pink-600 py-2 rounded hover:bg-pink-200 transition"
             >
               Cancel
             </button>
@@ -149,3 +147,4 @@ const EditReview = () => {
 };
 
 export default EditReview;
+
