@@ -130,9 +130,49 @@ const clearCart = async (req, res) => {
     }
 }
 
+const removeCartItem = async (req, res) => {
+  try {
+    const userId = req.user.id; 
+    const { productId } = req.params;
+
+    if (!productId) {
+      return res.status(400).json({
+        success: false,
+        message: "Product ID is required",
+      });
+    }
+
+    const cartItem = await Cart.findOne({
+      where: { user_id: userId, product_id: productId },
+    });
+
+    if (!cartItem) {
+      return res.status(200).json({
+        success: true,
+        message: "Item not found in cart",
+      });
+    }
+
+    await cartItem.destroy();
+
+    return res.status(200).json({
+      success: true,
+      message: "Item removed from cart successfully",
+    });
+
+  } catch (error) {
+    console.error("Remove cart item error:", error);
+    return res.status(500).json({
+      success: false,
+      message: "Internal server error while removing cart item",
+    });
+  }
+};
+
 module.exports = {
     addToCart,
     getCartByUser,
     updateCartQuantity,
-    clearCart
+    clearCart,
+    removeCartItem,
 };
