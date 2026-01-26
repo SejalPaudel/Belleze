@@ -101,7 +101,57 @@ const deleteReview = async (req, res) => {
     }
 };
 
+// GET review by ID (for edit prefill)
+const getReviewById = async (req, res) => {
+  try {
+    const review = await Review.findByPk(req.params.id);
+
+    if (!review) {
+      return res.status(404).json({ message: "Review not found" });
+    }
+
+    // Only owner can edit
+    if (review.userId !== req.user.id) {
+      return res.status(403).json({ message: "Access denied" });
+    }
+
+    res.json(review);
+  } catch (error) {
+    res.status(500).json({ message: "Server error" });
+  }
+};
+
+// UPDATE review
+const updateReview = async (req, res) => {
+  const { rating, comment } = req.body;
+
+  try {
+    const review = await Review.findByPk(req.params.id);
+
+    if (!review) {
+      return res.status(404).json({ message: "Review not found" });
+    }
+
+    if (review.userId !== req.user.id) {
+      return res.status(403).json({ message: "Access denied" });
+    }
+
+    review.rating = rating;
+    review.comment = comment;
+    await review.save();
+
+    res.json({ message: "Review updated successfully" });
+  } catch (error) {
+    res.status(500).json({ message: "Update failed" });
+  }
+};
+
+
+
 module.exports = {
     createReview,
-    deleteReview
+    deleteReview,
+    getReviewById,
+    updateReview
+    
 };
