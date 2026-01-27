@@ -2,6 +2,7 @@ const express = require("express");
 const app = express();
 const { sequelize, connectDB } = require("./database/database")
 
+require("./models/relationModel")
 const cors= require("cors")
 app.use(cors({
     origin: "http://localhost:5173",
@@ -18,6 +19,8 @@ app.use("/api/product", require('./routes/productRoute'));
 app.use("/api/shipping", require('./routes/shippingRoute'));
 
 app.use("/api/cart", require('./routes/cartRoute'));
+app.use("/api/wishlist", require('./routes/wishlistRoute'));
+app.use("/api/review", require('./routes/reviewRoute'));
 
 app.use("/api/quiz", require('./routes/quizRoute'));
 

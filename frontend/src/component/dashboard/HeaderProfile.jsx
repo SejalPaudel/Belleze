@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { getUser } from "../../protected/Auth";
+import { logout } from "../../services/auth";
 
 const HeaderProfile = () => {
   const [user, setUser] = useState(null);
@@ -27,7 +28,7 @@ const HeaderProfile = () => {
       {/* Dropdown menu */}
       <div
         className="absolute right-0 mt-2 w-48 bg-white border rounded-lg shadow-lg opacity-0 invisible
-                   group-hover:opacity-100 group-hover:visible transition"
+                   group-hover:opacity-100 group-hover:visible transition z-50"
       >
         <Link
           to="/profile"
@@ -48,7 +49,7 @@ const HeaderProfile = () => {
           Orders
         </Link>
         <Link
-          to="/cart"
+          to="/viewcart"
           className="block px-4 py-2 hover:bg-gray-100"
         >
           Cart
@@ -61,12 +62,8 @@ const HeaderProfile = () => {
         </Link>
 
         <button
-          onClick={() => {
-            localStorage.removeItem("token"); // log out
-            window.location.href = "/login";
-          }}
-          className="w-full text-left px-4 py-2 text-red-500 hover:bg-gray-100"
-        >
+          onClick={logout}
+          className="w-full text-left px-4 py-2 text-red-500 hover:bg-gray-100">
           Logout
         </button>
       </div>

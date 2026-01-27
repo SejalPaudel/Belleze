@@ -1,5 +1,6 @@
 const { DataTypes } = require("sequelize");
 const { sequelize } = require("../database/database");
+const Cart = require("./cartModel");
 
 const User = sequelize.define(
   "User",
@@ -54,7 +55,7 @@ const User = sequelize.define(
       type: DataTypes.STRING,
       allowNull: true,
     },
-    
+
     dob: {
       type: DataTypes.DATEONLY,
     },
@@ -67,5 +68,4 @@ const User = sequelize.define(
     timestamps: true,
   }
 );
-
 module.exports = User;

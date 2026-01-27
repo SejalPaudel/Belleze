@@ -2,6 +2,7 @@ import React, { useState, useEffect} from 'react';
 import { useNavigate } from "react-router-dom";
 import toast from "react-hot-toast";
 import { getProfileApi } from "../services/api";
+import HeaderCard from "../component/dashboard/HeaderCard"
 
 const Profile = () => {
   const navigate = useNavigate();
@@ -30,8 +31,13 @@ const Profile = () => {
 
   return (
     <div className="min-h-screen bg-gray-100 p-6">
-      <div className="max-w-6xl mx-auto space-y-6">
+      <div className="max-w-7xl mx-auto flex flex-col md:flex-row gap-6">
 
+        <div className='md:w-1/4'>
+          <HeaderCard/>
+        </div>
+        <div className='md:w-3/4 space-y-6'>
+  
         <div className="bg-gradient-to-r from-pink-400 to-purple-400 rounded-2xl p-8 text-white flex items-center gap-6">
           <div className="w-24 h-24 rounded-full overflow-hidden bg-white/30">
             <img
@@ -100,6 +106,7 @@ const Profile = () => {
           </div>
         </div>
       </div>
+    </div>
     </div>
   );
 };

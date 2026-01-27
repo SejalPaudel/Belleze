@@ -35,9 +35,14 @@ export const searchProducts = (keyword) => Api.get(`/api/product/search?keyword=
 export const getProfileApi = () => Api.get("/api/user/profile", authConfig());
 export const updateProfileApi = (data) => Api.put("/api/user/profile", data, authConfig());
 
-export const deleteProductApi = (id) => Api.delete(`/api/product/deleteproduct/${id}`)
+export const updateCartQuantity = (productId, quantity ) => Api.put(`/api/cart/updateCart/${productId}`, { quantity }, authConfig());
+export const addToCartApi = (data) => Api.post("/api/cart/add", data, authConfig());
+export const getCartByUserApi = (userId) => Api.get(`/api/cart/get/${userId}`, authConfig());
+export const clearCartApi = () => Api.delete("/api/cart/clearcart", authConfig());
 
-export const saveShippingApi = (data) => Api.post(`/api/shipping/saveShipping`, data, config);
+export const deleteProductApi = (id) => Api.delete(`/api/product/deleteproduct/${id}`, authConfig())
+
+export const saveShippingApi = (data) => Api.post(`/api/shipping/saveShipping`, data, authConfig());
 export const getAllShippingApi =() => Api.get(`/api/shipping/getAllShipping`, config);
 export const changePasswordApi = (data) => Api.put('/api/user/change-password', data, authConfig());
 
@@ -49,24 +54,25 @@ export const getQuizResultsApi = () => Api.get('/api/quiz/results', authConfig()
 export const deleteMyAccountApi = () =>
   Api.delete("/api/user/deleteuser", authConfig());
 
-
-
-
 export const sendForgotPasswordOtpApi = (data) =>
   Api.post("/api/user/forgotpassword/sendotp", data);
 
-
-
-
 export const verifyForgotPasswordOtpApi = (data) =>
   Api.post("/api/user/forgotpassword/verifyotp", data);
-
-
-
 
 export const resetPasswordApi = (data) =>
   Api.put("/api/user/forgotpassword/resetpassword", data);
 
 
+export const getProductDetailsApi = (id) => Api.get(`/api/product/productdetails/${id}`);
 
+export const getProductsByCategoryApi = (category) => {
+  if (!category) throw new Error("Category is required");
+  return Api.get(`/api/product/getproductsbycategory/${encodeURIComponent(category)}`);
+};
 
+//Wishlist APIs
+export const addToWishListApi = (data) => Api.post("/api/wishlist/addwishlist", data, authConfig());
+export const getWishListApi = () => Api.get("/api/wishlist/getwishlist", authConfig());
+export const removeFromWishListApi = (productId) => Api.delete(`/api/wishlist/removewishlist/${productId}`, authConfig());
+export const moveToCartApi = (productId) => Api.post(`/api/wishlist/movetocart/${productId}`, {}, authConfig());

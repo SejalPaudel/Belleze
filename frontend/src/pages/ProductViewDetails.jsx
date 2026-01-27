@@ -36,12 +36,12 @@ export default function ProductViewDetails() {
   return (
     <div className="min-h-screen w-full bg-pink-50 font-sans">
       <Toaster />
-      
+
       <div className="max-w-7xl mx-auto px-6 py-12">
-        
+
         {/* 1. MAIN PRODUCT SECTION */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 bg-white rounded-[2.5rem] shadow-xl p-8 md:p-12 border border-pink-100">
-          
+
           {/* LEFT – IMAGES */}
           <div className="space-y-5">
             <div className="overflow-hidden rounded-3xl bg-pink-50 aspect-square lg:aspect-auto lg:h-[600px]">
@@ -67,7 +67,7 @@ export default function ProductViewDetails() {
             </div>
 
             <h1 className="text-5xl font-bold text-pink-950 leading-tight">Glow Radiance <br/> Face Serum</h1>
-            
+
             <div className="flex items-baseline gap-4">
               <span className="text-4xl font-extrabold text-pink-700">$29.99</span>
               <span className="text-pink-300 line-through text-xl">$39.99</span>
