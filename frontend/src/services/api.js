@@ -43,4 +43,30 @@ export const changePasswordApi = (data) => Api.put('/api/user/change-password', 
 
 export const getProductByIdApi = (id) => Api.get(`/api/product/getProductById/${id}`)
 
+export const  submitQuizApi = (data) => Api.post('/api/quiz/submit', data, authConfig());
+export const getQuizResultsApi = () => Api.get('/api/quiz/results', authConfig());
+
+export const deleteMyAccountApi = () =>
+  Api.delete("/api/user/deleteuser", authConfig());
+
+
+
+
+export const sendForgotPasswordOtpApi = (data) =>
+  Api.post("/api/user/forgotpassword/sendotp", data);
+
+
+
+
+export const verifyForgotPasswordOtpApi = (data) =>
+  Api.post("/api/user/forgotpassword/verifyotp", data);
+
+
+
+
+export const resetPasswordApi = (data) =>
+  Api.put("/api/user/forgotpassword/resetpassword", data);
+
+
+
 

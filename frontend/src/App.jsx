@@ -15,11 +15,11 @@ import SearchPage from './pages/SearchPage';
 import EditProfile from './pages/EditProfile';
 import Profile from './pages/Profile';
 import ForgotPassword from './pages/ForgotPassword';
-import AddToCart from './pages/AddtoCart';
 import ProductSort from './pages/SortProducts';
 import SkinTypeQuiz from './pages/SkinQuiz';
 import EditReview from './pages/EditReview';
 import ViewProductList from './pages/ViewProductList';
+import DeleteAccount from './pages/DeleteAccount';
 
 import ProtectedRoute from "./protected/ProtectedRoute";
 import Addproduct from './pages/Addproduct';
@@ -49,11 +49,11 @@ return (
         <Route path="/addproduct" element={<ProtectedRoute allowedRoles={["admin"]} element={<Addproduct />} />}/>
         <Route path="/admindash" element={<AdminDashboard />} />
         <Route path="/forgotpassword" element={<ForgotPassword/>} />
-        <Route path="/addtocart" element={<AddToCart/>} />
         <Route path="/sortproducts" element={<ProductSort/>} />
         <Route path="/skinquiz" element={<SkinTypeQuiz/>} />
         <Route path="/editreview" element={<EditReview/>} />
         <Route path="/viewproductlist" element={<ViewProductList/>} />
+        <Route path="/deleteaccount" element={<DeleteAccount/>} />
       </Routes>
       <Footer />
     </Router>

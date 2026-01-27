@@ -14,6 +14,10 @@ const OTP = sequelize.define("OTP", {
     type: DataTypes.DATE,
     allowNull: false
   },
+  verified: {
+    type: DataTypes.BOOLEAN,
+    defaultValue: false
+  }
 });
 
 module.exports = OTP;

@@ -1,10 +1,13 @@
 import { useEffect, useState } from "react";
+import toast, { Toaster } from "react-hot-toast";
+import { resetPasswordApi, sendForgotPasswordOtpApi, verifyForgotPasswordOtpApi } from "../services/api";
+import { useNavigate } from "react-router-dom";
 
 export default function ForgotPassword() {
+  const navigate = useNavigate();
   const [step, setStep] = useState(1);
   const [email, setEmail] = useState("");
   const [otp, setOtp] = useState("");
-  const [serverOtp, setServerOtp] = useState("");
   const [timer, setTimer] = useState(0);
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
@@ -17,46 +20,60 @@ export default function ForgotPassword() {
     return () => clearInterval(interval);
   }, [timer]);
 
-  // Send OTP (Mock)
-  const sendOtp = () => {
-    if (!email) return setError("Email is required");
-    const otpCode = Math.floor(100000 + Math.random() * 900000).toString();
-    setServerOtp(otpCode);
-    setTimer(120);
+  // Send OTP
+  const handleSendOtp = async () => {
     setError("");
-    setStep(2);
-    console.log("OTP (Mock):", otpCode);
+    try {
+      await sendForgotPasswordOtpApi({ email: email.trim().toLowerCase() });
+      toast.success("OTP sent successfully!");
+      setStep(2);
+      setTimer(120);
+    } catch (err) {
+      const msg = err.response?.data?.message || "Failed to send OTP";
+      setError(msg);
+      toast.error(msg);
+    }
   };
 
   // Verify OTP
-  const verifyOtp = () => {
-    if (timer === 0) return setError("OTP expired");
-    if (otp !== serverOtp) return setError("Invalid OTP");
-    setError("");
-    setStep(3);
+  const handleVerifyOtp = async () => {
+    try {
+      await verifyForgotPasswordOtpApi({ email, otp });
+      toast.success("OTP verified!");
+      setStep(3);
+    } catch (err) {
+      const msg = err.response?.data?.message || "Invalid or expired OTP";
+      setError(msg);
+      toast.error(msg);
+    }
   };
 
   // Reset Password
-  const resetPassword = () => {
-    if (!password || !confirmPassword)
-      return setError("All fields are required");
-    if (password !== confirmPassword)
-      return setError("Passwords do not match");
-
+  const handleResetPassword = async () => {
     setError("");
-    setStep(4);
+    if (password !== confirmPassword) {
+      toast.error("Passwords do not match");
+      return;
+    }
+    try {
+      await resetPasswordApi({ email, password, confirmPassword });
+      toast.success("Password reset successful!");
+      setStep(4);
+      setTimeout(() => navigate("/login"), 2000);
+    } catch (err) {
+      const msg = err.response?.data?.message || "Reset failed";
+      setError(msg);
+      toast.error(msg);
+    }
   };
 
   return (
     <div className="min-h-screen flex items-center justify-center bg-gray-100">
+      <Toaster/>
       <div className="w-full max-w-md bg-white p-6 rounded-lg shadow">
-        <h2 className="text-2xl font-bold text-center mb-4">
-          Forgot Password
-        </h2>
+        <h2 className="text-2xl font-bold text-center mb-4">Forgot Password</h2>
 
-        {error && (
-          <p className="text-red-500 text-sm text-center mb-3">{error}</p>
-        )}
+        {error && <p className="text-red-500 text-sm text-center mb-3">{error}</p>}
 
         {/* Step 1 - Email */}
         {step === 1 && (
@@ -69,7 +86,7 @@ export default function ForgotPassword() {
               onChange={e => setEmail(e.target.value)}
             />
             <button
-              onClick={sendOtp}
+              onClick={handleSendOtp}
               className="w-full bg-blue-600 text-white py-2 rounded hover:bg-blue-700"
             >
               Send OTP
@@ -88,11 +105,9 @@ export default function ForgotPassword() {
               value={otp}
               onChange={e => setOtp(e.target.value)}
             />
-            <p className="text-sm text-gray-600 mb-4">
-              OTP expires in {timer}s
-            </p>
+            <p className="text-sm text-gray-600 mb-4">OTP expires in {timer}s</p>
             <button
-              onClick={verifyOtp}
+              onClick={handleVerifyOtp}
               className="w-full bg-green-600 text-white py-2 rounded hover:bg-green-700"
             >
               Verify OTP
@@ -118,7 +133,7 @@ export default function ForgotPassword() {
               onChange={e => setConfirmPassword(e.target.value)}
             />
             <button
-              onClick={resetPassword}
+              onClick={handleResetPassword}
               className="w-full bg-purple-600 text-white py-2 rounded hover:bg-purple-700"
             >
               Reset Password
@@ -132,13 +147,10 @@ export default function ForgotPassword() {
             <p className="text-green-600 font-semibold text-lg mb-2">
               Password Reset Successful 🎉
             </p>
-            <p className="text-gray-600 text-sm">
-              You can now log in with your new password.
-            </p>
+            <p className="text-gray-600 text-sm">You can now log in with your new password.</p>
           </div>
         )}
       </div>
     </div>
   );
 }
-
