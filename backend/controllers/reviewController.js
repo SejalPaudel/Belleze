@@ -101,57 +101,48 @@ const deleteReview = async (req, res) => {
     }
 };
 
-// GET review by ID (for edit prefill)
-const getReviewById = async (req, res) => {
+const getReviewsByProduct = async (req, res) => {
   try {
-    const review = await Review.findByPk(req.params.id);
+    const { productId } = req.params;
 
-    if (!review) {
-      return res.status(404).json({ message: "Review not found" });
+    if (!productId) {
+      return res.status(400).json({
+        success: false,
+        message: "Product ID is required",
+      });
     }
 
-    // Only owner can edit
-    if (review.userId !== req.user.id) {
-      return res.status(403).json({ message: "Access denied" });
+    const reviews = await Review.findAll({
+      where: { product_id: productId },
+      order: [["createdAt", "DESC"]],
+    });
+
+    if (reviews.length === 0) {
+      return res.status(200).json({
+        success: true,
+        message: "No reviews yet for this product",
+        reviews: [],
+      });
     }
 
-    res.json(review);
+    return res.status(200).json({
+      success: true,
+      reviews,
+    });
+
   } catch (error) {
-    res.status(500).json({ message: "Server error" });
+    console.error("Fetch reviews error:", error);
+    return res.status(500).json({
+      success: false,
+      message: "Error fetching reviews",
+    });
   }
 };
-
-// UPDATE review
-const updateReview = async (req, res) => {
-  const { rating, comment } = req.body;
-
-  try {
-    const review = await Review.findByPk(req.params.id);
-
-    if (!review) {
-      return res.status(404).json({ message: "Review not found" });
-    }
-
-    if (review.userId !== req.user.id) {
-      return res.status(403).json({ message: "Access denied" });
-    }
-
-    review.rating = rating;
-    review.comment = comment;
-    await review.save();
-
-    res.json({ message: "Review updated successfully" });
-  } catch (error) {
-    res.status(500).json({ message: "Update failed" });
-  }
-};
-
-
 
 module.exports = {
     createReview,
+    getReviewsByProduct,
     deleteReview,
-    getReviewById,
-    updateReview
+    
     
 };
