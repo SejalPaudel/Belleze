@@ -110,7 +110,6 @@ const getAllOrdersAdmin = async (req, res) => {
 
 
 
-const Order = require("../models/orderModel");
 
 const getOrderDetails = async (req, res) => {
   try {

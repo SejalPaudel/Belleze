@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useMemo } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { FaSearch, FaTimes, FaArrowLeft } from "react-icons/fa";
-import { searchProducts } from "../services/api"; 
+import { searchProducts } from "../services/api";
 import debounce from "lodash.debounce";
 
 const suggestedItems = ["Cleanser", "Hydrators", "Parsley Seed", "Face Mask"];
@@ -14,44 +14,43 @@ const SearchPage = () => {
   const [error, setError] = useState("");
 
   const performSearch = async (keyword) => {
-  if (!keyword.trim()) {
-    setResults([]);
-    setError("");
-    return;
-  }
-
-  setLoading(true);
-  setError("");
-
-  try {
-    const res = await searchProducts(keyword);
-    console.log(res)
-
-    // If backend returns 404, treat as empty results
-    if (res.status === 404 || (res?.data?.results?.length === 0)) {
+    if (!keyword.trim()) {
       setResults([]);
-      setError(""); // no error for empty results
+      setError("");
       return;
     }
 
-    const fetchedResults = res?.data?.results ?? [];
-    setResults(fetchedResults);
-    setError(""); // clear any previous error
-  } catch (err) {
-    console.error(err);
+    setLoading(true);
+    setError("");
 
-    // If 404, show empty results instead of error
-    if (err.response?.status === 404) {
-      setResults([]);
+    try {
+      const res = await searchProducts(keyword);
+      console.log(res)
+
+      // If backend returns 404, treat as empty results
+      if (res.status === 404 || (res?.data?.results?.length === 0)) {
+        setResults([]);
+        setError("");
+        return;
+      }
+
+      const fetchedResults = res?.data?.results ?? [];
+      setResults(fetchedResults);
       setError("");
-    } else {
-      setResults([]);
-      setError(err?.response?.data?.message || "Server error while searching.");
+    } catch (err) {
+      console.error(err);
+
+      if (err.response?.status === 404) {
+        setResults([]);
+        setError("");
+      } else {
+        setResults([]);
+        setError(err?.response?.data?.message || "Server error while searching.");
+      }
+    } finally {
+      setLoading(false);
     }
-  } finally {
-    setLoading(false);
-  }
-};
+  };
 
 
   // for live-result change
@@ -131,12 +130,12 @@ const SearchPage = () => {
           {!loading && !error && results.length > 0 &&
             results.map((p) => (
               <Link
-                key={p.id}
-                to={`/product/${p.id}`}
+                key={p.product_id}
+                to={`/product/${p.product_id}`}
                 className="hover:shadow-lg transition bg-gray-50 rounded overflow-hidden"
               >
                 <img
-                  src={p.imageUrl || "/placeholder.png"}
+                  src={p.thumbnail ? `${import.meta.env.VITE_API_BASE_URL}${p.thumbnail}` : "/placeholder.png"}
                   alt={p.name}
                   className="h-40 w-full object-cover"
                 />

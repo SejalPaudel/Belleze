@@ -2,11 +2,8 @@ import React from 'react';
 import { Link } from "react-router-dom";
 import { 
   FaSearch, 
-  FaShoppingBag, 
-  FaUser, 
-  FaSignInAlt,
-  FaBell 
 } from "react-icons/fa";
+import HeaderProfile from './dashboard/HeaderProfile';
 
 const Header = () => {
   return (
@@ -16,9 +13,9 @@ const Header = () => {
 
         {/* Navigation Links */}
         <nav className="flex space-x-6 text-gray-700 font-medium">
-          <Link to="/" className="hover:text-pink-600">Home</Link>
+          <Link to="/userdash" className="hover:text-pink-600">Home</Link>
           <Link to="/shop" className="hover:text-pink-600">Shop</Link>
-          <Link to="/products" className="hover:text-pink-600">Products</Link>
+          <Link to="/viewproductlist" className="hover:text-pink-600">Products</Link>
           <Link to="/best-sellers" className="hover:text-pink-600">Best Sellers</Link>
           <Link to="/about" className="hover:text-pink-600">About</Link>
           <Link to="/contact" className="hover:text-pink-600">Contact</Link>
@@ -30,20 +27,8 @@ const Header = () => {
             <FaSearch />
           </Link>
 
-          <Link to="/cart" className="hover:text-pink-600 transition text-lg">
-            <FaShoppingBag />
-          </Link>
+          <HeaderProfile />
 
-          <Link to="/profile" className="hover:text-pink-600 transition text-lg">
-            <FaUser />
-          </Link>
-
-          <Link to="/login" className="relative hover:text-pink-600 transition text-lg">
-            <FaSignInAlt />
-            <span className="absolute -top-1 -right-2 bg-red-500 text-white text-xs rounded-full px-1">
-              0
-            </span>
-          </Link>
         </div>
       </div>
     </header>
