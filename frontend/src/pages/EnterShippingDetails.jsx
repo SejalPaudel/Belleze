@@ -3,7 +3,7 @@ import toast from 'react-hot-toast';
 import { useNavigate } from "react-router-dom"; 
 import { saveShippingApi } from "../services/api";
 
-export default function EnterShippingDetails() {
+const EnterShippingDetails =() => {
   const [fullName, setFullName] = useState("");
   const [phone, setPhone] = useState("");
   const [address, setAddress] = useState("");
@@ -111,3 +111,5 @@ export default function EnterShippingDetails() {
     </div>
   );
 }
+
+export default EnterShippingDetails;

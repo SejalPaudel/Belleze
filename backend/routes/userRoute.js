@@ -1,7 +1,6 @@
 const { loginUser, registerUser, sendOtp, verifyOtp, resetPassword } = require("../controllers/auth/authController");
-const { getUserProfile, updateUserProfile, changePassword, deleteMyAccount } = require("../controllers/userController");
-const authGuard = require("../helpers/authGuard");
-const protect = require("../helpers/protect");
+const { changePassword, getUserProfile, updateUserProfile, deleteMyAccount } = require("../controllers/userController");
+
 const express = require("express").Router();
 
 

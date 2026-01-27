@@ -1,11 +1,9 @@
 import { useEffect } from "react";
 import { useState } from "react";
-import { useNavigate } from "react-router-dom"; // 1. Import useNavigate
-import { getCartByUserApi, updateCartQuantity } from "../services/api";
-import toast from "react-hot-toast";
+import { useNavigate } from "react-router-dom"; 
 
 export default function Cart() {
-  const navigate = useNavigate(); // 2. Initialize the navigate function
+  const navigate = useNavigate();
 
   const [cartItems, setCartItems] = useState([]);
 
@@ -163,13 +161,22 @@ export default function Cart() {
                 <span>Rs. {totalPrice}</span>
               </div>
 
-              {/* 3. Add the onClick handler here */}
+              <button
+                onClick={() => setCartItems([])} 
+                className="w-full bg-pink-200 text-pink-900 py-3 rounded-2xl text-lg font-semibold hover:bg-pink-300 transition mb-4"
+              >
+                Clear Cart
+              </button>
+
+
+              
               <button
                 onClick={() => navigate("/shippingdetails")}
                 className="w-full bg-pink-600 text-white py-4 rounded-2xl text-lg font-semibold hover:bg-pink-700 transition"
               >
                 Proceed to Checkout
               </button>
+
 
               <p className="text-sm text-pink-700 mt-6 text-center">
                 ✔ Secure Payment • ✔ Fast Delivery

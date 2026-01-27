@@ -1,5 +1,6 @@
 const { DataTypes } = require("sequelize");
 const { sequelize } = require("../database/database");
+const Product = require("./productModel");
 
 const Cart = sequelize.define(
   "Cart",
@@ -25,7 +26,7 @@ const Cart = sequelize.define(
   },
   {
     tableName: "cart_details",
-    timestamps: true, // Adds createdAt and updatedAt automatically
+    timestamps: true, 
   }
 );
 
