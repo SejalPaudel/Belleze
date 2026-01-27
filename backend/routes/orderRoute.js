@@ -1,6 +1,6 @@
 const { placeOrder, getOrders, getAllOrdersAdmin, getOrderDetails } = require("../controllers/orderController");
 const express = require("express").Router();
-const authGuard = require("../helpers/authguard");
+const authGuard = require("../helpers/authGuard");
 
 
 express.post("/place", placeOrder); 
