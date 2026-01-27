@@ -1,5 +1,5 @@
 
-const { addProduct, getAllProducts,updateProduct, getProductDetails, getRelatedProducts, getCategories, deleteProduct, getProductById, getProductsByCategory } = require("../controllers/productController");
+const { getAllProducts, getCategories,getProductDetails,getRelatedProducts, getProductsByCategory, updateProduct, deleteProduct, getProductById } = require("../controllers/productController");
 const { searchProducts } = require("../controllers/searchController");
 
 
@@ -8,12 +8,11 @@ const uploadProductImages = require("../helpers/multer");
 const isAdmin = require("../helpers/isAdmin");
 const authGuard = require("../helpers/authGuard");
 
-express.post("/addproduct",authGuard,isAdmin,uploadProductImages,addProduct);
-express.get("/getProducts",getAllProducts);
-
-// express.get("/getDetails/:id", getProductDetails);
 express.get("/productdetails/:id", getProductDetails);
 express.get("/getRelated", getRelatedProducts);
+express.post("/addproduct",authGuard,isAdmin,uploadProductImages,addProduct);
+
+
 
 express.get("/search", searchProducts)
 //for dashboard(fetch)

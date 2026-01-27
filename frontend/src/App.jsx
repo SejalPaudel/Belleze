@@ -12,6 +12,15 @@ import EnterShippingDetails from './pages/EnterShippingDetails';
 
 import Header from './component/Header';
 import SearchPage from './pages/SearchPage';
+import AddReview from './pages/AddReview';
+import ViewOrders from './pages/ViewOrders';
+import PlaceOrder from './pages/placeOrder';
+import ViewAllUsers from './pages/ViewAllUsers';
+import OrderHistory from './pages/OrderHistory';
+import ProtectedRoute from "./protected/ProtectedRoute";
+import ViewAdminOrder from './pages/ViewAdminOrder';
+import UserOrderDetails from './pages/UserOrderDetails';
+
 import EditProfile from './pages/EditProfile';
 import Profile from './pages/Profile';
 import ForgotPassword from './pages/ForgotPassword';
@@ -21,7 +30,6 @@ import SkinTypeQuiz from './pages/SkinQuiz';
 import EditReview from './pages/EditReview';
 import ViewProductList from './pages/ViewProductList';
 
-import ProtectedRoute from "./protected/ProtectedRoute";
 import Addproduct from './pages/Addproduct';
 import AdminDashboard from "./pages/AdminDashboard";
 import Footer from './component/Footer';
@@ -48,9 +56,6 @@ function App() {
         <Route path="/login" element={<Login />} />
         <Route path="/register" element={<Register />} />
         <Route path="/search" element={<SearchPage />} />
-        <Route path="/product/:id" element={<ProductViewDetails />} />
-        <Route path="/viewcategories" element={<ViewCategories />} />
-        <Route path="/changepassword" element={<ChangePassword />} />
         <Route path="/viewcart" element={<Cart />} />
         <Route path="/shippingdetails" element={<EnterShippingDetails />} />
         <Route path="/editprofile" element={<EditProfile />} />
@@ -64,6 +69,19 @@ function App() {
         <Route path="/skinquiz" element={<SkinTypeQuiz/>} />
         <Route path="/editreview" element={<EditReview/>} />
         <Route path="/viewproductlist" element={<ViewProductList/>} />
+        <Route path="/shop" element={<ViewCategories/>} />
+        <Route path="/changepassword" element={<ProtectedRoute allowedRoles={["user","admin"]}element={<ChangePassword/>} />} />
+        <Route path="/shipping" element={<EnterShippingDetails/>} />
+        <Route path="/addreview" element={<AddReview/>} />
+        <Route path="/orders" element={<ViewOrders/>} />
+        <Route path="/placeorders" element={<PlaceOrder/>} />
+        <Route path="/viewallusers" element={<ViewAllUsers/>} />
+        <Route path="/vieworderhistory" element={<OrderHistory/>} />
+        <Route path="/viewadminorder" element={<ViewAdminOrder/>} />
+        <Route path="/orderdetails/:orderId" element={<UserOrderDetails/>} />
+        
+
+
       </Routes>
       {isAdmin ? <></> : <Footer />}
 

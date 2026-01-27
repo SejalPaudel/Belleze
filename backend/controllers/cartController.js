@@ -201,29 +201,12 @@ const clearCart = async (req, res) => {
     }
 }
 
-// const viewCart = async (req, res) => {
-//     const userId = req.user.id;
 
-//     try {
-//         const cart = await Cart.findOne({
-//             where: { userId },
-//             include: {
-//                 model: CartItem,
-//                 include: Product,
-//             },
-//         });
-
-//         res.json(cart);
-//     } catch (error) {
-//         res.status(500).json({ message: error.message });
-//     }
-// };
 
 
 module.exports = {
     addToCart,
     getCartByUser,
     updateCartQuantity,
-    clearCart,
-    // viewCart
+    clearCart
 };

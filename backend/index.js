@@ -5,7 +5,7 @@ const { sequelize, connectDB } = require("./database/database")
 require("./models/relationModel")
 const cors= require("cors")
 app.use(cors({
-    origin: "http://localhost:5173",
+    origin:["http://localhost:5173","http://localhost:5174"] ,
     credentials:true
 
 }));
@@ -13,10 +13,12 @@ app.use(cors({
 app.use(express.json())
 app.use("/uploads",express.static("uploads"));
 
-app.use("/api/user/", require('./routes/userRoute'));
+// app.use("/api/user/", require('./routes/userRoute'));
 app.use("/api/product", require('./routes/productRoute'));
 
 app.use("/api/shipping", require('./routes/shippingRoute'));
+
+app.use("/api/order", require('./routes/orderRoute'));
 
 app.use("/api/cart", require('./routes/cartRoute'));
 app.use("/api/wishlist", require('./routes/wishlistRoute'));

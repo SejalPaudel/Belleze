@@ -1,6 +1,7 @@
 const { loginUser, registerUser, sendOtp, verifyOtp, resetPassword } = require("../controllers/auth/authController");
 const { getUserProfile, updateUserProfile, changePassword } = require("../controllers/userController");
 const authGuard = require("../helpers/authGuard");
+const isAdmin = require("../helpers/isAdmin");
 const protect = require("../helpers/protect");
 const express = require("express").Router();
 
@@ -11,11 +12,10 @@ express.get("/profile",protect,getUserProfile);
 express.put("/profile",protect, updateUserProfile);
 
 
-express.put("/change-password",authGuard , changePassword);
-
-
 express.post("/forgot-password/send-otp", sendOtp);
 express.post("/forgot-password/verify-otp", verifyOtp);
 express.post("/forgot-password/reset-password", resetPassword);
+express.put("/changepassword",authGuard, changePassword);
+express.get("/viewallusers",authGuard,isAdmin, getAllUsers)
 
 module.exports = express;

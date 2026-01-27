@@ -28,6 +28,21 @@ export const createUserApi = (data) => Api.post("/api/user/register", data);
 
 export const fetchProducts = () => Api.get("/api/product/getallproducts");
 export const fetchCategories = () => Api.get("/api/product/getcategories");
+
+export const getProductDetailsApi = (id) => {
+  if (!id) throw new Error("Product ID is required");
+  return Api.get(`/api/product/productdetails/${id}`);
+};
+
+export const getCartByUserApi = () => Api.get("/api/cart/get", authConfig());
+
+export const getOrderDetailsApi = (orderId) => {
+  if (!orderId) throw new Error("Order ID is required");
+  return Api.get("/api/order/getorder", {
+    params: { orderId }, 
+    withCredentials: true, 
+  });
+};
 export const addProductApi = (data) => ApiFormData.post("/api/product/addproduct", data, authConfig());
 export const updateProductApi = (id, data) => ApiFormData.put(`/api/product/updateProduct/${id}`, data, authConfig());
 export const searchProducts = (keyword) => Api.get(`/api/product/search?keyword=${encodeURIComponent(keyword)}`);
@@ -37,7 +52,6 @@ export const updateProfileApi = (data) => Api.put("/api/user/profile", data, aut
 
 export const updateCartQuantity = (productId, quantity ) => Api.put(`/api/cart/updateCart/${productId}`, { quantity }, authConfig());
 export const addToCartApi = (data) => Api.post("/api/cart/add", data, authConfig());
-export const getCartByUserApi = (userId) => Api.get(`/api/cart/get/${userId}`, authConfig());
 export const clearCartApi = () => Api.delete("/api/cart/clearcart", authConfig());
 
 export const deleteProductApi = (id) => Api.delete(`/api/product/deleteproduct/${id}`, authConfig())
@@ -47,7 +61,6 @@ export const getAllShippingApi =() => Api.get(`/api/shipping/getAllShipping`, co
 export const changePasswordApi = (data) => Api.put('/api/user/change-password', data, authConfig());
 
 export const getProductByIdApi = (id) => Api.get(`/api/product/getProductById/${id}`)
-export const getProductDetailsApi = (id) => Api.get(`/api/product/productdetails/${id}`);
 
 export const getProductsByCategoryApi = (category) => {
   if (!category) throw new Error("Category is required");
