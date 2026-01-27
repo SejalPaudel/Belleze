@@ -255,19 +255,7 @@ const updateProduct = async (req, res) => {
   }
 };
 
-const getProductById = async (req, res) => {
-  try {
-    const product = await Product.findByPk(req.params.id);
 
-    if (!product) {
-      return res.status(404).json({ message: "Product not found" });
-    }
-
-    res.json(product);
-  } catch (error) {
-    res.status(500).json({ message: "Server Error" });
-  }
-};
 module.exports = {
   getProductDetails,
   getRelatedProducts,
@@ -276,6 +264,5 @@ module.exports = {
   addProduct,
   deleteProduct,
   updateProduct,
-  getProductById,
   getProductsByCategory
 };

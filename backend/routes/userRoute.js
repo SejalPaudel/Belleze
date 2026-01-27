@@ -1,5 +1,5 @@
 const { loginUser, registerUser, sendOtp, verifyOtp, resetPassword } = require("../controllers/auth/authController");
-const { getUserProfile, updateUserProfile, changePassword } = require("../controllers/userController");
+const { getUserProfile, updateUserProfile, changePassword, deleteMyAccount } = require("../controllers/userController");
 const authGuard = require("../helpers/authGuard");
 const isAdmin = require("../helpers/isAdmin");
 const protect = require("../helpers/protect");
@@ -12,9 +12,11 @@ express.get("/profile",protect,getUserProfile);
 express.put("/profile",protect, updateUserProfile);
 
 
-express.post("/forgot-password/send-otp", sendOtp);
-express.post("/forgot-password/verify-otp", verifyOtp);
-express.post("/forgot-password/reset-password", resetPassword);
+express.post("/forgotpassword/sendotp", sendOtp);
+express.post("/forgotpassword/verifyotp", verifyOtp);
+express.put("/forgotpassword/resetpassword", resetPassword);
+
+express.delete("/deleteuser", authGuard, deleteMyAccount);
 express.put("/changepassword",authGuard, changePassword);
 express.get("/viewallusers",authGuard,isAdmin, getAllUsers)
 

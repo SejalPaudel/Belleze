@@ -134,16 +134,25 @@ const registerUser = async (req, res) => {
 const sendOtp = async (req, res) => {
     try {
         const { email } = req.body;
-        if (!email) return res.status(400).json({ message: "Email required" });
+
+        if (!email)
+            return res.status(400).json({ message: "Email required" });
 
         const user = await User.findOne({ where: { email } });
-        if (!user) return res.status(404).json({ message: "User not found" });
+        if (!user)
+            return res.status(404).json({ message: "User not found" });
+
+        await OTP.destroy({ where: { email } });
 
         const otpCode = Math.floor(100000 + Math.random() * 900000).toString();
         const expiresAt = new Date(Date.now() + 2 * 60 * 1000);
 
-        await OTP.destroy({ where: { email } });
-        await OTP.create({ email, otp: otpCode, expiresAt });
+        await OTP.create({
+            email,
+            otp: otpCode,
+            expiresAt,
+            verified: false
+        });
 
         await sendEmail(
             email,
@@ -153,9 +162,11 @@ const sendOtp = async (req, res) => {
 
         res.json({ message: "OTP sent successfully" });
     } catch (err) {
-        res.status(500).json({ message: "Server error" });
+        console.error("SEND OTP ERROR:", err); 
+        res.status(500).json({ message: "Failed to send OTP" });
     }
 };
+
 
 
 const verifyOtp = async (req, res) => {
@@ -163,26 +174,41 @@ const verifyOtp = async (req, res) => {
         const { email, otp } = req.body;
 
         const record = await OTP.findOne({ where: { email, otp } });
-        if (!record) return res.status(400).json({ message: "Invalid OTP" });
+        if (!record)
+            return res.status(400).json({ message: "Invalid OTP" });
 
         if (record.expiresAt < new Date())
             return res.status(400).json({ message: "OTP expired" });
 
-        res.json({ message: "OTP verified" });
+        await record.update({ verified: true });
+
+        res.json({ message: "OTP verified successfully" });
     } catch (err) {
         res.status(500).json({ message: "Server error" });
     }
 };
 
+
+
 const resetPassword = async (req, res) => {
     try {
         const { email, password, confirmPassword } = req.body;
 
-        if (!password || !confirmPassword)
+        if (!email || !password || !confirmPassword)
             return res.status(400).json({ message: "All fields required" });
 
         if (password !== confirmPassword)
             return res.status(400).json({ message: "Passwords do not match" });
+
+        if (password.length < 8)
+            return res.status(400).json({ message: "Password too short" });
+
+        const otpRecord = await OTP.findOne({
+            where: { email, verified: true }
+        });
+
+        if (!otpRecord)
+            return res.status(403).json({ message: "OTP not verified" });
 
         const hashed = await bcrypt.hash(password, 10);
 
@@ -198,6 +224,7 @@ const resetPassword = async (req, res) => {
         res.status(500).json({ message: "Server error" });
     }
 };
+
 
 module.exports = {
     loginUser, registerUser, sendOtp, verifyOtp, resetPassword

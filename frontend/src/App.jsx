@@ -24,11 +24,11 @@ import UserOrderDetails from './pages/UserOrderDetails';
 import EditProfile from './pages/EditProfile';
 import Profile from './pages/Profile';
 import ForgotPassword from './pages/ForgotPassword';
-import AddToCart from './pages/AddtoCart';
 import ProductSort from './pages/SortProducts';
 import SkinTypeQuiz from './pages/SkinQuiz';
 import EditReview from './pages/EditReview';
 import ViewProductList from './pages/ViewProductList';
+import DeleteAccount from './pages/DeleteAccount';
 
 import Addproduct from './pages/Addproduct';
 import AdminDashboard from "./pages/AdminDashboard";
@@ -64,11 +64,11 @@ function App() {
         <Route path="/admindash" element={<AdminDashboard />} />
         <Route path='/wishlist' element={<Wishlist />}></Route>
         <Route path="/forgotpassword" element={<ForgotPassword/>} />
-        <Route path="/addtocart" element={<AddToCart/>} />
         <Route path="/sortproducts" element={<ProductSort/>} />
         <Route path="/skinquiz" element={<SkinTypeQuiz/>} />
         <Route path="/editreview" element={<EditReview/>} />
         <Route path="/viewproductlist" element={<ViewProductList/>} />
+        <Route path="/deleteaccount" element={<DeleteAccount/>} />
         <Route path="/shop" element={<ViewCategories/>} />
         <Route path="/changepassword" element={<ProtectedRoute allowedRoles={["user","admin"]}element={<ChangePassword/>} />} />
         <Route path="/shipping" element={<EnterShippingDetails/>} />
