@@ -20,7 +20,7 @@ const ProductList = () => {
     setLoading(true);
     try {
       const res = await getProductByIdApi();
-  
+
 
       setProducts(res.data.products || []);
       setTotalPages(res.data.totalPages || 1);

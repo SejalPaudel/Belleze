@@ -26,8 +26,9 @@ import Addproduct from './pages/Addproduct';
 import AdminDashboard from "./pages/AdminDashboard";
 import Footer from './component/Footer';
 import Wishlist from './pages/Wishlist';
-import { jwtDecode } from "jwt-decode";
 import { getUserRole } from './protected/Auth';
+import Landing from './pages/Landing';
+
 function App() {
   let isAdmin = false;
   const role = getUserRole();
@@ -42,12 +43,12 @@ function App() {
       <Toaster />
       {isAdmin ? <></> : <Header />}
       <Routes>
-        <Route path="/" element={<Dashboard />} />
+        <Route path="/" element={<Landing />} />
         <Route path="/userdash" element={<ProtectedRoute allowedRoles={["user"]} element={<Dashboard />} />} />
         <Route path="/login" element={<Login />} />
         <Route path="/register" element={<Register />} />
         <Route path="/search" element={<SearchPage />} />
-        <Route path="/productdetails" element={<ProductViewDetails />} />
+        <Route path="/product/:id" element={<ProductViewDetails />} />
         <Route path="/viewcategories" element={<ViewCategories />} />
         <Route path="/changepassword" element={<ChangePassword />} />
         <Route path="/viewcart" element={<Cart />} />

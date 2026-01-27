@@ -5,6 +5,7 @@ const OTP = require("../../models/otpModel.js");
 const sendEmail = require("../../helpers/emailUtils.js");
 
 const loginUser = async (req, res) => {
+    console.log("Login request body");; 
     try {
         const { email, password } = req.body;
         //validating user input
@@ -14,7 +15,13 @@ const loginUser = async (req, res) => {
             });
         }
 
-        const user = await User.findOne({ where: { email } });  //finding user by email
+        const user = await User.findOne({ where: { email } });  
+        if (!user) {
+            return res.status(401).json({
+                success: false,
+                message: "User not found"
+            });
+        }
 
         if (!user.is_active) {   //checks user account was deleted or not
             return res.status(403).json({

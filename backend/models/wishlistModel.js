@@ -1,5 +1,7 @@
 const { DataTypes } = require("sequelize");
 const { sequelize } = require("../database/database");
+const Product = require("./productModel");
+const User = require("./userModel");
 
 const Wishlist = sequelize.define(
     "Wishlist",
@@ -12,10 +14,22 @@ const Wishlist = sequelize.define(
         user_id: {
             type: DataTypes.INTEGER,
             allowNull: false,
+            references: {
+                model: 'users',
+                key: 'user_id',
+            },
+            onUpdate: "CASCADE",
+            onDelete: "CASCADE",
         },
         product_id: {
             type: DataTypes.INTEGER,
             allowNull: false,
+            references: {
+                model: 'products',
+                key: 'product_id',
+            },
+            onUpdate: "CASCADE",
+            onDelete: "CASCADE",
         },
     },
     {
@@ -24,7 +38,4 @@ const Wishlist = sequelize.define(
     }
 );
 
-Wishlist.belongsTo(Product, {
-    foreignKey: "product_id",
-});
 module.exports = Wishlist;

@@ -47,7 +47,12 @@ export const getAllShippingApi =() => Api.get(`/api/shipping/getAllShipping`, co
 export const changePasswordApi = (data) => Api.put('/api/user/change-password', data, authConfig());
 
 export const getProductByIdApi = (id) => Api.get(`/api/product/getProductById/${id}`)
+export const getProductDetailsApi = (id) => Api.get(`/api/product/productdetails/${id}`);
 
+export const getProductsByCategoryApi = (category) => {
+  if (!category) throw new Error("Category is required");
+  return Api.get(`/api/product/getproductsbycategory/${encodeURIComponent(category)}`);
+};
 
 //Wishlist APIs
 export const addToWishListApi = (data) => Api.post("/api/wishlist/addwishlist", data, authConfig());

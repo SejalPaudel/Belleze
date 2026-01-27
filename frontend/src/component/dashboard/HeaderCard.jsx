@@ -47,7 +47,7 @@ const HeaderCard = () => {
         <Link to="/orders" className="flex items-center gap-3 p-2 hover:bg-gray-100 rounded">
           <FaBoxOpen />Orders</Link>
 
-        <Link to="/cart" className="flex items-center gap-3 p-2 hover:bg-gray-100 rounded">
+        <Link to="/viewcart" className="flex items-center gap-3 p-2 hover:bg-gray-100 rounded">
           <FaShoppingCart className="text-blue-500" /> Cart
         </Link>
 

@@ -70,20 +70,43 @@ const addToCart = async (req, res) => {
 };
 
 // 2. Get all cart entries for a specific user
+// const getCartByUser = async (req, res) => {
+//     try {
+//         const { userId } = req.params;
+//         const cartItems = await Cart.findAll({
+//             where: { userId },
+//             include: [{
+//                 model: Product,
+//                 attributes: ['productName', 'productPrice', 'productImage']
+//             }]
+//         });
+
+//         res.status(200).json({ success: true, cartItems });
+//     } catch (error) {
+//         res.status(500).json({ success: false, message: error.message });
+//     }
+// };
 const getCartByUser = async (req, res) => {
     try {
-        const { userId } = req.params;
+        const userId = req.user.id;
         const cartItems = await Cart.findAll({
-            where: { userId },
-            include: [{
-                model: Product,
-                attributes: ['productName', 'productPrice', 'productImage']
-            }]
+            where: { user_id: userId },
+            include: [
+                {
+                    model: Product,
+                    attributes: ["product_id", "name", "price", "thumbnail", "stock"],
+                },
+            ],
         });
-
-        res.status(200).json({ success: true, cartItems });
+        res.status(200).json({
+            success: true,
+            cartItems,
+        });
     } catch (error) {
-        res.status(500).json({ success: false, message: error.message });
+        res.status(500).json({
+            success: false,
+            message: error.message,
+        });
     }
 };
 
@@ -178,23 +201,23 @@ const clearCart = async (req, res) => {
     }
 }
 
-const viewCart = async (req, res) => {
-    const userId = req.user.id;
+// const viewCart = async (req, res) => {
+//     const userId = req.user.id;
 
-    try {
-        const cart = await Cart.findOne({
-            where: { userId },
-            include: {
-                model: CartItem,
-                include: Product,
-            },
-        });
+//     try {
+//         const cart = await Cart.findOne({
+//             where: { userId },
+//             include: {
+//                 model: CartItem,
+//                 include: Product,
+//             },
+//         });
 
-        res.json(cart);
-    } catch (error) {
-        res.status(500).json({ message: error.message });
-    }
-};
+//         res.json(cart);
+//     } catch (error) {
+//         res.status(500).json({ message: error.message });
+//     }
+// };
 
 
 module.exports = {
@@ -202,5 +225,5 @@ module.exports = {
     getCartByUser,
     updateCartQuantity,
     clearCart,
-    viewCart
+    // viewCart
 };

@@ -28,7 +28,7 @@ const HeaderProfile = () => {
       {/* Dropdown menu */}
       <div
         className="absolute right-0 mt-2 w-48 bg-white border rounded-lg shadow-lg opacity-0 invisible
-                   group-hover:opacity-100 group-hover:visible transition"
+                   group-hover:opacity-100 group-hover:visible transition z-50"
       >
         <Link
           to="/profile"
@@ -49,7 +49,7 @@ const HeaderProfile = () => {
           Orders
         </Link>
         <Link
-          to="/cart"
+          to="/viewcart"
           className="block px-4 py-2 hover:bg-gray-100"
         >
           Cart

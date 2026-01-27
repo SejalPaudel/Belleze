@@ -11,7 +11,7 @@ const Wishlist = ({ user }) => {
   const [wishlist, setWishlist] = useState([]);
   const [loading, setLoading] = useState(true);
 
-  // Fetch wishlist
+  // Fetching wishlist
   const fetchWishlist = async () => {
     try {
       const res = await getWishListApi();
@@ -29,32 +29,34 @@ const Wishlist = ({ user }) => {
     fetchWishlist();
   }, []);
 
-  // Remove from wishlist
+  // Removing products from wishlist
   const handleRemove = async (productId) => {
     try {
       const res = await removeFromWishListApi(productId);
       if (res.data.success) {
-        setWishlist((prev) => prev.filter((p) => p.product.product_id !== productId));
+        setWishlist((prev) => prev.filter(item => item.Product.product_id !== productId));
         toast.success("Product removed from wishlist.");
+        window.location.reload()
       }
     } catch (error) {
-      toast.error(res.data.message);
+      toast.error(error.response?.data?.message || "Failed to remove product from wishlist.");
     }
   };
 
-  // Move to cart
+  // Move to cart, product will be removed from wishlist
   const handleMoveToCart = async (productId) => {
     try {
       const res = await moveToCartApi(productId);
       if (res.data.success) {
-        setWishlist((prev) => prev.filter((p) => p.product.product_id !== productId));
+        setWishlist((prev) => prev.filter(item => item.Product.product_id !== productId));
         toast.success("Moved to cart!");
+        window.location.reload()
       } else {
         toast.error(res.data.message);
       }
     } catch (error) {
       console.error("Move to cart error:", error);
-      toast.error("Failed to move product to cart.");
+      toast.error(error.response?.data?.message || "Failed to move product to cart.");
     }
   };
 
@@ -63,7 +65,6 @@ const Wishlist = ({ user }) => {
   return (
     <div className="min-h-screen bg-gray-100 p-6">
       <div className="max-w-7xl mx-auto flex flex-col lg:flex-row gap-6">
-        {/* Sidebar */}
         <div className="lg:w-72 flex-shrink-0">
           <HeaderCard user={user} />
         </div>
@@ -76,13 +77,16 @@ const Wishlist = ({ user }) => {
             <p className="text-gray-600">Your wishlist is empty.</p>
           ) : (
             <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-3 gap-6">
-              {wishlist.map((product) => (
+              {wishlist.map((item) => {
+                const product = item.Product;
+                if (!product) return null; 
+                return (
                 <div
-                  key={product.product_id}
+                  key={item.wishlist_id}
                   className="bg-white rounded-lg shadow-md overflow-hidden hover:shadow-lg transition"
                 >
                   <img
-                    src={product.thumbnail}
+                    src={`${import.meta.env.VITE_API_BASE_URL}${product.thumbnail}`}
                     alt={product.name}
                     className="w-full h-48 object-cover"
                   />
@@ -121,7 +125,8 @@ const Wishlist = ({ user }) => {
                     </div>
                   </div>
                 </div>
-              ))}
+                );
+              })}
             </div>
           )}
         </div>

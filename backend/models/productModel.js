@@ -1,5 +1,6 @@
 const { DataTypes } = require("sequelize");
 const { sequelize } = require("../database/database");
+const Cart = require("./cartModel");
 
 const Product = sequelize.define(
   "Product",
