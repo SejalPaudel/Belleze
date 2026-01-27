@@ -1,4 +1,5 @@
 const { addToCart, getCartByUser, updateCartQuantity, clearCart } = require("../controllers/cartController");
+const authGuard = require("../helpers/authGuard");
 
 const express = require("express").Router();
 
