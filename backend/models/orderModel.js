@@ -85,6 +85,4 @@ const Order = sequelize.define(
   }
 );
 
-Order.belongsTo(User, { foreignKey: 'user_id', as: 'user' });
-
 module.exports = Order;

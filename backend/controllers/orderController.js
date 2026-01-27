@@ -109,4 +109,62 @@ const getAllOrdersAdmin = async (req, res) => {
 };
 
 
-module.exports = { placeOrder, getOrders, getAllOrdersAdmin};
+
+const Order = require("../models/orderModel");
+
+const getOrderDetails = async (req, res) => {
+  try {
+    const { orderId } = req.query; // ✅ query instead of params
+    const userId = req.user.id;
+
+    if (!orderId) {
+      return res.status(400).json({
+        success: false,
+        message: "orderId is required",
+      });
+    }
+
+    const order = await Order.findOne({
+      where: {
+        order_id: orderId,
+        user_id: userId, // user can access only their own order
+      },
+    });
+
+    if (!order) {
+      return res.status(404).json({
+        success: false,
+        message: "Order not found",
+      });
+    }
+
+    return res.status(200).json({
+      success: true,
+      data: {
+        order_id: order.order_id,
+        fullName: order.fullName,
+        phone: order.phone,
+        address: order.address,
+        city: order.city,
+        status: order.status,
+        total_amount: order.total_amount,
+        order_items: order.order_items,
+        payment_method: order.payment_method,
+        payment_status: order.payment_status,
+        tracking_number: order.tracking_number,
+        createdAt: order.createdAt,
+      },
+    });
+  } catch (error) {
+    console.error("Get Order Details Error:", error);
+    return res.status(500).json({
+      success: false,
+      message: "Server error",
+    });
+  }
+};
+
+
+
+
+module.exports = { placeOrder, getOrders, getAllOrdersAdmin,getOrderDetails};
