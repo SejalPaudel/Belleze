@@ -32,3 +32,18 @@ export const searchProducts = (keyword) => Api.get(`/api/product/search?keyword=
 
 export const fetchProducts = () => Api.get("/api/product/getallproducts");
 export const fetchCategories = () => Api.get("/api/product/getcategories");
+
+export const getProductDetailsApi = (id) => {
+  if (!id) throw new Error("Product ID is required");
+  return Api.get(`/api/product/productdetails/${id}`);
+};
+
+export const getCartByUserApi = () => Api.get("/api/cart/get", authConfig());
+
+export const getOrderDetailsApi = (orderId) => {
+  if (!orderId) throw new Error("Order ID is required");
+  return Api.get("/api/order/getorder", {
+    params: { orderId }, 
+    withCredentials: true, 
+  });
+};

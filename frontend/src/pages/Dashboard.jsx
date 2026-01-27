@@ -49,7 +49,7 @@ const Dashboard = () => {
           </button>
         </div>
 
-        {/* Right Image */}
+        
         <div className="flex justify-center md:justify-end">
           <img
             src="/src/assets/dashpic.jpg"
@@ -59,9 +59,9 @@ const Dashboard = () => {
         </div>
       </div>
 
-      {/* Featured Products / Secondary Section */}
+      
       <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-12 pt-20 items-center">
-        {/* Left Image */}
+        
         <div className="flex justify-center md:justify-start">
           <img
             src="\src\assets\dash2.png"
@@ -70,7 +70,6 @@ const Dashboard = () => {
           />
         </div>
 
-        {/* Right Text */}
         <div className="space-y-5 md:pl-10">
           <h2 className="text-3xl md:text-4xl font-light text-gray-900">
             Premium Skincare Collection

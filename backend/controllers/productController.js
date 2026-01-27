@@ -5,26 +5,22 @@ const getProductDetails = async (req, res) => {
   try {
     const { id } = req.params;
     const entry = await Product.findByPk(id);
-
     if (!entry) {
       return res.status(404).json({ success: false, message: "Product not found" });
     }
-
     const product = entry.toJSON();
-    const baseUrl = "http://localhost:5000/uploads/";
-  
-    product.thumbnail = `${baseUrl}${product.thumbnail}`;
-    product.gallery = product.images 
-      ? product.images.split(",").map(img => `${baseUrl}${img}`) 
+    const baseUrl = "http://localhost:5000";
+    product.thumbnail = product.thumbnail ? `${baseUrl}${product.thumbnail}` : null;
+    product.images = Array.isArray(product.images)
+      ? product.images.map(img => `${baseUrl}${img}`)
       : [];
 
-    return res.status(200).json({
+    res.status(200).json({
       success: true,
-      message: "User story: Product details, price, and stock loaded",
       product,
     });
   } catch (error) {
-    return res.status(500).json({ success: false, error: error.message });
+    res.status(500).json({ success: false, error: error.message });
   }
 };
 
@@ -32,63 +28,28 @@ const getProductDetails = async (req, res) => {
 const getRelatedProducts = async (req, res) => {
   try {
     const { currentProductId, category } = req.query;
-
     const related = await Product.findAll({
       where: {
-        category: category,
-        id: { [Op.ne]: currentProductId }
+        category,
+        product_id: { [Op.ne]: currentProductId },
       },
-      limit: 4 
+      limit: 4,
     });
-
-    const baseUrl = "http://localhost:5000/uploads/";
-    const formattedRelated = related.map(item => {
-      const p = item.toJSON();
-      p.thumbnail = `${baseUrl}${p.thumbnail}`;
-      return p;
+    const baseUrl = "http://localhost:5000";
+    const formatted = related.map(p => {
+      const prod = p.toJSON();
+      prod.thumbnail = prod.thumbnail ? `${baseUrl}${prod.thumbnail}` : null;
+      return prod;
     });
-
-    return res.status(200).json({
+    res.status(200).json({
       success: true,
-      message: "User story: Related products loaded",
-      products: formattedRelated
+      products: formatted,
     });
   } catch (error) {
-    return res.status(500).json({ success: false, error: error.message });
+    res.status(500).json({ success: false, error: error.message });
   }
 };
 
-const getProducts = async (req, res) => {
-  try {
-    const entries = await Product.findAll({
-      order: [["createdAt", "DESC"]], // Show newest products first
-    });
-
-    const baseUrl = "http://localhost:5000/uploads/";
-
-    // Mapping the data to ensure the frontend gets clean image URLs
-    const products = entries.map((entry) => {
-      const p = entry.toJSON();
-      return {
-        ...p,
-        thumbnail: p.thumbnail ? `${baseUrl}${p.thumbnail}` : null,
-        gallery: p.images ? p.images.split(",").map(img => `${baseUrl}${img}`) : []
-      };
-    });
-
-    return res.status(200).json({
-      success: true,
-      count: products.length,
-      products: products,
-    });
-  } catch (error) {
-    return res.status(500).json({
-      success: false,
-      message: "Failed to fetch products",
-      error: error.message,
-    });
-  }
-};
 
 
 //for dashboard
@@ -141,7 +102,6 @@ const getCategories =async (req, res) => {
 module.exports = {
     getProductDetails,
     getRelatedProducts,
-    getProducts,
     getAllProducts,
     getCategories
  

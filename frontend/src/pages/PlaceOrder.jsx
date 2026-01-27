@@ -3,7 +3,7 @@ import { useNavigate } from "react-router-dom";
 import { placeOrderApi } from "../services/api";
 import toast from 'react-hot-toast';
 
-export default function PlaceOrder({ cartItems, clearCart, totalAmount }) {
+const PlaceOrder = ({ cartItems, clearCart, totalAmount }) => {
   const navigate = useNavigate();
   const [loading, setLoading] = useState(false);
   
@@ -141,3 +141,5 @@ export default function PlaceOrder({ cartItems, clearCart, totalAmount }) {
     </div>
   );
 }
+
+export default PlaceOrder;

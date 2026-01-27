@@ -14,6 +14,11 @@ import AddReview from './pages/AddReview';
 import ViewOrders from './pages/ViewOrders';
 import PlaceOrder from './pages/placeOrder';
 import ViewAllUsers from './pages/ViewAllUsers';
+import OrderHistory from './pages/OrderHistory';
+import ProtectedRoute from "./protected/ProtectedRoute";
+import ViewAdminOrder from './pages/ViewAdminOrder';
+import UserOrderDetails from './pages/UserOrderDetails';
+
 
 function App() {
   
@@ -36,6 +41,11 @@ function App() {
         <Route path="/orders" element={<ViewOrders/>} />
         <Route path="/placeorders" element={<PlaceOrder/>} />
         <Route path="/viewallusers" element={<ViewAllUsers/>} />
+        <Route path="/vieworderhistory" element={<OrderHistory/>} />
+        <Route path="/viewadminorder" element={<ViewAdminOrder/>} />
+        <Route path="/orderdetails/:orderId" element={<UserOrderDetails/>} />
+        
+
 
       </Routes>
     </Router>

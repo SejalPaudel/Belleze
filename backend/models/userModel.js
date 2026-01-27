@@ -61,6 +61,5 @@ const User = sequelize.define(
   }
 );
 
-User.hasMany(models.Order, { foreignKey: 'user_id', as: 'orders' });
 
 module.exports = User;

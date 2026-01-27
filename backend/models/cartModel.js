@@ -30,6 +30,4 @@ const Cart = sequelize.define(
   }
 );
 
-Cart.belongsTo(Product, { foreignKey: 'product_id' });
-
 module.exports = Cart;
