@@ -69,23 +69,6 @@ const addToCart = async (req, res) => {
     }
 };
 
-// 2. Get all cart entries for a specific user
-// const getCartByUser = async (req, res) => {
-//     try {
-//         const { userId } = req.params;
-//         const cartItems = await Cart.findAll({
-//             where: { userId },
-//             include: [{
-//                 model: Product,
-//                 attributes: ['productName', 'productPrice', 'productImage']
-//             }]
-//         });
-
-//         res.status(200).json({ success: true, cartItems });
-//     } catch (error) {
-//         res.status(500).json({ success: false, message: error.message });
-//     }
-// };
 const getCartByUser = async (req, res) => {
     try {
         const userId = req.user.id;
