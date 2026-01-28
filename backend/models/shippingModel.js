@@ -25,6 +25,10 @@ const Shipping = sequelize.define(
       type: DataTypes.STRING,
       allowNull: false,
     },
+    user_id: {
+      type: DataTypes.INTEGER,
+      allowNull: false
+    }
   },
   {
     tableName: "shipping_details",

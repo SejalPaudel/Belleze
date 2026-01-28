@@ -5,6 +5,10 @@ export const getToken = () => localStorage.getItem("token");
 //   const user = localStorage.getItem("user");
 //   return user ? JSON.parse(user) : null;
 // };
+
+export const logout = () => {
+  localStorage.removeItem("token");
+};
 export const isTokenExpired = (token) => {
     try {
         const decoded = jwtDecode(token);
@@ -48,6 +52,14 @@ export const getUserRole = () => {
 };
 
 export const getUser = () => {
+    const localUser = localStorage.getItem("user");
+  if (localUser) {
+    try {
+      return JSON.parse(localUser);
+    } catch (e) {
+      localStorage.removeItem("user"); 
+    }
+  }
     const decoded = getDecodedToken();
     if (!decoded) return null;
 
@@ -55,5 +67,11 @@ export const getUser = () => {
       id: decoded.user_id,
       name: decoded.username,
       email: decoded.email,
+      profilePicture : decoded.profilePicture || "",
     };
+};
+
+export const updateToken = (newToken) => {
+    localStorage.setItem("token", newToken);
+    window.dispatchEvent(new Event("userUpdated"));
 };

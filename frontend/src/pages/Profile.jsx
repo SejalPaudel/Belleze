@@ -1,11 +1,12 @@
 import React, { useState, useEffect} from 'react';
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useLocation } from "react-router-dom";
 import toast from "react-hot-toast";
 import { getProfileApi } from "../services/api";
 import HeaderCard from "../component/dashboard/HeaderCard"
 
 const Profile = () => {
   const navigate = useNavigate();
+  const location = useLocation();
 
   const [user, setUser] = useState({
     username: "",
@@ -14,6 +15,7 @@ const Profile = () => {
     address: "",
     dob: "",
     gender: "",
+    profilePicture:"",
   });
 
   useEffect(() => {
@@ -21,13 +23,21 @@ const Profile = () => {
       try {
         const { data } = await getProfileApi();
         setUser(data);
+        localStorage.setItem("user", JSON.stringify(data));
+        window.dispatchEvent(new Event("userUpdated"))
       } catch (error) {
         toast.error("Failed to load profile");
-        console.error("PROFILE LOAD ERROR:",error.response?.data);
+        console.error("PROFILE LOAD ERROR:", error.response?.data);
       }
     };
-    fetchProfile();
-  }, []);
+
+    if (location.state?.refresh || !user.username) {
+      fetchProfile();
+
+      navigate(location.pathname, { replace: true, state: {} });
+    }
+  }, [location.state, navigate, user.username]);
+
 
   return (
     <div className="min-h-screen bg-gray-100 p-6">
@@ -37,16 +47,15 @@ const Profile = () => {
           <HeaderCard/>
         </div>
         <div className='md:w-3/4 space-y-6'>
-  
-        <div className="bg-gradient-to-r from-pink-400 to-purple-400 rounded-2xl p-8 text-white flex items-center gap-6">
-          <div className="w-24 h-24 rounded-full overflow-hidden bg-white/30">
+        
+      <div className="bg-gradient-to-r from-pink-400 to-purple-400 rounded-2xl p-8 text-white flex items-center gap-6">
+          <div className="w-24 h-24 rounded-full overflow-hidden bg-white/30 relative">
             <img
-              src="/src/assets/user.png"
+              src={user.profilePicture? `${import.meta.env.VITE_API_BASE_URL}${user.profilePicture}?t=${Date.now()}`:"/src/assets/user.png"}
               alt="Profile"
               className="w-full h-full object-cover rounded-full"
             />
-          </div>
-
+          </div>  
           <div>
             <h1 className="text-3xl font-bold">
               {user.username || "Full Name"}
@@ -55,7 +64,7 @@ const Profile = () => {
               {user.email || "Email Address"}
             </p>
           </div>
-        </div>
+         </div>
 
         <div className="bg-white rounded-2xl shadow-md p-8">
           <div className="flex justify-between items-center mb-8">
@@ -104,9 +113,9 @@ const Profile = () => {
               />
             </div>
           </div>
+          </div>
         </div>
       </div>
-    </div>
     </div>
   );
 };
