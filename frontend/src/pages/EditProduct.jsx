@@ -2,7 +2,6 @@ import { useState, useEffect } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import { getProductDetailsApi, updateProductApi } from "../services/api";
 import toast from "react-hot-toast";
-import AdminCard from "../component/dashboard/AdminCard";
 
 const EditProduct = () => {
   const { id } = useParams();

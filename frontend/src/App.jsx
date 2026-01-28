@@ -64,8 +64,10 @@ function App() {
         <Route path="/skinquiz" element={<SkinTypeQuiz/>} />
         <Route path="/editreview" element={<EditReview/>} />
         <Route path="/viewproductlist" element={<ViewProductList/>} />
+        
         <Route path="/deleteaccount" element={<ProtectedRoute allowedRoles={["user","admin"]} element={<DeleteAccount />} />} />
         <Route path="/editproduct/:id" element={<ProtectedRoute allowedRoles={["admin"]} element={<EditProduct />} />} />
+
       </Routes>
       {isAdmin ? <></> : <Footer />}
 

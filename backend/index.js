@@ -24,7 +24,8 @@ app.use("/api/cart", require('./routes/cartRoute'));
 app.use("/api/wishlist", require('./routes/wishlistRoute'));
 app.use("/api/review", require('./routes/reviewRoute'));
 
-app.use("/api/quiz", require('./routes/quizRoute'));
+
+app.use("/api/quiz", require('./routes/SkinQuizRoute'));
 
 app.get("/", (req, res) => {
     res.json({ message: "Welcome to our App!!"});
