@@ -21,6 +21,6 @@ express.get("/getcategories", getCategories)
 express.get("/getproductsbycategory/:category", getProductsByCategory);
 
 express.put("/updateProduct/:id",authGuard,isAdmin,uploadProductImages,updateProduct);
-express.get("/getProductById/:id", getProductById);
+// express.get("/getProductById/:id", getProductById);
 express.delete("/deleteproduct/:id",authGuard,isAdmin, deleteProduct)
 module.exports = express;

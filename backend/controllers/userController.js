@@ -141,4 +141,4 @@ const deleteMyAccount = async (req, res) => {
 };
 
 
-module.exports = { getUserProfile, updateUserProfile, changePassword, deleteMyAccount };
+module.exports = { getUserProfile, updateUserProfile, changePassword, deleteMyAccount, getAllUsers};

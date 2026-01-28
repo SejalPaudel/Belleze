@@ -1,24 +1,24 @@
 import React, { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
-import { getOrdersApi } from "../services/api"; 
+import { getOrdersApi } from "../services/api";
 
 const ViewOrders = () => {
   const [orders, setOrders] = useState([]);
-  const [filter, setFilter] = useState("All");
+  const [filter, setFilter] = useState("ALL");
   const [loading, setLoading] = useState(true);
   const navigate = useNavigate();
 
- const tabs = ["ALL", "PENDING", "SHIPPED", "DELIVERED", "CANCELLED"];
+  const tabs = ["ALL", "Pending", "Shipped", "Delivered"];
 
   useEffect(() => {
     const fetchOrders = async () => {
       try {
-        const response = await getOrdersApi();
-        if (response.data.success) {
-          setOrders(response.data.orders);
+        const res = await getOrdersApi();
+        if (res.data.success) {
+          setOrders(res.data.orders);
         }
-      } catch (error) {
-        console.error("Error fetching orders:", error);
+      } catch (err) {
+        console.error("Error fetching orders:", err);
       } finally {
         setLoading(false);
       }
@@ -26,25 +26,30 @@ const ViewOrders = () => {
     fetchOrders();
   }, []);
 
-  const filteredOrders = filter === "All" 
-    ? orders 
-    : orders.filter(order => order.status === filter);
+  const filteredOrders =
+    filter === "ALL"
+      ? orders
+      : orders.filter(order => order.status === filter);
 
   return (
     <div className="min-h-screen w-full bg-pink-50 flex flex-col items-center py-12 px-6">
       <div className="w-full max-w-4xl bg-white rounded-[2.5rem] shadow-lg p-8 md:p-12">
-        
+
         <div className="mb-8">
-          <h1 className="text-4xl font-semibold text-pink-900 mb-2">Orders</h1>
-          <p className="text-pink-700 opacity-70">Manage your placed orders.</p>
+          <h1 className="text-4xl font-semibold text-pink-900 mb-2">
+            My Orders
+          </h1>
+          <p className="text-pink-700 opacity-70">
+            Track and manage your purchases
+          </p>
         </div>
 
-        <div className="flex space-x-6 md:space-x-10 border-b-2 border-pink-100 mb-10 overflow-x-auto">
-          {tabs.map((tab) => (
+        <div className="flex space-x-6 border-b border-pink-100 mb-8 overflow-x-auto">
+          {tabs.map(tab => (
             <button
               key={tab}
               onClick={() => setFilter(tab)}
-              className={`pb-4 text-lg font-medium whitespace-nowrap transition-all duration-300 ${
+              className={`pb-3 text-lg font-medium transition-all whitespace-nowrap ${
                 filter === tab
                   ? "text-pink-600 border-b-4 border-pink-600"
                   : "text-pink-300 hover:text-pink-500"
@@ -54,46 +59,68 @@ const ViewOrders = () => {
             </button>
           ))}
         </div>
-        <div className="min-h-[300px] flex flex-col items-center justify-center bg-pink-50/50 rounded-[2rem] border-2 border-dashed border-pink-200 p-10">
+
+        {/* Orders */}
+        <div className="min-h-[300px]">
           {loading ? (
-            <div className="animate-pulse text-pink-400 font-medium text-xl">
+            <p className="text-center text-pink-400 text-xl animate-pulse">
               Loading orders...
-            </div>
+            </p>
           ) : filteredOrders.length > 0 ? (
-            <div className="w-full space-y-4">
-              {filteredOrders.map((order) => (
-                <div 
-                    key={order._id} 
-                    className="w-full bg-white p-6 rounded-2xl shadow-sm border border-pink-100 flex justify-between items-center"
+            <div className="space-y-4">
+              {filteredOrders.map(order => (
+                <div
+                  key={order.order_id}
+                  onClick={() =>
+                    navigate(`/order/${order.order_id}`)
+                  }
+                  className="cursor-pointer bg-pink-50 hover:bg-pink-100 transition p-6 rounded-2xl flex justify-between items-center border border-pink-100"
                 >
                   <div>
-                    <p className="font-bold text-pink-900 text-lg">Order #{order.order_id}</p>
-                    <p className="text-pink-500">{order.city}</p>
+                    <p className="font-bold text-pink-900 text-lg">
+                      Order #{order.order_id}
+                    </p>
+                    <p className="text-pink-500 text-sm">
+                      {new Date(order.createdAt).toLocaleDateString()}
+                    </p>
+                    <p className="text-pink-700 font-medium">
+                      Rs. {order.total_amount}
+                    </p>
                   </div>
-                  <span className="px-4 py-1 bg-pink-100 text-pink-600 rounded-full font-semibold">
+
+                  <span
+                    className={`px-4 py-1 rounded-full text-sm font-semibold ${
+                      order.status === "Pending"
+                        ? "bg-yellow-100 text-yellow-700"
+                        : order.status === "Shipped"
+                        ? "bg-blue-100 text-blue-700"
+                        : "bg-green-100 text-green-700"
+                    }`}
+                  >
                     {order.status}
                   </span>
                 </div>
               ))}
             </div>
           ) : (
-            <div className="text-center">
-              <span className="text-2xl mb-4 block">🔍</span>
-              <p className="text-pink-900/60 font-semibold text-xl">No Orders Found</p>
+            <div className="text-center py-20">
+              <p className="text-2xl">🛒</p>
+              <p className="text-pink-500 font-semibold mt-2">
+                No orders found
+              </p>
             </div>
           )}
         </div>
 
-        <button 
-          onClick={() => navigate("/shop")}
-           className="mt-10 w-full md:w-auto px-10 py-4 rounded-2xl text-lg font-semibold transition-all duration-300 
-            bg-pink-100 text-pink-600 hover:bg-pink-200 hover:text-pink-700 border border-pink-200"
-            >
-             ← Return to Shop
+        <button
+          onClick={() => navigate("/viewproductlist")}
+          className="mt-10 px-10 py-4 rounded-2xl bg-pink-100 text-pink-600 hover:bg-pink-200 font-semibold"
+        >
+          ← Continue Shopping
         </button>
       </div>
     </div>
   );
-}
+};
 
 export default ViewOrders;

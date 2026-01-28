@@ -8,7 +8,8 @@ import {
   FaUser,
   FaTrash,
 } from "react-icons/fa";
-import { getUser, logout } from "../../protected/Auth";
+import { getUser} from "../../protected/Auth";
+import { logout } from "../../services/auth";
 
 const AdminCard = () => {
   const admin = getUser();
@@ -49,7 +50,7 @@ const AdminCard = () => {
         </Link>
 
         <Link
-          to="/vieworders"
+          to="/viewadminorder"
           className="flex items-center gap-3 p-2 hover:bg-gray-100 rounded"
         >
           <FaShoppingCart /> Orders
