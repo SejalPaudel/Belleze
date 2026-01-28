@@ -86,6 +86,10 @@ export const addToWishListApi = (data) => Api.post("/api/wishlist/addwishlist", 
 export const getWishListApi = () => Api.get("/api/wishlist/getwishlist", authConfig());
 export const removeFromWishListApi = (productId) => Api.delete(`/api/wishlist/removewishlist/${productId}`, authConfig());
 export const moveToCartApi = (productId) => Api.post(`/api/wishlist/movetocart/${productId}`, {}, authConfig());
+export const editProductApi = (productId, data) => ApiFormData.put(`/api/product/updateProduct/${productId}`, data, authConfig);
+export const updateReviewApi = (reviewId, data) => Api.put(`/api/review/updatereview/${reviewId}`, data, authConfig());
+
+
 
 //order
 export const placeOrderApi = (data) => Api.post("/api/order/place", data, authConfig());

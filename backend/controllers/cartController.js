@@ -4,68 +4,20 @@ const Product = require('../models/productModel');
 
 const addToCart = async (req, res) => {
     try {
-        const userId = req.user.id;
-        const { productId, quantity } = req.body;
+        const { productId, quantity, userId } = req.body;
+        
+        let item = await Cart.findOne({ where: { userId, productId } });
 
-        if (!productId || !quantity) {
-            return res.status(400).json({
-                success: false,
-                message: "Product ID and quantity are required"
-            })
-        }
-        const product = await Product.findByPk(productId);
-        if (!product) {
-            return res.status(404).json({
-                success: false,
-                message: "Product not found"
-            })
+        if (item) {
+            item.quantity += quantity;
+            await item.save();
+        } else {
+            item = await Cart.create({ userId, productId, quantity });
         }
 
-        const existingItem = await Cart.findOne({
-            where: {
-                user_id: userId,
-                product_id: productId
-            }
-        })
-
-        if (existingItem) {
-            const newQuantity = existingItem.quantity + quantity;
-            if (newQuantity > product.stock) {
-                return res.status(400).json({
-                    success: false,
-                    message: `Only ${product.stock} items in stock`
-                });
-            }
-            existingItem.quantity = newQuantity;
-            await existingItem.save();
-            return res.status(200).json({
-                success: true,
-                message: `Cart updated: ${newQuantity} item(s)`
-            });
-        }
-
-        if (quantity > product.stock) {
-            return res.status(400).json({
-                success: false,
-                message: `Only ${product.stock} items in stock`
-            });
-        }
-
-        await Cart.create({
-            user_id: userId,
-            product_id: productId,
-            quantity
-        });
-
-        res.status(200).json({
-            success: true,
-            message: `${quantity} item(s) added to cart`
-        });
+        res.status(200).json({ success: true, message: "Item added to cart!" });
     } catch (error) {
-        res.status(500).json({
-            success: false,
-            message: error.message
-        });
+        res.status(500).json({ success: false, message: error.message });
     }
 };
 
@@ -224,7 +176,6 @@ const removeCartItem = async (req, res) => {
 };
 
 module.exports = {
-    addToCart,
     getCartByUser,
     updateCartQuantity,
     clearCart,

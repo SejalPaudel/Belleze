@@ -43,6 +43,8 @@ import About from './pages/About';
 import AdminProfile from './pages/AdminProfile';
 import AdminEditProfile from './pages/AdminEditProfile';
 import ViewReview from './pages/ViewReview';
+import EditProduct from './pages/EditProduct';
+
 function App() {
   let isAdmin = false;
   const role = getUserRole();
@@ -90,6 +92,13 @@ function App() {
         <Route path="/viewadminorder" element={<ProtectedRoute allowedRoles={["admin"]} element={<ViewAdminOrders />}/>}/>
         <Route path="/admin/order/:id" element={<ProtectedRoute allowedRoles={["admin"]} element={<OrderDetailsAdmin />} />} />
 
+        <Route path="/forgotpassword" element={<ForgotPassword/>} />
+        <Route path="/sortproducts" element={<ProductSort/>} />
+        <Route path="/skinquiz" element={<SkinTypeQuiz/>} />
+        <Route path="/editreview" element={<EditReview/>} />
+        <Route path="/viewproductlist" element={<ViewProductList/>} />
+        <Route path="/deleteaccount" element={<ProtectedRoute allowedRoles={["user","admin"]} element={<DeleteAccount />} />} />
+        <Route path="/editproduct/:id" element={<ProtectedRoute allowedRoles={["admin"]} element={<EditProduct />} />} />
       </Routes>
       {isAdmin ? <></> : <Footer />}
 

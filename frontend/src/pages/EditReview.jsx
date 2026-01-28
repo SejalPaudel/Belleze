@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { useParams, useNavigate } from "react-router-dom";
-import axios from "axios";
+import { updateReviewApi, getProductReviewsApi } from "../services/api"; 
+import toast from "react-hot-toast";
 
 const EditReview = () => {
   const { reviewId } = useParams();
@@ -9,25 +10,17 @@ const EditReview = () => {
   const [rating, setRating] = useState(1);
   const [comment, setComment] = useState("");
   const [loading, setLoading] = useState(false);
-  const [error, setError] = useState("");
-  const [success, setSuccess] = useState("");
 
   useEffect(() => {
     const fetchReview = async () => {
       try {
-        const res = await axios.get(
-          `http://localhost:5000/api/reviews/${reviewId}`,
-          {
-            headers: {
-              Authorization: `Bearer ${localStorage.getItem("token")}`,
-            },
-          }
-        );
-
-        setRating(res.data.rating);
-        setComment(res.data.comment);
+        const res = await getProductReviewsApi(reviewId); 
+        if (res.data.review) {
+          setRating(res.data.review.rating);
+          setComment(res.data.review.comment);
+        }
       } catch (err) {
-        setError("Unable to load review");
+        toast.error("Unable to load review");
       }
     };
 
@@ -36,35 +29,27 @@ const EditReview = () => {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    setError("");
-    setSuccess("");
 
     if (!comment.trim()) {
-      setError("Review comment cannot be empty");
+      toast.error("Review comment cannot be empty");
       return;
     }
 
     if (rating < 1 || rating > 5) {
-      setError("Rating must be between 1 and 5");
+      toast.error("Rating must be between 1 and 5");
       return;
     }
 
     try {
       setLoading(true);
-      await axios.put(
-        `http://localhost:5000/api/reviews/${reviewId}`,
-        { rating, comment },
-        {
-          headers: {
-            Authorization: `Bearer ${localStorage.getItem("token")}`,
-          },
-        }
-      );
+      const res = await updateReviewApi(reviewId, { rating, comment });  // ✅ Use API
 
-      setSuccess("Review updated successfully!");
-      setTimeout(() => navigate(-1), 1500);
+      if (res.data.success) {
+        toast.success("Review updated successfully!");
+        setTimeout(() => navigate(-1), 1500);
+      }
     } catch (err) {
-      setError("Failed to update review");
+      toast.error(err.response?.data?.message || "Failed to update review");
     } finally {
       setLoading(false);
     }
@@ -77,20 +62,7 @@ const EditReview = () => {
           Edit Your Review
         </h2>
 
-        {error && (
-          <p className="bg-red-100 text-red-600 p-2 rounded mb-3 text-sm">
-            {error}
-          </p>
-        )}
-
-        {success && (
-          <p className="bg-green-100 text-green-600 p-2 rounded mb-3 text-sm">
-            {success}
-          </p>
-        )}
-
         <form onSubmit={handleSubmit} className="space-y-4">
-          {/* Rating */}
           <div>
             <label className="block text-sm font-medium mb-1">
               Rating (1–5)
@@ -108,7 +80,6 @@ const EditReview = () => {
             </select>
           </div>
 
-          {/* Comment */}
           <div>
             <label className="block text-sm font-medium mb-1">
               Review Comment
@@ -122,7 +93,6 @@ const EditReview = () => {
             />
           </div>
 
-          {/* Actions */}
           <div className="flex gap-3">
             <button
               type="submit"
@@ -147,4 +117,3 @@ const EditReview = () => {
 };
 
 export default EditReview;
-

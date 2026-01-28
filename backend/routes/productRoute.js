@@ -1,7 +1,6 @@
 
-const { getAllProducts, getCategories,getProductDetails,getRelatedProducts, getProductsByCategory, updateProduct, deleteProduct, addProduct } = require("../controllers/productController");
+const { getAllProducts, getCategories,getProductDetails,getRelatedProducts, getProductsByCategory, updateProduct, deleteProduct, getSingleProduct } = require("../controllers/productController");
 const { searchProducts } = require("../controllers/searchController");
-
 
 const express = require("express").Router();
 const uploadProductImages = require("../helpers/multer");
@@ -17,6 +16,7 @@ express.get("/getRelated", getRelatedProducts);
 express.get("/getDetails/:id", getProductDetails);
 express.get("/getRelated", getRelatedProducts);
 
+
 express.get("/search", searchProducts)
 //for dashboard(fetch)
 express.get("/getallproducts", getAllProducts)
@@ -24,6 +24,6 @@ express.get("/getcategories", getCategories)
 express.get("/getproductsbycategory/:category", getProductsByCategory);
 
 express.put("/updateProduct/:id",authGuard,isAdmin,uploadProductImages,updateProduct);
-// express.get("/getProductById/:id", getProductById);
 express.delete("/deleteproduct/:id",authGuard,isAdmin, deleteProduct)
+express.get("/getsingleproduct/:id", getSingleProduct);
 module.exports = express;
