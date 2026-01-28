@@ -75,7 +75,7 @@ function App() {
         <Route path="/shop" element={<ViewCategories />} />
         <Route path="/changepassword" element={<ProtectedRoute allowedRoles={["user", "admin"]} element={<ChangePassword />} />} />
         <Route path="/shipping" element={<EnterShippingDetails />} />
-        <Route path="/addreview" element={<AddReview />} />
+        <Route path="/addreview/:productId" element={<AddReview />} />
         <Route path="/orders" element={<ViewOrders />} />
         <Route path="/placeorders" element={<PlaceOrder />} />
         <Route path="/viewallusers" element={<ViewAllUsers />} />

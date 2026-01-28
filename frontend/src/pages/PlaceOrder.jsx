@@ -88,7 +88,7 @@ const PlaceOrder = () => {
       const response = await placeOrderApi(orderData);
       if (response.data.success) {
         // Clear cart
-        await clearCartApi();
+        // await clearCartApi();
         toast.success("Order placed successfully! 🛒", { id: loadingToast });
         setTimeout(() => navigate("/vieworderhistory"), 1500);
       } else {

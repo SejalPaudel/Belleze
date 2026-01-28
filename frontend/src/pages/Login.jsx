@@ -57,7 +57,6 @@ const Login = () => {
       } else {
         navigate("/userdash", { replace: true });
       }
-      window.location.reload()
     } catch (error) {
       console.error("Login error:", error);
       toast.error(error?.response?.data?.message || "Something went wrong");

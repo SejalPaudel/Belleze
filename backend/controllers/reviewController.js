@@ -22,7 +22,7 @@ const createReview = async (req, res) => {
         const existingReview = await Review.findOne({
             where: { 
                 product_id,
-                user_id 
+                user_id : userId
             }
         });
 
@@ -33,7 +33,7 @@ const createReview = async (req, res) => {
             });
         }
 
-        const Review = await Review.create({
+        const newReview = await Review.create({
             product_id,
             user_id: userId,
             rating,
@@ -43,7 +43,7 @@ const createReview = async (req, res) => {
         return res.status(201).json({
             success: true,
             message: "Review created successfully",
-            review: Review
+            review: newReview
         });
 
     } catch (error) {

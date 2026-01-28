@@ -43,7 +43,7 @@ const loginUser = async (req, res) => {
                 id: user.user_id,
                 role: user.role,
                 email: user.email,
-                username: user.username
+                username: user.username,
             },
             process.env.JWT_SECRET,
             { expiresIn: "1d" }

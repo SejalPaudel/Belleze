@@ -94,3 +94,7 @@ export const getOrdersApi = () => Api.get("/api/order/get_allorders", authConfig
 export const getOrderDetailsApi = (orderId) => Api.get("/api/order/getorder", { params: { orderId }, ...authConfig() });
 export const getAllOrdersAdminApi = (status) => Api.get("/api/order/get-all", { params: { status }, ...authConfig() });
 export const getOrderDetailsAdminApi = (orderId) => Api.get("/api/order/getorder-admin", { params: { orderId }, ...authConfig() });
+
+//review
+export const createReviewApi = (data) => Api.post("/api/review/createview", data, authConfig());
+export const deleteReviewApi = (reviewId) => Api.delete(`/api/review/deleteview/${reviewId}`, authConfig())

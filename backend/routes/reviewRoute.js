@@ -4,7 +4,7 @@ const authGuard = require('../helpers/authGuard');
 const express = require('express').Router();
 
 express.post("/createreview",authGuard, createReview);
-express.delete("/deletereview/:id", deleteReview);
+express.delete("/deletereview/:id", authGuard,deleteReview);
 express.get("/getreview/:id", authGuard, getReviewsByProduct);
 // express.put("/updatereview/:id", authGuard, updateReview);
 
