@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { fetchProducts, addProductApi } from "../services/api"; 
 import toast from "react-hot-toast";
+import AdminCard from "../component/dashboard/AdminCard"
 
 const Addproduct = () => {
   const [products, setProducts] = useState([]);
@@ -127,14 +128,18 @@ const Addproduct = () => {
       setLoading(false);
     }
   };
-
   return (
-    <div className="max-w-7xl mx-auto p-6">
-      <h1 className="text-3xl font-semibold mb-6">Add Product</h1>
+    <div className="w-full min-h-screen bg-gray-100 p-6">
+      <div className="flex flex-col md:flex-row gap-6 w-full">
+        <div className="w-full md:w-72 flex-shrink-0 md:sticky md:top-6">
+          <AdminCard />
+        </div>
 
+        <div className="flex-1">
+          <div className="bg-white p-6 rounded-xl shadow-md border border-gray-200 mb-10">
+            <h1 className="text-3xl font-semibold mb-6">Add Product</h1>
       <form
         onSubmit={handleSubmit}
-        className="bg-white p-6 rounded-xl shadow-md mb-10"
         encType="multipart/form-data"
       >
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -157,10 +162,12 @@ const Addproduct = () => {
           <textarea name="howToUse" placeholder="How To Use" value={formData.howToUse} onChange={handleChange} className="border rounded-lg p-3 md:col-span-2" />
         </div>
 
-        <button type="submit" disabled={loading} className="mt-6 bg-blue-600 hover:bg-blue-700 text-white px-6 py-3 rounded-lg">
+        <button type="submit" disabled={loading} className="mt-6 bg-pink-600 hover:bg-pink-700 text-white px-6 py-3 rounded-lg">
           {loading ? "Adding..." : "Add Product"}
         </button>
       </form>
+      
+    </div>
 
       <h2 className="text-2xl font-semibold mb-4">Product List</h2>
 
@@ -178,6 +185,8 @@ const Addproduct = () => {
             {p.howToUse && <p className="text-sm text-gray-600">How To Use: {p.howToUse}</p>}
           </div>
         ))}
+      </div>
+      </div>
       </div>
     </div>
   );

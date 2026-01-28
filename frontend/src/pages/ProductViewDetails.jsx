@@ -1,5 +1,6 @@
 import { useState } from "react";
 import toast, { Toaster } from "react-hot-toast";
+import ViewReview from "./ViewReview";
 
 export default function ProductViewDetails() {
   const [quantity, setQuantity] = useState(1);
@@ -132,7 +133,6 @@ export default function ProductViewDetails() {
             </button>
           </div>
         </div>
-
       </div>
     </div>
   );

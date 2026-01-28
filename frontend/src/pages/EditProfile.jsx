@@ -1,4 +1,4 @@
-import React, { useState,useEffect} from "react";
+import React, { useState, useEffect } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import { getProfileApi, updateProfileApi } from "../services/api";
 import toast from "react-hot-toast";
@@ -17,39 +17,74 @@ const EditProfile = () => {
     address: "",
     dob: "",
     gender: "",
+    profileFile: null,     
+    previewImage: "",      
   });
 
-    useEffect(() => {
+  useEffect(() => {
     if (initialData) {
-      setFormData(initialData);
+      setFormData(prev => ({
+        ...prev,
+        ...initialData,
+        profileFile: null,
+        previewImage: initialData.profilePicture || "",
+      }));
+    } else {
+      const fetchProfile = async () => {
+        try {
+          const { data } = await getProfileApi();
+          setFormData(prev => ({
+            ...prev,
+            ...data,
+            profileFile: null,
+            previewImage: data.profilePicture || "",
+          }));
+        } catch (error) {
+          toast.error("Failed to load profile");
+        }
+      };
+      fetchProfile();
     }
-
-    const fetchProfile = async () => {
-      try {
-        const { data } = await getProfileApi();
-        setFormData(data);
-      } catch (error) {
-        toast.error("Failed to load profile");
-      }
-    };
-
-    fetchProfile();
-  }, []);
+  }, [initialData]);
 
   const handleChange = (e) => {
     const { name, value } = e.target;
     setFormData({ ...formData, [name]: value });
   };
 
+  const handleImageChange = (e) => {
+    const file = e.target.files[0];
+    if (!file) return;
+    setFormData(prev => ({
+      ...prev,
+      profileFile: file,
+      previewImage: URL.createObjectURL(file), 
+    }));
+  };
+
   const handleSave = async () => {
     try {
-      await updateProfileApi(formData);
-      toast.success("Profile updated successfully!");
-      navigate("/profile");
+      const data = new FormData();
+      data.append("username", formData.username);
+      data.append("email", formData.email);
+      data.append("phoneNumber", formData.phoneNumber);
+      data.append("address", formData.address);
+      data.append("dob", formData.dob);
+      data.append("gender", formData.gender);
+      if (formData.profileFile) data.append("profilePicture", formData.profileFile);
+
+      const response = await updateProfileApi(data); 
+      toast.success(response.data.message || "Profile updated!");
+
+      if (response.data.user) {
+        localStorage.setItem("user", JSON.stringify(response.data.user));
+        window.dispatchEvent(new Event("userUpdated"));
+      }
+
+      navigate("/profile", { state: { refresh: true } });
     } catch (error) {
-      toast.error(
-        error.response?.data?.message || "Failed to update profile"
-      );
+      toast.error(error.response?.data?.message || "Failed to update profile");
+      console.error("UPDATE PROFILE ERROR:", error.response?.data);
     }
   };
 
@@ -66,6 +101,40 @@ const EditProfile = () => {
             <h1 className="text-3xl font-bold">Edit Personal Information</h1>
             <p className="opacity-90">Update your details</p>
           </div>
+          <div className="bg-white rounded 2xl shadow-md p-8">
+          <div className= "flex justify-between items-center mb-8">
+            <h2 className="text-xl font-semibold">Personal Information</h2>
+            </div>
+
+          <div className="mb-6 flex items-center gap-6">
+            <div className="w-24 h-24 rounded-full overflow-hidden bg-gray-200 relative">
+              <img
+              src={formData.previewImage
+                ? formData.previewImage.startsWith("blob:") 
+                ? formData.previewImage
+                : `${import.meta.env.VITE_API_BASE_URL}${formData.previewImage}?t=${Date.now()}` 
+                : "/src/assets/user.png"
+              }
+              alt={formData.username || "Profile"}
+              className="w-full h-full object-cover rounded-full"
+              />
+            </div>
+
+            <label
+              htmlFor="profilePicture"
+              className="cursor-pointer bg-pink-400 hover:bg-pink-500 text-white px-4 py-2 rounded-md select-none"
+            >
+              Change Picture
+            </label>
+
+            <input
+              type="file"
+              id="profilePicture"
+              accept="image/*"
+              className="hidden"
+              onChange={handleImageChange}
+            />
+          </div>
 
           <div className="bg-white rounded-2xl shadow-md p-8">
             <div className="flex justify-between items-center mb-8">
@@ -75,9 +144,7 @@ const EditProfile = () => {
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
 
               <div>
-                <label className="text-gray-500 text-sm mb-1 block">
-                  👤 Username
-                </label>
+                <label className="text-gray-500 text-sm mb-1 block">👤 Username</label>
                 <input
                   name="username"
                   value={formData.username}
@@ -87,9 +154,7 @@ const EditProfile = () => {
               </div>
 
               <div>
-                <label className="text-gray-500 text-sm mb-1 block">
-                  📧 Email
-                </label>
+                <label className="text-gray-500 text-sm mb-1 block">📧 Email</label>
                 <input
                   type="email"
                   name="email"
@@ -100,9 +165,7 @@ const EditProfile = () => {
               </div>
 
               <div>
-                <label className="text-gray-500 text-sm mb-1 block">
-                  📞 Phone Number
-                </label>
+                <label className="text-gray-500 text-sm mb-1 block">📞 Phone Number</label>
                 <input
                   name="phoneNumber"
                   value={formData.phoneNumber}
@@ -112,9 +175,7 @@ const EditProfile = () => {
               </div>
 
               <div>
-                <label className="text-gray-500 text-sm mb-1 block">
-                  🎂 Date of Birth
-                </label>
+                <label className="text-gray-500 text-sm mb-1 block">🎂 Date of Birth</label>
                 <input
                   type="date"
                   name="dob"
@@ -125,9 +186,7 @@ const EditProfile = () => {
               </div>
 
               <div>
-                <label className="text-gray-500 text-sm mb-1 block">
-                  ⚧ Gender
-                </label>
+                <label className="text-gray-500 text-sm mb-1 block">⚧ Gender</label>
                 <select
                   name="gender"
                   value={formData.gender}
@@ -142,9 +201,7 @@ const EditProfile = () => {
               </div>
 
               <div className="md:col-span-2">
-                <label className="text-gray-500 text-sm mb-1 block">
-                  📍 Address
-                </label>
+                <label className="text-gray-500 text-sm mb-1 block">📍 Address</label>
                 <input
                   name="address"
                   value={formData.address}
@@ -169,7 +226,7 @@ const EditProfile = () => {
                 Save Changes
               </button>
             </div>
-
+          </div>
           </div>
         </div>
       </div>

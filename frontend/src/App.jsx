@@ -19,6 +19,9 @@ import ProtectedRoute from "./protected/ProtectedRoute";
 import Addproduct from './pages/Addproduct';
 import AdminDashboard from "./pages/AdminDashboard";
 import Footer from './component/Footer';
+import AdminProfile from './pages/AdminProfile';
+import AdminEditProfile from './pages/AdminEditProfile';
+import ViewReview from './pages/ViewReview';
 function App() {
 
 return (
@@ -37,9 +40,12 @@ return (
         <Route path="/viewcart" element={<Cart/>} />
         <Route path="/shippingdetails" element={<EnterShippingDetails/>}/>
         <Route path="/editprofile" element={<EditProfile/>} />
+        <Route path="/admineditprofile" element={<AdminEditProfile/>} />
         <Route path="/profile" element={<Profile/>} />
         <Route path="/addproduct" element={<ProtectedRoute allowedRoles={["admin"]} element={<Addproduct />} />}/>
+        <Route path="/adminprofile" element={<AdminProfile/>} />
        <Route path="/admindash" element={<AdminDashboard />} />
+        <Route path="/reviews/:productId" element={<ViewReview />} />
       </Routes>
       <Footer />
     </Router>
