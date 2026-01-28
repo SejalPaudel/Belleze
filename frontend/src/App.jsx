@@ -90,9 +90,6 @@ function App() {
         <Route path="/viewadminorder" element={<ProtectedRoute allowedRoles={["admin"]} element={<ViewAdminOrders />}/>}/>
         <Route path="/admin/order/:id" element={<ProtectedRoute allowedRoles={["admin"]} element={<OrderDetailsAdmin />} />} />
 
-
-
-        <Route path="/reviews/:productId" element={<ViewReview />} />
       </Routes>
       {isAdmin ? <></> : <Footer />}
 

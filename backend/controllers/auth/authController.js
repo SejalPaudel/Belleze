@@ -43,7 +43,8 @@ const loginUser = async (req, res) => {
                 id: user.user_id,
                 role: user.role,
                 email: user.email,
-                username: user.username
+                username: user.username,
+                profilePicture: user.profilePicture
             },
             process.env.JWT_SECRET,
             { expiresIn: "1d" }
@@ -53,6 +54,13 @@ const loginUser = async (req, res) => {
             success: true,
             message: "User logged in successfully",
             token,
+            user: {
+                user_id: user.user_id,
+                username: user.username,
+                email: user.email,
+                role: user.role,
+                profilePicture: user.profilePicture
+            }
         });
 
     } catch (error) {

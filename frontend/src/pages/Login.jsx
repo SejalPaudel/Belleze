@@ -52,6 +52,8 @@ const Login = () => {
 
       const decoded = jwtDecode(response.data.token);
 
+      window.dispatchEvent(new Event("userLogin"));
+
       if (decoded.role === "admin") {
         navigate("/admindash", { replace: true });
       } else {

@@ -93,5 +93,6 @@ export const getOrdersApi = () => Api.get("/api/order/get_allorders", authConfig
 export const getOrderDetailsApi = (orderId) => Api.get("/api/order/getorder", { params: { orderId }, ...authConfig() });
 export const getAllOrdersAdminApi = (status) => Api.get("/api/order/get-all", { params: { status }, ...authConfig() });
 export const getOrderDetailsAdminApi = (orderId) => Api.get("/api/order/getorder-admin", { params: { orderId }, ...authConfig() });
+export const updateOrderStatusApi = (orderId, status) => Api.put(`/api/order/update-status/${orderId}`, { status }, authConfig());
 
-export const getProductReviewsApi = (productId) => Api.get(`/api/reviews/${productId}`);
+export const getProductReviewsApi = (productId) => Api.get(`/api/review/${productId}`);

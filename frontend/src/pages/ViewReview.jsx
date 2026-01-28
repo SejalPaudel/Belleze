@@ -1,20 +1,23 @@
 import { useEffect, useState } from "react";
-import { useNavigate, useParams } from "react-router-dom";
+import { useNavigate } from "react-router-dom";  // ✅ Remove useParams
 import { getProductReviewsApi } from "../services/api";
+import toast from "react-hot-toast";
 
-const ViewReview = () => {
+const ViewReview = ({ productId }) => {  // ✅ Accept productId as prop
   const navigate = useNavigate();
-  const { productId } = useParams(); 
   const [reviews, setReviews] = useState([]);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
+    if (!productId) return;  // ✅ Guard clause
+    
     const fetchReviews = async () => {
       try {
         const res = await getProductReviewsApi(productId);
-        setReviews(res.data.reviews);
+        setReviews(res.data.reviews || []);
       } catch (error) {
-        console.error("Failed to load reviews");
+        console.error("Failed to load reviews", error);
+        // Don't show error toast - reviews are optional
       } finally {
         setLoading(false);
       }
@@ -22,6 +25,8 @@ const ViewReview = () => {
 
     fetchReviews();
   }, [productId]);
+
+  if (!productId) return null;  // ✅ Don't render if no productId
 
   const averageRating =
     reviews.length > 0
@@ -65,30 +70,35 @@ const ViewReview = () => {
         <p className="text-center text-pink-600">Loading reviews...</p>
       ) : reviews.length === 0 ? (
         <p className="text-center text-pink-600 text-lg font-medium">
-          No reviews yet
+          No reviews yet. Be the first to review!
         </p>
       ) : (
         <div className="space-y-6">
           {reviews.map((review) => (
             <div
-              key={review._id}
-              className="p-6 bg-pink-50 border border-pink-100 rounded-2xl"
+              key={review.review_id}
+              className="p-6 bg-pink-50 border border-pink-100 rounded-2xl hover:shadow-md transition"
             >
-              <div className="flex justify-between mb-2">
-                <h4 className="font-bold text-pink-900">
-                  {review.userName}
-                </h4>
-                <span className="text-sm text-pink-500">
-                  {new Date(review.createdAt).toLocaleDateString()}
-                </span>
+              <div className="flex justify-between items-start mb-3">
+                <div>
+                  <h4 className="font-bold text-pink-900">
+                    Reviewer #{review.user_id}
+                  </h4>
+                  <span className="text-sm text-pink-500">
+                    {new Date(review.createdAt).toLocaleDateString("en-US", {
+                      year: "numeric",
+                      month: "long",
+                      day: "numeric",
+                    })}
+                  </span>
+                </div>
+                <div className="text-yellow-400 text-lg flex gap-1">
+                  {"★".repeat(review.rating)}
+                  {"☆".repeat(5 - review.rating)}
+                </div>
               </div>
 
-              <div className="text-yellow-400 text-xl mb-2">
-                {"★".repeat(review.rating)}
-                {"☆".repeat(5 - review.rating)}
-              </div>
-
-              <p className="text-pink-900">{review.comment}</p>
+              <p className="text-pink-900 leading-relaxed">{review.comment}</p>
             </div>
           ))}
         </div>

@@ -136,11 +136,6 @@ const EditProfile = () => {
             />
           </div>
 
-          <div className="bg-white rounded-2xl shadow-md p-8">
-            <div className="flex justify-between items-center mb-8">
-              <h2 className="text-xl font-semibold">Personal Information</h2>
-            </div>
-
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
 
               <div>
@@ -230,7 +225,6 @@ const EditProfile = () => {
           </div>
         </div>
       </div>
-    </div>
   );
 };
 

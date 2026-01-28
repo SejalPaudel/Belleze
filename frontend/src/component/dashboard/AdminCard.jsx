@@ -1,39 +1,60 @@
 import React, { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { FaUsers, FaPlusCircle, FaShoppingCart, FaSignOutAlt, FaUser, FaTrash } from "react-icons/fa";
+import { logout } from "../../services/auth";
+import { getProfileApi } from "../../services/api";
 
 const AdminCard = () => {
   const navigate = useNavigate();
 
-  const [admin, setAdmin] = useState(() => {
-    try {
-      const localUser = localStorage.getItem("user");
-      return localUser
-        ? JSON.parse(localUser)
-        : { username: "", email: "", profilePicture: "" };
-    } catch {
-      console.warn("Invalid user data in localStorage, resetting...");
-      localStorage.removeItem("user");
-      return { username: "", email: "", profilePicture: "" };
-    }
+  const [admin, setAdmin] = useState({
+    username: "",
+    email: "",
+    profilePicture: ""
   });
+  const [loading, setLoading] = useState(true);
+
+  // Fetch fresh profile data
+  const fetchAdminProfile = async () => {
+    try {
+      setLoading(true);
+      const { data } = await getProfileApi();
+      setAdmin(data);
+      localStorage.setItem("user", JSON.stringify(data));
+      window.dispatchEvent(new Event("userUpdated"));
+    } catch (error) {
+      console.error("Failed to fetch admin profile:", error);
+      // Fallback to localStorage
+      const localUser = localStorage.getItem("user");
+      if (localUser) {
+        try {
+          setAdmin(JSON.parse(localUser));
+        } catch {
+          localStorage.removeItem("user");
+        }
+      }
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  // Fetch on mount AND when userUpdated event fires
+  useEffect(() => {
+    fetchAdminProfile();
+  }, []);
 
   useEffect(() => {
     const syncUser = () => {
-      try {
-        const localUser = localStorage.getItem("user");
-        if (localUser) setAdmin(JSON.parse(localUser));
-      } catch {
-        console.warn("Invalid localStorage user during update");
-        localStorage.removeItem("user");
-      }
+      fetchAdminProfile();
     };
 
     window.addEventListener("userUpdated", syncUser);
+    window.addEventListener("userLogin", syncUser);
     window.addEventListener("storage", syncUser);
 
     return () => {
       window.removeEventListener("userUpdated", syncUser);
+      window.removeEventListener("userLogin", syncUser);
       window.removeEventListener("storage", syncUser);
     };
   }, []);
@@ -43,8 +64,7 @@ const AdminCard = () => {
     : null;
 
   const handleLogout = () => {
-    localStorage.removeItem("token");
-    localStorage.removeItem("user");
+    logout();
     navigate("/login");
   };
 
@@ -61,13 +81,15 @@ const AdminCard = () => {
             />
           ) : (
             <span className="text-2xl text-gray-500 font-semibold">
-              {admin.username?.charAt(0)?.toUpperCase()}
+              {admin.username?.charAt(0)?.toUpperCase() || "A"}
             </span>
           )}
         </div>
 
-        <h2 className="mt-2 font-semibold text-gray-800">{admin.username || "Admin"}</h2>
-        <p className="text-sm text-gray-500">{admin.email}</p>
+        <h2 className="mt-2 font-semibold text-gray-800">
+          {loading ? "Loading..." : (admin.username || "Admin")}
+        </h2>
+        <p className="text-sm text-gray-500">{admin.email || "-"}</p>
         <Link to="/admineditprofile" className="mt-1 text-sm text-pink-500 hover:underline">
           Edit Profile →
         </Link>
@@ -82,7 +104,7 @@ const AdminCard = () => {
           <FaUser /> Profile
         </Link>
 
-        <Link to="/vieworders" className="flex items-center gap-3 p-2 hover:bg-gray-100 rounded">
+        <Link to="/viewadminorder" className="flex items-center gap-3 p-2 hover:bg-gray-100 rounded">
           <FaShoppingCart /> Orders
         </Link>
 

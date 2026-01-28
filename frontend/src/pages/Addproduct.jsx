@@ -173,7 +173,7 @@ const Addproduct = () => {
 
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
         {products?.map((p) => (
-          <div key={p.id} className="bg-white rounded-xl shadow-sm p-4">
+          <div key={p.product_id} className="bg-white rounded-xl shadow-sm p-4">
             {p.thumbnail && (<img src={`${import.meta.env.VITE_API_BASE_URL}${p.thumbnail}`} alt={p.name} className="h-40 w-full object-cover rounded-lg mb-4" />)}
             <h3 className="font-semibold">{p.name}</h3>
             <p className="text-sm text-gray-500">{p.category}</p>
@@ -183,6 +183,16 @@ const Addproduct = () => {
             <p className="text-sm text-gray-600">Description: {p.description}</p>
             {p.ingredients && <p className="text-sm text-gray-600">Ingredients: {p.ingredients}</p>}
             {p.howToUse && <p className="text-sm text-gray-600">How To Use: {p.howToUse}</p>}
+
+            <div className="flex gap-2 mt-4">
+              <button onClick={() => navigate(`/editproduct/${p.product_id}`)}
+              className="flex-1 bg-blue-500 hover:bg-blue-600 text-white px-3 py-2 rounded text-sm">
+              Edit</button>
+              <button onClick={() => handleDeleteProduct(p.product_id)}
+              className="flex-1 bg-red-500 hover:bg-red-600 text-white px-3 py-2 rounded text-sm">
+              Delete
+              </button>
+           </div>
           </div>
         ))}
       </div>

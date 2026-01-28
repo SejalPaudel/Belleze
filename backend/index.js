@@ -21,15 +21,12 @@ app.use("/api/shipping", require('./routes/shippingRoute'));
 app.use("/api/order", require('./routes/orderRoute'));
 
 app.use("/api/cart", require('./routes/cartRoute'));
-<<<<<<< HEAD
 
 app.use("/api/reviews", require("./routes/reviewRoute"));
-=======
 app.use("/api/wishlist", require('./routes/wishlistRoute'));
 app.use("/api/review", require('./routes/reviewRoute'));
 
 app.use("/api/quiz", require('./routes/quizRoute'));
->>>>>>> bf97249913c63ea0c994f05eb49270c38dd74b7f
 
 app.get("/", (req, res) => {
     res.json({ message: "Welcome to our App!!"});

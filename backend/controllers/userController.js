@@ -129,41 +129,29 @@ const getUserProfile = async (req, res) => {
 // };
 const updateUserProfile = async (req, res) => {
   try {
+    console.log("REQ.USER:", req.user);
+    console.log("REQ.BODY:", req.body);
+    console.log("REQ.FILE:", req.file);
+
     const user = req.user;
     const { username, email, phoneNumber, address, dob, gender } = req.body;
 
-    if (username !== undefined) user.username = username;
-    if (email !== undefined) user.email = email;
-    if (phoneNumber !== undefined) user.phoneNumber = phoneNumber;
-    if (address !== undefined) user.address = address;
-    if (dob !== undefined) user.dob = dob;
-    if (gender !== undefined) user.gender = gender;
-
-    if (req.file) {
-      user.profilePicture = `/uploads/profile/${req.file.filename}`;
-    }
+    if (username) user.username = username;
+    if (email) user.email = email;
+    if (phoneNumber) user.phoneNumber = phoneNumber;
+    if (address) user.address = address;
+    if (dob) user.dob = dob;
+    if (gender) user.gender = gender;
+    if (req.file) user.profilePicture = `/uploads/profile/${req.file.filename}`;
 
     await user.save();
-
-    res.json({
-      success: true,
-      message: "Profile updated successfully",
-      user: {
-        user_id: user.user_id,
-        username: user.username,
-        email: user.email,
-        phoneNumber: user.phoneNumber,
-        address: user.address,
-        dob: user.dob,
-        gender: user.gender,
-        role: user.role,
-        profilePicture: user.profilePicture,
-      },
-    });
+    res.json({ message: "Profile updated successfully", user });
   } catch (err) {
-    res.status(500).json({ message: "Server error" });
+    console.error("UPDATE PROFILE ERROR:", err.message);
+    res.status(500).json({ message: "Server error", error: err.message });
   }
 };
+
 
 
 
