@@ -10,6 +10,10 @@ const SkinQuiz = sequelize.define("SkinQuiz", {
     type: DataTypes.JSON,
     allowNull: false,
   },
+  result: {
+      type: DataTypes.STRING, 
+      allowNull: false,
+  }
 });
 
 module.exports = SkinQuiz;

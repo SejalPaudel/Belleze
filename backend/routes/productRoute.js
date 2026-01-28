@@ -1,5 +1,5 @@
 
-const { getAllProducts, getCategories,getProductDetails,getRelatedProducts, getProductsByCategory, updateProduct, deleteProduct, getSingleProduct, addProduct } = require("../controllers/productController");
+const { getAllProducts, getCategories,getProductDetails,getRelatedProducts, getProductsByCategory, updateProduct, deleteProduct, getSingleProduct, addProduct, getSuggestedProducts} = require("../controllers/productController");
 const { searchProducts } = require("../controllers/searchController");
 
 const express = require("express").Router();
@@ -14,12 +14,12 @@ express.get("/productdetails/:id", getProductDetails);
 
 
 express.get("/search", searchProducts)
-//for dashboard(fetch)
+
 express.get("/getallproducts", getAllProducts)
 express.get("/getcategories", getCategories)
 express.get("/getproductsbycategory/:category", getProductsByCategory);
 
 express.put("/updateProduct/:id",authGuard,isAdmin,uploadProductImages,updateProduct);
 express.delete("/deleteproduct/:id",authGuard,isAdmin, deleteProduct)
-express.get("/getsingleproduct/:id", getSingleProduct);
+
 module.exports = express;

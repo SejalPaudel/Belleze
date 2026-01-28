@@ -1,6 +1,6 @@
 const SkinQuiz = require("../models/skinquizModel.js");
 
-// Save quiz result
+
 const submitQuiz = async (req, res) => {
   try {
     const { skinType, answers } = req.body;
@@ -23,7 +23,7 @@ const submitQuiz = async (req, res) => {
   }
 };
 
-// Get all quiz results
+
 const getResults = async (req, res) => {
   try {
     const results = await SkinQuiz.findAll({
@@ -35,5 +35,20 @@ const getResults = async (req, res) => {
   }
 };
 
+const saveSkinQuiz = async (req, res) => {
+  try {
+    const { skinType } = req.body;
 
-module.exports = { submitQuiz, getResults };
+    const quiz = await SkinQuiz.create({
+      user: req.user._id,
+      skinType,
+    });
+
+    res.status(201).json(quiz);
+  } catch (error) {
+    res.status(500).json({ message: "Failed to save skin quiz" });
+  }
+};
+
+
+module.exports = { submitQuiz, getResults, saveSkinQuiz };

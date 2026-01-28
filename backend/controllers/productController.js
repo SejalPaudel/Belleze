@@ -102,7 +102,7 @@ const getAllProducts = async (req, res) => {
 };
 
 
-//for dashboard (categories)
+
 const getCategories = async (req, res) => {
   try {
     const categories = await Product.findAll({
@@ -211,10 +211,10 @@ const addProduct = async (req, res) => {
       });
     }
 
-    // Single image
+    
     const thumbnail = `/uploads/${req.files.thumbnail[0].filename}`;
 
-    // Multiple images
+    
     const images = req.files?.images ? req.files.images.map(f => `/uploads/${f.filename}`) : [];
 
     const product = await Product.create({
@@ -274,18 +274,8 @@ const updateProduct = async (req, res) => {
   }
 };
 
-const getSingleProduct = async (req, res) => {
-  try {
-    const product = await Product.findByPk(req.params.id);
 
-    if (!product)
-      return res.status(404).json({ message: "Product not found" });
 
-    res.json(product);
-  } catch (error) {
-    res.status(500).json({ message: error.message });
-  }
-};
 
 
 
@@ -294,9 +284,9 @@ module.exports = {
     getRelatedProducts,
     getAllProducts,
     getCategories,
-    getSingleProduct,
- 
-  
+    
+    
+
   addProduct,
   deleteProduct,
   updateProduct,

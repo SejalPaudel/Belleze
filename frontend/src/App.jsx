@@ -73,7 +73,7 @@ function App() {
         <Route path="/addproduct" element={<ProtectedRoute allowedRoles={["admin"]} element={<Addproduct />} />} />
          <Route path="/adminprofile" element={<AdminProfile/>} />
        <Route path="/admindash" element={<AdminDashboard />} />
-        <Route path='/wishlist' element={<Wishlist />}></Route>
+        <Route path='/wishlist' element={<Wishlist />}></Route>    
         <Route path="/forgotpassword" element={<ForgotPassword />} />
         <Route path="/sortproducts" element={<ProductSort />} />
         <Route path="/skinquiz" element={<SkinTypeQuiz />} />
