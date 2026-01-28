@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import toast, { Toaster } from "react-hot-toast";
-import { addToCartApi, addToWishListApi, getProductDetailsApi } from "../services/api";
+import { addToCartApi, addToWishListApi, getProductDetailsApi, } from "../services/api";
 
 const ProductViewDetails = () => {
   const { id } = useParams();

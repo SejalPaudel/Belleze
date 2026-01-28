@@ -1,5 +1,5 @@
 const { loginUser, registerUser, sendOtp, verifyOtp, resetPassword } = require("../controllers/auth/authController");
-const { getUserProfile, updateUserProfile, changePassword, deleteMyAccount } = require("../controllers/userController");
+const { getUserProfile, updateUserProfile, changePassword, deleteMyAccount, getAllUsers } = require("../controllers/userController");
 const authGuard = require("../helpers/authGuard");
 const isAdmin = require("../helpers/isAdmin");
 const protect = require("../helpers/protect");

@@ -50,7 +50,7 @@ const AdminCard = () => {
         </Link>
 
         <Link
-          to="/vieworders"
+          to="/viewadminorder"
           className="flex items-center gap-3 p-2 hover:bg-gray-100 rounded"
         >
           <FaShoppingCart /> Orders
