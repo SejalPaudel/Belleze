@@ -3,16 +3,12 @@ const { addProduct, getAllProducts,updateProduct, saveProduct, getProductDetails
 const { searchProducts } = require("../controllers/searchController");
 const authGuard = require("../helpers/authGuard");
 
-const express = require("express").Router;
+const express = require("express").Router();
 
 const uploadProductImages = require("../helpers/multer");
 const isAdmin = require("../helpers/isAdmin");
 
-express.post("/addproduct",authGuard,isAdmin,uploadProductImages,addProduct);
 express.get("/getProducts",getAllProducts);
-express.put("/updateProduct",authGuard,isAdmin,uploadProductImages,updateProduct);
-
-express.post("/saveProduct", saveProduct);
 express.get("/getDetails/:id", getProductDetails);
 express.get("/getRelated", getRelatedProducts);
 

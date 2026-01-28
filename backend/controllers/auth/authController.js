@@ -114,10 +114,10 @@ const registerUser = async (req, res) => {
         });
 
     } catch (error) {
-        console.error("Register error",error);
+        console.error("Register error",error.error ? error.errors.map(e=> e.message):error.message);
         return res.status(500).json({
             success: false,
-            message: error.message
+            message: error.errors ? error.errors.map(e => e.message).join(","): error.message
         });
     }
 };

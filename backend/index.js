@@ -18,7 +18,8 @@ app.use("/api/product", require('./routes/productRoute'));
 app.use("/api/shipping", require('./routes/shippingRoute'));
 
 app.use("/api/cart", require('./routes/cartRoute'));
-app.use("/api/user", require('./routes/userRoute'));
+
+app.use("/api/reviews", require("./routes/reviewRoute"));
 
 app.get("/", (req, res) => {
     res.json({ message: "Welcome to our App!!"});
