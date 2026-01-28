@@ -36,6 +36,8 @@ import Footer from './component/Footer';
 import Wishlist from './pages/Wishlist';
 import { getUserRole } from './protected/Auth';
 import Landing from './pages/Landing';
+import Contact from './pages/ContactPage';
+import About from './pages/About';
 
 function App() {
   let isAdmin = false;
@@ -79,7 +81,12 @@ function App() {
         <Route path="/vieworderhistory" element={<OrderHistory/>} />
         <Route path="/viewadminorder" element={<ViewAdminOrder/>} />
         <Route path="/orderdetails/:orderId" element={<UserOrderDetails/>} />
+        <Route path="/product/:id" element={<ProductViewDetails />} />
+        <Route path="/contact" element={<Contact />} />
+        <Route path="/about" element={<About />} />
         
+        
+
 
 
       </Routes>

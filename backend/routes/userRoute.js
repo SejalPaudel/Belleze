@@ -18,6 +18,6 @@ express.put("/forgotpassword/resetpassword", resetPassword);
 
 express.delete("/deleteuser", authGuard, deleteMyAccount);
 express.put("/changepassword",authGuard, changePassword);
-express.get("/viewallusers",authGuard,isAdmin, getAllUsers)
+// express.get("/viewallusers",authGuard,isAdmin, getAllUsers)
 
 module.exports = express;

@@ -34,7 +34,7 @@ export const getProductDetailsApi = (id) => {
   return Api.get(`/api/product/productdetails/${id}`);
 };
 
-export const getCartByUserApi = () => Api.get("/api/cart/get", authConfig());
+export const getCartByUserApi = () => Api.get("/api/cart/getCart", authConfig());
 
 export const getOrderDetailsApi = (orderId) => {
   if (!orderId) throw new Error("Order ID is required");
@@ -53,12 +53,14 @@ export const updateProfileApi = (data) => Api.put("/api/user/profile", data, aut
 export const updateCartQuantity = (productId, quantity ) => Api.put(`/api/cart/updateCart/${productId}`, { quantity }, authConfig());
 export const addToCartApi = (data) => Api.post("/api/cart/add", data, authConfig());
 export const clearCartApi = () => Api.delete("/api/cart/clearcart", authConfig());
+export const removeCartItemApi = (productId) => Api.delete(`/api/cart/removecartitem/${productId}`, authConfig()); //ritu
+
 
 export const deleteProductApi = (id) => Api.delete(`/api/product/deleteproduct/${id}`, authConfig())
 
 export const saveShippingApi = (data) => Api.post(`/api/shipping/saveShipping`, data, authConfig());
 export const getAllShippingApi =() => Api.get(`/api/shipping/getAllShipping`, config);
-export const changePasswordApi = (data) => Api.put('/api/user/change-password', data, authConfig());
+export const changePasswordApi = (data) => Api.put('/api/user/changepassword', data, authConfig());
 
 export const getProductByIdApi = (id) => Api.get(`/api/product/getProductById/${id}`)
 

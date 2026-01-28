@@ -8,7 +8,8 @@ import {
   FaUser,
   FaTrash,
 } from "react-icons/fa";
-import { getUser, logout } from "../../protected/Auth";
+import { getUser } from "../../protected/Auth";
+import { logout } from "../../services/auth";
 
 const AdminCard = () => {
   const admin = getUser();

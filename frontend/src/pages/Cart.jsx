@@ -1,8 +1,8 @@
 import { useEffect } from "react";
 import { useState } from "react";
-import { getCartByUserApi, updateCartQuantity } from "../services/api";
+import { clearCartApi, getCartByUserApi, removeCartItemApi, updateCartQuantity } from "../services/api";
 import toast from "react-hot-toast";
-import { useNavigate } from "react-router-dom"; 
+import { useNavigate } from "react-router-dom";
 
 export default function Cart() {
   const navigate = useNavigate();
@@ -51,6 +51,40 @@ export default function Cart() {
       toast.error(error.response?.data?.message || "Failed to update cart quantity");
     }
   };
+
+  const removeItem = async (productId) => {   //ritu
+    try {
+      await removeCartItemApi(productId);
+
+      setCartItems((items) =>
+        items.filter((item) => item.Product.product_id !== productId)
+      );
+
+      toast.success("Item removed from cart");
+    } catch (error) {
+      console.error("Remove cart item error:", error);
+      toast.error(
+        error.response?.data?.message || "Failed to remove item"
+      );
+    }
+  };
+
+  const clearCart = async () => {
+    try {
+      await clearCartApi();
+
+      // Clear cart state
+      setCartItems([]);
+
+      toast.success("Cart cleared successfully");
+    } catch (error) {
+      console.error("Clear cart error:", error);
+      toast.error(
+        error.response?.data?.message || "Failed to clear cart"
+      );
+    }
+  };
+
 
   const totalPrice = cartItems.reduce(
     (sum, item) => sum + item.Product.price * item.quantity,
@@ -118,14 +152,14 @@ export default function Cart() {
                   </div>
                   <button
                     onClick={() =>
-                      setCartItems(cartItems.filter((i) => i.id !== item.id))
+                      removeItem(item.Product.product_id)
                     }
                     className="ml-6 p-2 rounded-full hover:bg-pink-300 transition"
                   >
                     <svg
                       xmlns="http://www.w3.org/2000/svg"
                       className="h-6 w-6 text-pink-700"
-                      
+
                       fill="none"
                       viewBox="0 0 24 24"
                       stroke="currentColor"
@@ -165,14 +199,15 @@ export default function Cart() {
               </div>
 
               <button
-                onClick={() => setCartItems([])} 
+                onClick={clearCart}
                 className="w-full bg-pink-200 text-pink-900 py-3 rounded-2xl text-lg font-semibold hover:bg-pink-300 transition mb-4"
               >
                 Clear Cart
               </button>
 
 
-              
+
+
               <button
                 onClick={() => navigate("/shippingdetails")}
                 className="w-full bg-pink-600 text-white py-4 rounded-2xl text-lg font-semibold hover:bg-pink-700 transition"
