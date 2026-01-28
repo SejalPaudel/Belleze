@@ -25,29 +25,48 @@ const getProductDetails = async (req, res) => {
   }
 };
 
-// Related products may be shown
 const getRelatedProducts = async (req, res) => {
   try {
-    const { currentProductId, category } = req.query;
-    const related = await Product.findAll({
+    const { id, category } = req.query;
+    console.log("HIT getRelatedProducts", req.query);
+
+    if (!id || !category) {
+      return res.status(400).json({
+        success: false,
+        message: "Product id and category are required",
+      });
+    }
+
+    const products = await Product.findAll({
       where: {
         category,
-        product_id: { [Op.ne]: currentProductId },
+        product_id: {
+          [Op.ne]: id, // 👈 exclude current product
+        },
       },
-      limit: 4,
+      limit: 8,
+      order: [["createdAt", "DESC"]],
     });
+
     const baseUrl = "http://localhost:5000";
-    const formatted = related.map(p => {
-      const prod = p.toJSON();
-      prod.thumbnail = prod.thumbnail ? `${baseUrl}${prod.thumbnail}` : null;
-      return prod;
+    const formattedProducts = products.map(p => {
+      const product = p.toJSON();
+      product.thumbnail = product.thumbnail
+        ? `${baseUrl}${product.thumbnail}`
+        : null;
+      return product;
     });
+
     res.status(200).json({
       success: true,
-      products: formatted,
+      products: formattedProducts,
     });
   } catch (error) {
-    res.status(500).json({ success: false, error: error.message });
+    console.error("Related products error:", error);
+    res.status(500).json({
+      success: false,
+      message: "Failed to fetch related products",
+    });
   }
 };
 

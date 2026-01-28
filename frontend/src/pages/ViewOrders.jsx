@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import { getOrdersApi } from "../services/api";
+import HeaderCard from "../component/dashboard/HeaderCard";
 
 const ViewOrders = () => {
   const [orders, setOrders] = useState([]);
@@ -32,9 +33,13 @@ const ViewOrders = () => {
       : orders.filter(order => order.status === filter);
 
   return (
-    <div className="min-h-screen w-full bg-pink-50 flex flex-col items-center py-12 px-6">
-      <div className="w-full max-w-4xl bg-white rounded-[2.5rem] shadow-lg p-8 md:p-12">
+    <div className="min-h-screen w-full bg-pink-50 flex flex-col md:flex-row items-start py-12 px-6 md:gap-8">
 
+      <div className="mb-8 md:mb-0">
+        <HeaderCard />
+      </div>
+
+      <div className="flex-1 bg-white rounded-[2.5rem] shadow-lg p-8 md:p-12 w-full">
         <div className="mb-8">
           <h1 className="text-4xl font-semibold text-pink-900 mb-2">
             My Orders
@@ -60,7 +65,6 @@ const ViewOrders = () => {
           ))}
         </div>
 
-        {/* Orders */}
         <div className="min-h-[300px]">
           {loading ? (
             <p className="text-center text-pink-400 text-xl animate-pulse">
@@ -71,9 +75,7 @@ const ViewOrders = () => {
               {filteredOrders.map(order => (
                 <div
                   key={order.order_id}
-                  onClick={() =>
-                    navigate(`/order/${order.order_id}`)
-                  }
+                  onClick={() => navigate(`/order/${order.order_id}`)}
                   className="cursor-pointer bg-pink-50 hover:bg-pink-100 transition p-6 rounded-2xl flex justify-between items-center border border-pink-100"
                 >
                   <div>

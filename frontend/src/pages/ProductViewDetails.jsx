@@ -13,11 +13,29 @@ const ProductViewDetails = () => {
   const [loading, setLoading] = useState(true);
   const [mainImage, setMainImage] = useState("");
   const [quantity, setQuantity] = useState(1);
+  const [relatedProducts, setRelatedProducts] = useState([]);
 
   useEffect(() => {
     if (!id) return;
     fetchProduct();
   }, [id]);
+
+  useEffect(() => {
+    if (!product?.category) return;
+
+    const fetchRelated = async () => {
+      try {
+        const res = await getRelatedProductsApi(id, product.category);
+        if (res.data.success) {
+          setRelatedProducts(res.data.products || []);
+        }
+      } catch (error) {
+        console.error("Failed to load related products");
+      }
+    };
+
+    fetchRelated();
+  }, [product?.category, id]);
 
 
   const fetchProduct = async () => {
@@ -201,6 +219,32 @@ const ProductViewDetails = () => {
           </div>
         </div>
         <ViewReview productId={id}/>
+        {relatedProducts.length > 0 && (
+          <div className="mt-24">
+            <h2 className="text-4xl font-bold text-pink-950 mb-8">
+              Related Products
+            </h2>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-6">
+              {relatedProducts.map((p) => (
+                <div
+                  key={p.product_id}
+                  onClick={() => navigate(`/product/${p.product_id}`)}
+                  className="bg-white rounded-2xl p-4 cursor-pointer hover:shadow-lg transition"
+                >
+                  <img
+                    src={p.thumbnail}
+                    alt={p.name}
+                    className="w-full h-32 object-cover rounded-lg mb-3"
+                  />
+                  <h3 className="font-semibold text-pink-900">{p.name}</h3>
+                  <p className="text-pink-600 font-bold">₹{p.price}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
+
       </div>
     </div>
   );

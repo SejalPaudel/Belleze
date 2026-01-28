@@ -54,7 +54,7 @@ export const deleteProductApi = (id) => Api.delete(`/api/product/deleteproduct/$
 export const saveShippingApi = (data) => Api.post(`/api/shipping/saveShipping`, data, authConfig());
 export const getAllShippingApi =() => Api.get(`/api/shipping/getAllShipping`, authConfig());
 export const getSavedShippingApi = () => Api.get("/api/shipping/getsavedshipping", authConfig());
-export const changePasswordApi = (data) => Api.put('/api/user/change-password', data, authConfig());
+export const changePasswordApi = (data) => Api.put('/api/user/changepassword', data, authConfig());
 
 export const getProductByIdApi = (id) => Api.get(`/api/product/getProductById/${id}`)
 
@@ -99,6 +99,11 @@ export const getAllOrdersAdminApi = (status) => Api.get("/api/order/get-all", { 
 export const getOrderDetailsAdminApi = (orderId) => Api.get("/api/order/getorder-admin", { params: { orderId }, ...authConfig() });
 export const updateOrderStatusApi = (orderId, status) => Api.put(`/api/order/update-status/${orderId}`, { status }, authConfig());
 
+export const getAllUsersApi = (role) => Api.get(`/api/user/viewallusers`, {params: {role}, ...authConfig()})
+export const getRelatedProductsApi = (id, category) => 
+  Api.get("/api/product/relatedproducts", {
+    params: { id, category }
+  });
 export const getProductReviewsApi = (productId) => Api.get(`/api/review/${productId}`);
 //review
 export const createReviewApi = (data) => Api.post("/api/review/createview", data, authConfig());
