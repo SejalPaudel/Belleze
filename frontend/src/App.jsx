@@ -28,6 +28,7 @@ import Footer from './component/Footer';
 import Wishlist from './pages/Wishlist';
 import { getUserRole } from './protected/Auth';
 import Landing from './pages/Landing';
+import EditProduct from './pages/EditProduct';
 
 function App() {
   let isAdmin = false;
@@ -63,7 +64,8 @@ function App() {
         <Route path="/skinquiz" element={<SkinTypeQuiz/>} />
         <Route path="/editreview" element={<EditReview/>} />
         <Route path="/viewproductlist" element={<ViewProductList/>} />
-        <Route path="/deleteaccount" element={<DeleteAccount/>} />
+        <Route path="/deleteaccount" element={<ProtectedRoute allowedRoles={["user","admin"]} element={<DeleteAccount />} />} />
+        <Route path="/editproduct/:id" element={<ProtectedRoute allowedRoles={["admin"]} element={<EditProduct />} />} />
       </Routes>
       {isAdmin ? <></> : <Footer />}
 

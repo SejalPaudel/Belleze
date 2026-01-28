@@ -1,5 +1,5 @@
 
-const { getAllProducts, getCategories,getProductDetails,getRelatedProducts } = require("../controllers/productController");
+const { getAllProducts, getCategories,getProductDetails,getRelatedProducts, getProductsByCategory, updateProduct, deleteProduct, getSingleProduct } = require("../controllers/productController");
 const { searchProducts } = require("../controllers/searchController");
 
 const authGuard = require("../helpers/authGuard");
@@ -19,4 +19,5 @@ express.get("/getproductsbycategory/:category", getProductsByCategory);
 
 express.put("/updateProduct/:id",authGuard,isAdmin,uploadProductImages,updateProduct);
 express.delete("/deleteproduct/:id",authGuard,isAdmin, deleteProduct)
+express.get("/getsingleproduct/:id", getSingleProduct);
 module.exports = express;

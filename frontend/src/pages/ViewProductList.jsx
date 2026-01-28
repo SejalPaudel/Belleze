@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { fetchProducts } from "../services/api";
+import { addToWishListApi, fetchProducts } from "../services/api";
 import { useNavigate } from "react-router-dom";
 import toast, { Toaster } from "react-hot-toast";
 
@@ -40,19 +40,19 @@ const ViewProductList = () => {
     navigate(`/product/${product.product_id}`);
   };
 
-  // const handleAddToWishlist = async (e, product) => {
-  //   e.stopPropagation(); 
-  //   try {
-  //     const res = await addToWishListApi({ productId: product.product_id });
-  //     if (res.data.success) {
-  //       toast.success("Added to wishlist!");
-  //     } else {
-  //       toast.error(res.data.message || "Failed to add to wishlist");
-  //     }
-  //   } catch (error) {
-  //     toast.error(error.response?.data?.message || "Failed to add to wishlist.");
-  //   }
-  // };
+  const handleAddToWishlist = async (e, product) => {
+    e.stopPropagation(); 
+    try {
+      const res = await addToWishListApi({ productId: product.product_id });
+      if (res.data.success) {
+        toast.success("Added to wishlist!");
+      } else {
+        toast.error(res.data.message || "Failed to add to wishlist");
+      }
+    } catch (error) {
+      toast.error(error.response?.data?.message || "Failed to add to wishlist.");
+    }
+  };
 
   return (
     <div className="p-6 max-w-7xl mx-auto">

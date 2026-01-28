@@ -123,27 +123,44 @@ const getReviewById = async (req, res) => {
 
 // UPDATE review
 const updateReview = async (req, res) => {
-  const { rating, comment } = req.body;
+    try {
+        const { id } = req.params;
+        const { rating, comment } = req.body;
+        const userId = req.user.id;
 
-  try {
-    const review = await Review.findByPk(req.params.id);
+        if (rating < 1 || rating > 5) {
+            return res.status(400).json({
+                success: false,
+                message: "Rating must be between 1 and 5"
+            });
+        }
 
-    if (!review) {
-      return res.status(404).json({ message: "Review not found" });
+        const review = await Review.findOne({
+            where: { review_id: id, user_id: userId }
+        });
+
+        if (!review) {
+            return res.status(404).json({
+                success: false,
+                message: "Review not found or unauthorized"
+            });
+        }
+
+        await review.update({ rating, comment });
+
+        return res.status(200).json({
+            success: true,
+            message: "Review updated successfully",
+            review
+        });
+
+    } catch (error) {
+        console.error("Update review error:", error);
+        return res.status(500).json({
+            success: false,
+            message: "Internal server error"
+        });
     }
-
-    if (review.userId !== req.user.id) {
-      return res.status(403).json({ message: "Access denied" });
-    }
-
-    review.rating = rating;
-    review.comment = comment;
-    await review.save();
-
-    res.json({ message: "Review updated successfully" });
-  } catch (error) {
-    res.status(500).json({ message: "Update failed" });
-  }
 };
 
 
