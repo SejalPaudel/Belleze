@@ -8,8 +8,8 @@ const uploadProductImages = require("../helpers/multer");
 const isAdmin = require("../helpers/isAdmin");
 const authGuard = require("../helpers/authGuard");
 
+express.get("/relatedproducts", getRelatedProducts);
 express.get("/productdetails/:id", getProductDetails);
-express.get("/getRelated", getRelatedProducts);
 express.post("/addproduct",authGuard,isAdmin,uploadProductImages,addProduct);
 
 

@@ -1,5 +1,7 @@
 const User = require("../models/userModel.js");
 const bcrypt = require('bcrypt');
+const { Op } = require("sequelize");
+
 const changePassword = async (req, res) => {
   try {
     const userId = req.user.id; 
@@ -49,12 +51,15 @@ const changePassword = async (req, res) => {
 
 const getAllUsers = async (req, res) => {
   try {
-  
-    const targetRole = req.query.role; 
+    const { search } = req.query;
 
     let filter = {};
-    if (targetRole) {
-      filter.role = targetRole; 
+
+    if (search) {
+      filter[Op.or] = [
+        { username: { [Op.iLike]: `%${search}%` } },
+        { email: { [Op.iLike]: `%${search}%` } },
+      ];
     }
 
     const users = await User.findAll({
@@ -63,16 +68,14 @@ const getAllUsers = async (req, res) => {
       order: [["createdAt", "DESC"]],
     });
 
-    return res.status(200).json({
+    res.status(200).json({
       success: true,
-      count: users.length,
       data: users,
     });
-  } catch (error) {
-    return res.status(500).json({
+  } catch (err) {
+    res.status(500).json({
       success: false,
       message: "Failed to retrieve users",
-      error: error.message,
     });
   }
 };
