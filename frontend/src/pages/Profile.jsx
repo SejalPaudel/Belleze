@@ -115,9 +115,6 @@ const Profile = () => {
           </div>
           </div>
         </div>
-        <button onClick={() => navigate("/deleteaccount")}
-        className="w-full bg-red-50 hover:bg-red-100 text-red-600 font-bold py-3 rounded-lg border border-red-200 transition">
-        🗑️ Delete Account</button>
       </div>
     </div>
   );

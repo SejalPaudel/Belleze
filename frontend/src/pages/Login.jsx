@@ -58,6 +58,7 @@ const Login = () => {
         navigate("/admindash", { replace: true });
       } else {
         navigate("/userdash", { replace: true });
+        window.location.reload();
       }
     } catch (error) {
       console.error("Login error:", error);
@@ -108,7 +109,7 @@ const Login = () => {
             </div>
 
             <div className="text-right">
-              <a href="/forgot-password" className="text-pink-500 hover:underline text-sm">
+              <a href="/forgotpassword" className="text-pink-500 hover:underline text-sm">
                 Forgot password?
               </a>
             </div>

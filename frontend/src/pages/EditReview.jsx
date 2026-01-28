@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { useParams, useNavigate } from "react-router-dom";
-import { updateReviewApi, getProductReviewsApi } from "../services/api"; 
+import { updateReviewApi, getReviewByIdApi } from "../services/api"; 
 import toast from "react-hot-toast";
 
 const EditReview = () => {
@@ -10,17 +10,20 @@ const EditReview = () => {
   const [rating, setRating] = useState(1);
   const [comment, setComment] = useState("");
   const [loading, setLoading] = useState(false);
+  const [fetching, setFetching] = useState(true);
 
   useEffect(() => {
     const fetchReview = async () => {
       try {
-        const res = await getProductReviewsApi(reviewId); 
+        const res = await getReviewByIdApi(reviewId); 
         if (res.data.review) {
           setRating(res.data.review.rating);
           setComment(res.data.review.comment);
         }
       } catch (err) {
         toast.error("Unable to load review");
+      } finally {
+        setFetching(false);
       }
     };
 
@@ -42,7 +45,7 @@ const EditReview = () => {
 
     try {
       setLoading(true);
-      const res = await updateReviewApi(reviewId, { rating, comment });  // ✅ Use API
+      const res = await updateReviewApi(reviewId, { rating, comment });
 
       if (res.data.success) {
         toast.success("Review updated successfully!");
@@ -62,6 +65,11 @@ const EditReview = () => {
           Edit Your Review
         </h2>
 
+        {fetching ? (
+          <div className="text-center py-6">
+            <p className="text-pink-600">Loading review...</p>
+          </div>
+        ) : (
         <form onSubmit={handleSubmit} className="space-y-4">
           <div>
             <label className="block text-sm font-medium mb-1">
@@ -111,6 +119,7 @@ const EditReview = () => {
             </button>
           </div>
         </form>
+        )}
       </div>
     </div>
   );

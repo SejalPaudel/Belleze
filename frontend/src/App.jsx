@@ -44,6 +44,7 @@ import AdminProfile from './pages/AdminProfile';
 import AdminEditProfile from './pages/AdminEditProfile';
 import ViewReview from './pages/ViewReview';
 import EditProduct from './pages/EditProduct';
+import ContactPage from './pages/ContactPage';
 
 function App() {
   let isAdmin = false;
@@ -76,9 +77,8 @@ function App() {
         <Route path="/forgotpassword" element={<ForgotPassword />} />
         <Route path="/sortproducts" element={<ProductSort />} />
         <Route path="/skinquiz" element={<SkinTypeQuiz />} />
-        <Route path="/editreview" element={<EditReview />} />
+        <Route path="/editreview/:reviewId" element={<ProtectedRoute allowedRoles={["user", "admin"]} element={<EditReview />} />} />
         <Route path="/viewproductlist" element={<ViewProductList />} />
-        <Route path="/deleteaccount" element={<DeleteAccount />} />
         <Route path="/shop" element={<ViewCategories />} />
         <Route path="/changepassword" element={<ProtectedRoute allowedRoles={["user", "admin"]} element={<ChangePassword />} />} />
         <Route path="/shipping" element={<EnterShippingDetails />} />
@@ -91,14 +91,10 @@ function App() {
         <Route path="/product/:id" element={<ProductViewDetails />} />
         <Route path="/viewadminorder" element={<ProtectedRoute allowedRoles={["admin"]} element={<ViewAdminOrders />}/>}/>
         <Route path="/admin/order/:id" element={<ProtectedRoute allowedRoles={["admin"]} element={<OrderDetailsAdmin />} />} />
-
-        <Route path="/forgotpassword" element={<ForgotPassword/>} />
-        <Route path="/sortproducts" element={<ProductSort/>} />
-        <Route path="/skinquiz" element={<SkinTypeQuiz/>} />
-        <Route path="/editreview" element={<EditReview/>} />
-        <Route path="/viewproductlist" element={<ViewProductList/>} />
-        <Route path="/deleteaccount" element={<ProtectedRoute allowedRoles={["user","admin"]} element={<DeleteAccount />} />} />
+        <Route path="/deleteuser" element={<ProtectedRoute allowedRoles={["user","admin"]} element={<DeleteAccount />} />} />
         <Route path="/editproduct/:id" element={<ProtectedRoute allowedRoles={["admin"]} element={<EditProduct />} />} />
+        <Route path="/about" element={<About/>}/>
+        <Route path="/contact" element={<ContactPage/>}/>
       </Routes>
       {isAdmin ? <></> : <Footer />}
 

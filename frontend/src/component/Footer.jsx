@@ -22,15 +22,6 @@ const Footer = () => {
           <ul className="space-y-4 text-sm">
             <li>
               <Link
-                to="/login"
-                className="font-semibold uppercase text-gray-400 hover:text-white"
-              >
-                Home
-              </Link>
-            </li>
-
-            <li>
-              <Link
                 to="/shop"
                 className="font-semibold uppercase text-gray-400 hover:text-white"
               >
@@ -44,6 +35,15 @@ const Footer = () => {
                 className="font-semibold uppercase text-gray-400 hover:text-white"
               >
                 Products
+              </Link>
+            </li>
+
+            <li>
+              <Link
+                to="/skinquiz"
+                className="font-semibold uppercase text-gray-400 hover:text-white"
+              >
+                Take Skin Quiz
               </Link>
             </li>
           </ul>

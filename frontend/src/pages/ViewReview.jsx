@@ -1,12 +1,13 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";  // ✅ Remove useParams
-import { getProductReviewsApi } from "../services/api";
+import { getProductReviewsApi, deleteReviewApi } from "../services/api";
 import toast from "react-hot-toast";
 
 const ViewReview = ({ productId }) => {  // ✅ Accept productId as prop
   const navigate = useNavigate();
   const [reviews, setReviews] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [deletingId, setDeletingId] = useState(null);
 
   useEffect(() => {
     if (!productId) return;  // ✅ Guard clause
@@ -25,6 +26,27 @@ const ViewReview = ({ productId }) => {  // ✅ Accept productId as prop
 
     fetchReviews();
   }, [productId]);
+
+  const handleDeleteReview = async (reviewId) => {
+    if (!window.confirm("Are you sure you want to delete this review?")) return;
+
+    try {
+      setDeletingId(reviewId);
+      const res = await deleteReviewApi(reviewId);
+      if (res.data.success) {
+        toast.success("Review deleted successfully!");
+        setReviews(reviews.filter(r => r.review_id !== reviewId));
+      }
+    } catch (error) {
+      toast.error(error.response?.data?.message || "Failed to delete review");
+    } finally {
+      setDeletingId(null);
+    }
+  };
+
+  const handleEditReview = (reviewId) => {
+    navigate(`/editreview/${reviewId}`);
+  };
 
   if (!productId) return null;  // ✅ Don't render if no productId
 
@@ -82,7 +104,7 @@ const ViewReview = ({ productId }) => {  // ✅ Accept productId as prop
               <div className="flex justify-between items-start mb-3">
                 <div>
                   <h4 className="font-bold text-pink-900">
-                    Reviewer #{review.user_id}
+                    {review.User?.username || `User #${review.user_id}`}
                   </h4>
                   <span className="text-sm text-pink-500">
                     {new Date(review.createdAt).toLocaleDateString("en-US", {
@@ -92,9 +114,26 @@ const ViewReview = ({ productId }) => {  // ✅ Accept productId as prop
                     })}
                   </span>
                 </div>
-                <div className="text-yellow-400 text-lg flex gap-1">
-                  {"★".repeat(review.rating)}
-                  {"☆".repeat(5 - review.rating)}
+                <div className="flex gap-2 items-center">
+                  <div className="text-yellow-400 text-lg flex gap-1">
+                    {"★".repeat(review.rating)}
+                    {"☆".repeat(5 - review.rating)}
+                  </div>
+                  <div className="flex gap-2">
+                    <button
+                      onClick={() => handleEditReview(review.review_id)}
+                      className="text-blue-600 hover:text-blue-800 font-semibold text-sm"
+                    >
+                      Edit
+                    </button>
+                    <button
+                      onClick={() => handleDeleteReview(review.review_id)}
+                      disabled={deletingId === review.review_id}
+                      className="text-red-600 hover:text-red-800 font-semibold text-sm disabled:opacity-50"
+                    >
+                      {deletingId === review.review_id ? "Deleting..." : "Delete"}
+                    </button>
+                  </div>
                 </div>
               </div>
 

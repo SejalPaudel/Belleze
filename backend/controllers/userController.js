@@ -164,14 +164,24 @@ const deleteMyAccount = async (req, res) => {
 
     const user = await User.findByPk(userId);
     if (!user) {
-      return res.status(404).json({ message: "User not found" });
+      return res.status(404).json({ 
+        success: false,
+        message: "User not found" 
+      });
     }
 
     await user.destroy(); // PERMANENT DELETE
 
-    res.json({ message: "Account deleted permanently" });
+    return res.status(200).json({ 
+      success: true,
+      message: "Account deleted permanently" 
+    });
   } catch (error) {
-    res.status(500).json({ message: "Server error" });
+    console.error("Delete account error:", error);
+    return res.status(500).json({ 
+      success: false,
+      message: "Server error deleting account" 
+    });
   }
 };
 

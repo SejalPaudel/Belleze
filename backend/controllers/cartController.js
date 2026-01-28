@@ -180,4 +180,5 @@ module.exports = {
     updateCartQuantity,
     clearCart,
     removeCartItem,
+    addToCart
 };

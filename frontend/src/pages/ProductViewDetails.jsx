@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import toast, { Toaster } from "react-hot-toast";
-import { addToCartApi, addToWishListApi, getProductDetailsApi, } from "../services/api";
+import { addToCartApi, addToWishListApi, getProductDetailsApi, getRelatedProductsApi, } from "../services/api";
 import ViewReview from "./ViewReview";
 
 const ProductViewDetails = () => {
@@ -25,17 +25,23 @@ const ProductViewDetails = () => {
 
     const fetchRelated = async () => {
       try {
+        console.log("Fetching related products for:", { id, category: product.category });
         const res = await getRelatedProductsApi(id, product.category);
+        console.log("Related products response:", res.data);
+
         if (res.data.success) {
           setRelatedProducts(res.data.products || []);
+        } else {
+          console.error("Backend returned failure:", res.data.message);
         }
       } catch (error) {
-        console.error("Failed to load related products");
+        console.error("Failed to load related products:", error.response?.data || error.message);
       }
     };
 
     fetchRelated();
   }, [product?.category, id]);
+
 
 
   const fetchProduct = async () => {
@@ -129,7 +135,7 @@ const ProductViewDetails = () => {
                   onClick={() => setMainImage(img)}
                   className={`w-24 h-24 rounded-2xl object-cover cursor-pointer border-2 transition ${mainImage === img ? "border-pink-600 shadow-md" : "border-transparent"
                     }`}
-                    alt={`Product ${i}`}
+                  alt={`Product ${i}`}
                 />
               ))}
             </div>
@@ -218,7 +224,7 @@ const ProductViewDetails = () => {
             </div>
           </div>
         </div>
-        <ViewReview productId={id}/>
+        <ViewReview productId={product.product_id} />
         {relatedProducts.length > 0 && (
           <div className="mt-24">
             <h2 className="text-4xl font-bold text-pink-950 mb-8">

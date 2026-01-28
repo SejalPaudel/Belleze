@@ -1,5 +1,5 @@
 import React from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import ProductCard from "./ProductCard";
 import CategoryCard from "./CategoryCard";
 import { FaExchangeAlt, FaShieldAlt, FaTruck } from "react-icons/fa";
@@ -12,6 +12,7 @@ const DashboardMain = ({
   handleAddToWishlist,
   onCategoryClick,
 }) => {
+  const navigate = useNavigate();
   return (
     <>
       {/* Featured Section */}
@@ -32,7 +33,7 @@ const DashboardMain = ({
             protect, and enhance your natural beauty.
           </p>
           <Link
-            to="/viewcategories"
+            to="/shop"
             className="inline-block px-6 py-3 border border-gray-500 text-gray-800 font-medium rounded-md hover:bg-gray-900 hover:text-white shadow-sm hover:shadow-lg transition"
           >
             Shop Now →
@@ -40,12 +41,11 @@ const DashboardMain = ({
         </div>
       </section>
 
-      {/* Best Sellers */}
       <section className="pt-16">
         <div className="flex justify-between items-center mb-6">
-          <h2 className="text-3xl font-light text-gray-900">Best Sellers</h2>
+          <h2 className="text-3xl font-light text-gray-900">Products</h2>
           <Link
-            to="/best-sellers"
+            to="/viewproductlist"
             className="text-pink-600 font-medium hover:underline"
           >
             See All →
@@ -62,6 +62,7 @@ const DashboardMain = ({
               imageUrl={p.thumbnail}
               onAddToCart={() => handleAddToCart(p.product_id)}
               onAddToWishlist={() => handleAddToWishlist(p.product_id)}
+              onClick={()=> navigate(`/product/${p.product_id}`)}
               className="transition-transform duration-300 hover:scale-105 hover:shadow-lg rounded-xl"
             />
           ))}
@@ -117,6 +118,7 @@ const DashboardMain = ({
                 imageUrl={p.thumbnail}
                 onAddToCart={() => handleAddToCart(p.product_id)}
                 onAddToWishlist={() => handleAddToWishlist(p.product_id)}
+                onClick={()=> navigate(`/product/${p.product_id}`)}
                 className="transition-transform duration-300 hover:scale-105 hover:shadow-lg rounded-xl"
               />
             ))}

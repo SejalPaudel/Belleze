@@ -86,12 +86,14 @@ export const addToWishListApi = (data) => Api.post("/api/wishlist/addwishlist", 
 export const getWishListApi = () => Api.get("/api/wishlist/getwishlist", authConfig());
 export const removeFromWishListApi = (productId) => Api.delete(`/api/wishlist/removewishlist/${productId}`, authConfig());
 export const moveToCartApi = (productId) => Api.post(`/api/wishlist/movetocart/${productId}`, {}, authConfig());
-export const editProductApi = (productId, data) => ApiFormData.put(`/api/product/updateProduct/${productId}`, data, authConfig);
+export const editProductApi = (productId, data) => ApiFormData.put(`/api/product/updateProduct/${productId}`, data, authConfig());
+
+//review
+export const createReviewApi = (data) => Api.post("/api/review/createreview", data, authConfig());
+export const getProductReviewsApi = (productId) => Api.get(`/api/review/getreview/${productId}`, authConfig());
+export const getReviewByIdApi = (reviewId) => Api.get(`/api/review/getreview-by-id/${reviewId}`, authConfig());
 export const updateReviewApi = (reviewId, data) => Api.put(`/api/review/updatereview/${reviewId}`, data, authConfig());
-
-
-
-//order
+export const deleteReviewApi = (reviewId) => Api.delete(`/api/review/deletereview/${reviewId}`, authConfig());
 export const placeOrderApi = (data) => Api.post("/api/order/place", data, authConfig());
 export const getOrdersApi = () => Api.get("/api/order/get_allorders", authConfig());
 export const getOrderDetailsApi = (orderId) => Api.get("/api/order/getorder", { params: { orderId }, ...authConfig() });
@@ -104,7 +106,3 @@ export const getRelatedProductsApi = (id, category) =>
   Api.get("/api/product/relatedproducts", {
     params: { id, category }
   });
-export const getProductReviewsApi = (productId) => Api.get(`/api/review/${productId}`);
-//review
-export const createReviewApi = (data) => Api.post("/api/review/createview", data, authConfig());
-export const deleteReviewApi = (reviewId) => Api.delete(`/api/review/deleteview/${reviewId}`, authConfig())

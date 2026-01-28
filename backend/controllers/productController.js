@@ -1,6 +1,5 @@
 const Product = require("../models/productModel");
 const { Op } = require("sequelize"); 
-const { Op } = require("sequelize"); 
 
 const getProductDetails = async (req, res) => {
   try {
@@ -41,7 +40,7 @@ const getRelatedProducts = async (req, res) => {
       where: {
         category,
         product_id: {
-          [Op.ne]: id, // 👈 exclude current product
+          [Op.ne]: Number(id), 
         },
       },
       limit: 8,

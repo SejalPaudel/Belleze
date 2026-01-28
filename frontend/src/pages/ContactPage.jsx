@@ -1,6 +1,6 @@
 import { useState } from "react";
 
-const Contact = () => {
+const ContactPage = () => {
   const [openIndex, setOpenIndex] = useState(null);
 
   const faqs = [
@@ -124,4 +124,4 @@ const Contact = () => {
   );
 };
 
-export default Contact;
+export default ContactPage;
