@@ -1,38 +1,93 @@
+import { useEffect } from "react";
 import { useState } from "react";
-import { useNavigate } from "react-router-dom"; // 1. Import useNavigate
+import { clearCartApi, getCartByUserApi, removeCartItemApi, updateCartQuantity } from "../services/api";
+import toast from "react-hot-toast";
+import { useNavigate } from "react-router-dom";
 
 export default function Cart() {
-  const navigate = useNavigate(); // 2. Initialize the navigate function
+  const navigate = useNavigate();
 
-  const [cartItems, setCartItems] = useState([
-    {
-      id: 1,
-      name: "Glow Radiance Face Serum",
-      price: 2999,
-      quantity: 2,
-      image: "https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9",
-    },
-    {
-      id: 2,
-      name: "Matte Finish Lipstick",
-      price: 1599,
-      quantity: 1,
-      image: "https://images.unsplash.com/photo-1585386959984-a4155224a1ad",
-    },
-  ]);
+  const [cartItems, setCartItems] = useState([]);
 
-  const updateQty = (id, change) => {
-    setCartItems((items) =>
-      items.map((item) =>
-        item.id === id
-          ? { ...item, quantity: Math.max(1, item.quantity + change) }
-          : item
-      )
-    );
+  useEffect(() => {
+    const loadCart = async () => {
+      try {
+        const res = await getCartByUserApi();
+        setCartItems(res.data.cartItems);
+      } catch (error) {
+        console.error("Error fetching cart items:", error);
+      }
+    }
+    loadCart();
+  }, []);
+
+  const updateQty = async (cartId, change) => {
+    const item = cartItems.find((i) => i.cart_id === cartId);
+    if (!item) return;
+
+    const newQty = item.quantity + change;
+
+    if (newQty < 1) {
+      toast.error("Quantity cannot be less than 1");
+      return;
+    }
+
+    if (newQty > item.Product.stock) {
+      toast.error(`Only ${item.Product.stock} items in stock`);
+      return;
+    }
+
+    try {
+      await updateCartQuantity(item.Product.product_id, newQty);
+
+      setCartItems((items) =>
+        items.map((i) =>
+          i.cart_id === cartId ? { ...i, quantity: newQty } : i
+        )
+      );
+      toast.success("Cart updated successfully");
+    } catch (error) {
+      console.error("Failed to update cart quantity:", error);
+      toast.error(error.response?.data?.message || "Failed to update cart quantity");
+    }
   };
 
+  const removeItem = async (productId) => {   //ritu
+    try {
+      await removeCartItemApi(productId);
+
+      setCartItems((items) =>
+        items.filter((item) => item.Product.product_id !== productId)
+      );
+
+      toast.success("Item removed from cart");
+    } catch (error) {
+      console.error("Remove cart item error:", error);
+      toast.error(
+        error.response?.data?.message || "Failed to remove item"
+      );
+    }
+  };
+
+  const clearCart = async () => {
+    try {
+      await clearCartApi();
+
+      // Clear cart state
+      setCartItems([]);
+
+      toast.success("Cart cleared successfully");
+    } catch (error) {
+      console.error("Clear cart error:", error);
+      toast.error(
+        error.response?.data?.message || "Failed to clear cart"
+      );
+    }
+  };
+
+
   const totalPrice = cartItems.reduce(
-    (sum, item) => sum + item.price * item.quantity,
+    (sum, item) => sum + item.Product.price * item.quantity,
     0
   );
 
@@ -50,28 +105,31 @@ export default function Cart() {
             <div className="lg:col-span-2 space-y-8">
               {cartItems.map((item) => (
                 <div
-                  key={item.id}
+                  key={item.cart_id}
                   className="flex gap-8 bg-pink-100 p-8 rounded-[2.5rem] shadow-lg"
                 >
                   <img
-                    src={item.image}
-                    alt={item.name}
+                    src={item.Product.thumbnail}
+                    alt={item.Product.name}
                     className="w-40 h-40 object-cover rounded-3xl"
                   />
 
                   <div className="flex flex-col justify-between flex-1">
                     <div>
                       <h2 className="text-2xl font-semibold text-pink-900">
-                        {item.name}
+                        {item.Product.name}
                       </h2>
-                      <p className="text-pink-600 mt-2">Rs. {item.price}</p>
+                      <p className="text-pink-600 mt-2">Rs. {item.Product.price}</p>
+                      <p className="text-sm mt-1 text-gray-500">
+                        Stock: {item.Product.stock}
+                      </p>
                     </div>
 
                     <div className="flex items-center gap-5 mt-4">
                       <span className="text-pink-900 font-medium">Quantity</span>
                       <div className="flex border-2 border-pink-300 rounded-2xl overflow-hidden">
                         <button
-                          onClick={() => updateQty(item.id, -1)}
+                          onClick={() => updateQty(item.cart_id, -1)}
                           className="px-5 py-3 hover:bg-pink-200"
                         >
                           −
@@ -80,7 +138,7 @@ export default function Cart() {
                           {item.quantity}
                         </span>
                         <button
-                          onClick={() => updateQty(item.id, 1)}
+                          onClick={() => updateQty(item.cart_id, 1)}
                           className="px-5 py-3 hover:bg-pink-200"
                         >
                           +
@@ -89,18 +147,19 @@ export default function Cart() {
                     </div>
 
                     <p className="mt-4 text-pink-800 font-semibold">
-                      Subtotal: Rs. {item.price * item.quantity}
+                      Subtotal: Rs. {item.Product.price * item.quantity}
                     </p>
                   </div>
                   <button
                     onClick={() =>
-                      setCartItems(cartItems.filter((i) => i.id !== item.id))
+                      removeItem(item.Product.product_id)
                     }
                     className="ml-6 p-2 rounded-full hover:bg-pink-300 transition"
                   >
                     <svg
                       xmlns="http://www.w3.org/2000/svg"
                       className="h-6 w-6 text-pink-700"
+
                       fill="none"
                       viewBox="0 0 24 24"
                       stroke="currentColor"
@@ -139,13 +198,23 @@ export default function Cart() {
                 <span>Rs. {totalPrice}</span>
               </div>
 
-              {/* 3. Add the onClick handler here */}
+              <button
+                onClick={clearCart}
+                className="w-full bg-pink-200 text-pink-900 py-3 rounded-2xl text-lg font-semibold hover:bg-pink-300 transition mb-4"
+              >
+                Clear Cart
+              </button>
+
+
+
+
               <button
                 onClick={() => navigate("/shippingdetails")}
                 className="w-full bg-pink-600 text-white py-4 rounded-2xl text-lg font-semibold hover:bg-pink-700 transition"
               >
                 Proceed to Checkout
               </button>
+
 
               <p className="text-sm text-pink-700 mt-6 text-center">
                 ✔ Secure Payment • ✔ Fast Delivery

@@ -2,9 +2,10 @@ const express = require("express");
 const app = express();
 const { sequelize, connectDB } = require("./database/database")
 
+require("./models/relationModel")
 const cors= require("cors")
 app.use(cors({
-    origin: "http://localhost:5173",
+    origin:["http://localhost:5173","http://localhost:5174"] ,
     credentials:true
 
 }));
@@ -17,9 +18,18 @@ app.use("/api/product", require('./routes/productRoute'));
 
 app.use("/api/shipping", require('./routes/shippingRoute'));
 
+app.use("/api/order", require('./routes/orderRoute'));
+
 app.use("/api/cart", require('./routes/cartRoute'));
+<<<<<<< HEAD
 
 app.use("/api/reviews", require("./routes/reviewRoute"));
+=======
+app.use("/api/wishlist", require('./routes/wishlistRoute'));
+app.use("/api/review", require('./routes/reviewRoute'));
+
+app.use("/api/quiz", require('./routes/quizRoute'));
+>>>>>>> bf97249913c63ea0c994f05eb49270c38dd74b7f
 
 app.get("/", (req, res) => {
     res.json({ message: "Welcome to our App!!"});

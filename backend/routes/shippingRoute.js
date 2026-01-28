@@ -1,12 +1,13 @@
-const { saveShippingDetails, getAllShippingEntries } = require("../controllers/shippingController");
+const { saveShippingDetails, getAllShippingEntries, getSavedShippingDetails } = require("../controllers/shippingController");
+const authGuard = require("../helpers/authGuard");
 
 const express = require("express").Router();
-// const authGuard = require("../helpers/authguard");
 
 
-express.post("/saveShipping", saveShippingDetails);
+express.post("/saveShipping", authGuard,saveShippingDetails);
 
 
-express.get("/getAllShipping", getAllShippingEntries);
+express.get("/getAllShipping",authGuard, getAllShippingEntries);
+express.get("/getsavedshipping", authGuard, getSavedShippingDetails)
 
 module.exports = express;

@@ -142,5 +142,7 @@ const getReviewsByProduct = async (req, res) => {
 module.exports = {
     createReview,
     getReviewsByProduct,
-    deleteReview
+    deleteReview,
+    
+    
 };
