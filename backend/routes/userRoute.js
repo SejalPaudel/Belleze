@@ -4,12 +4,13 @@ const authGuard = require("../helpers/authGuard");
 const isAdmin = require("../helpers/isAdmin");
 const protect = require("../helpers/protect");
 const express = require("express").Router();
+const uploadProfileImage = require("../helpers/uploadProfile");
 
 
 express.post("/login", loginUser)
 express.post("/register", registerUser)
-express.get("/profile",protect,getUserProfile);
-express.put("/profile",protect, updateUserProfile);
+express.get("/profile", protect, getUserProfile);
+express.put("/profile", protect, uploadProfileImage,updateUserProfile);
 
 
 express.post("/forgotpassword/sendotp", sendOtp);

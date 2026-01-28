@@ -44,6 +44,7 @@ const loginUser = async (req, res) => {
                 role: user.role,
                 email: user.email,
                 username: user.username,
+                profilePicture: user.profilePicture
             },
             process.env.JWT_SECRET,
             { expiresIn: "1d" }
@@ -53,6 +54,13 @@ const loginUser = async (req, res) => {
             success: true,
             message: "User logged in successfully",
             token,
+            user: {
+                user_id: user.user_id,
+                username: user.username,
+                email: user.email,
+                role: user.role,
+                profilePicture: user.profilePicture
+            }
         });
 
     } catch (error) {
@@ -123,10 +131,10 @@ const registerUser = async (req, res) => {
         });
 
     } catch (error) {
-        console.error("Register error", error);
+        console.error("Register error",error.error ? error.errors.map(e=> e.message):error.message);
         return res.status(500).json({
             success: false,
-            message: error.message
+            message: error.errors ? error.errors.map(e => e.message).join(","): error.message
         });
     }
 };

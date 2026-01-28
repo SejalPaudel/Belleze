@@ -61,7 +61,11 @@ const User = sequelize.define(
     },
     gender: {
       type: DataTypes.STRING,
-    }
+    },
+    profilePicture: {
+      type: DataTypes.STRING,
+      allowNull: true,
+    },
   },
   {
     tableName: "users",

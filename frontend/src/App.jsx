@@ -40,6 +40,9 @@ import OrderDetailsAdmin from './pages/OrderDetailsAdmin';
 import Contact from './pages/ContactPage';
 import About from './pages/About';
 
+import AdminProfile from './pages/AdminProfile';
+import AdminEditProfile from './pages/AdminEditProfile';
+import ViewReview from './pages/ViewReview';
 function App() {
   let isAdmin = false;
   const role = getUserRole();
@@ -62,9 +65,11 @@ function App() {
         <Route path="/viewcart" element={<Cart />} />
         <Route path="/shippingdetails" element={<EnterShippingDetails />} />
         <Route path="/editprofile" element={<EditProfile />} />
+        <Route path="/admineditprofile" element={<AdminEditProfile/>} />
         <Route path="/profile" element={<Profile />} />
         <Route path="/addproduct" element={<ProtectedRoute allowedRoles={["admin"]} element={<Addproduct />} />} />
-        <Route path="/admindash" element={<AdminDashboard />} />
+         <Route path="/adminprofile" element={<AdminProfile/>} />
+       <Route path="/admindash" element={<AdminDashboard />} />
         <Route path='/wishlist' element={<Wishlist />}></Route>
         <Route path="/forgotpassword" element={<ForgotPassword />} />
         <Route path="/sortproducts" element={<ProductSort />} />
@@ -84,8 +89,6 @@ function App() {
         <Route path="/product/:id" element={<ProductViewDetails />} />
         <Route path="/viewadminorder" element={<ProtectedRoute allowedRoles={["admin"]} element={<ViewAdminOrders />}/>}/>
         <Route path="/admin/order/:id" element={<ProtectedRoute allowedRoles={["admin"]} element={<OrderDetailsAdmin />} />} />
-
-
 
       </Routes>
       {isAdmin ? <></> : <Footer />}

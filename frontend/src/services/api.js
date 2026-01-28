@@ -42,8 +42,7 @@ export const updateProductApi = (id, data) => ApiFormData.put(`/api/product/upda
 export const searchProducts = (keyword) => Api.get(`/api/product/search?keyword=${encodeURIComponent(keyword)}`);
 
 export const getProfileApi = () => Api.get("/api/user/profile", authConfig());
-export const updateProfileApi = (data) => Api.put("/api/user/profile", data, authConfig());
-
+export const updateProfileApi = (formData) => ApiFormData.put("/api/user/profile", formData, authConfig());
 export const updateCartQuantity = (productId, quantity ) => Api.put(`/api/cart/updateCart/${productId}`, { quantity }, authConfig());
 export const addToCartApi = (data) => Api.post("/api/cart/add", data, authConfig());
 export const clearCartApi = () => Api.delete("/api/cart/clearcart", authConfig());
@@ -94,7 +93,9 @@ export const getOrdersApi = () => Api.get("/api/order/get_allorders", authConfig
 export const getOrderDetailsApi = (orderId) => Api.get("/api/order/getorder", { params: { orderId }, ...authConfig() });
 export const getAllOrdersAdminApi = (status) => Api.get("/api/order/get-all", { params: { status }, ...authConfig() });
 export const getOrderDetailsAdminApi = (orderId) => Api.get("/api/order/getorder-admin", { params: { orderId }, ...authConfig() });
+export const updateOrderStatusApi = (orderId, status) => Api.put(`/api/order/update-status/${orderId}`, { status }, authConfig());
 
+export const getProductReviewsApi = (productId) => Api.get(`/api/review/${productId}`);
 //review
 export const createReviewApi = (data) => Api.post("/api/review/createview", data, authConfig());
 export const deleteReviewApi = (reviewId) => Api.delete(`/api/review/deleteview/${reviewId}`, authConfig())

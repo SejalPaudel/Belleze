@@ -206,7 +206,26 @@ const getOrderDetailsAdmin = async (req, res) => {
   }
 };
 
+const updateOrderStatus = async (req, res) => {
+  try {
+    if (req.user.role !== "admin")
+      return res.status(403).json({ success: false, message: "Access denied" });
+
+    const { orderId } = req.params;
+    const { status } = req.body;
+
+    const order = await Order.findByPk(orderId);
+    if (!order)
+      return res.status(404).json({ success: false, message: "Order not found" });
+
+    order.status = status;
+    await order.save();
+
+    return res.json({ success: true, message: "Order status updated", order });
+  } catch (err) {
+    return res.status(500).json({ success: false, message: err.message });
+  }
+};
 
 
-
-module.exports = { placeOrder, getOrders, getAllOrdersAdmin, getOrderDetails, getOrderDetailsAdmin};
+module.exports = { placeOrder, getOrders, getAllOrdersAdmin, getOrderDetails, getOrderDetailsAdmin, updateOrderStatus};

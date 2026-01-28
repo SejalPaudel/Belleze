@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import toast, { Toaster } from "react-hot-toast";
 import { addToCartApi, addToWishListApi, getProductDetailsApi, } from "../services/api";
+import ViewReview from "./ViewReview";
 
 const ProductViewDetails = () => {
   const { id } = useParams();
@@ -110,6 +111,7 @@ const ProductViewDetails = () => {
                   onClick={() => setMainImage(img)}
                   className={`w-24 h-24 rounded-2xl object-cover cursor-pointer border-2 transition ${mainImage === img ? "border-pink-600 shadow-md" : "border-transparent"
                     }`}
+                    alt={`Product ${i}`}
                 />
               ))}
             </div>
@@ -195,10 +197,10 @@ const ProductViewDetails = () => {
               >
                 ❤️
               </button>
-
             </div>
           </div>
         </div>
+        <ViewReview productId={id}/>
       </div>
     </div>
   );

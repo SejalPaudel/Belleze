@@ -21,6 +21,8 @@ app.use("/api/shipping", require('./routes/shippingRoute'));
 app.use("/api/order", require('./routes/orderRoute'));
 
 app.use("/api/cart", require('./routes/cartRoute'));
+
+app.use("/api/reviews", require("./routes/reviewRoute"));
 app.use("/api/wishlist", require('./routes/wishlistRoute'));
 app.use("/api/review", require('./routes/reviewRoute'));
 

@@ -1,5 +1,5 @@
 // HeaderCard.jsx
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import {
   FaUser,
@@ -15,25 +15,57 @@ import { getUser } from "../../protected/Auth";
 import { logout } from "../../services/auth";
 
 const HeaderCard = () => {
-  const user = getUser();
+  const [user, setUser] = useState(() => getUser() || {
+    username: "",
+    email: "",
+    profilePicture: "",
+  });
 
+  useEffect(() => {
+    const handleUpdate = () => {
+      setUser(getUser() || {
+        username: "",
+        email: "",
+        profilePicture: "",
+      });
+    };
+
+    window.addEventListener("userUpdated", handleUpdate);
+    return () => window.removeEventListener("userUpdated", handleUpdate);
+  }, []);
+
+  const profileImage = user?.profilePicture
+    ? `${import.meta.env.VITE_API_BASE_URL}${user.profilePicture}?t=${Date.now()}`
+    : null;
+    
   return (
     <div className="w-72 bg-white rounded-lg shadow-md p-5">
 
       {/* User Info */}
-      <div className="flex flex-col items-center mb-6">
-        <div className="w-16 h-16 rounded-full bg-gray-200 flex items-center justify-center text-2xl text-gray-500">
-          {user?.name?.charAt(0).toUpperCase()}
+    <div className="flex flex-col items-center mb-6"> 
+        <div className="w-16 h-16 rounded-full bg-gray-200 flex items-center justify-center overflow-hidden"> 
+            {profileImage ? (
+            <img
+              src={profileImage}
+              alt="Profile"
+              className="w-full h-full object-cover"
+              onError={(e) => (e.target.style.display = "none")}
+            />
+          ) : (
+            <span className="text-2xl text-gray-500 font-semibold">
+              {user?.username?.charAt(0).toUpperCase()} 
+            </span>
+          )}
+        </div> 
+            <h2 className="mt-2 font-semibold text-gray-800">
+                {user?.username}
+            </h2> 
+            <p className="text-sm text-gray-500">
+                {user?.email}
+            </p> 
+            <Link to="/editprofile" className="mt-1 text-sm text-pink-500 hover:underline">
+            Edit Profile → </Link> 
         </div>
-        <h2 className="mt-2 font-semibold text-gray-800">
-          {user?.name}
-        </h2>
-        <p className="text-sm text-gray-500">
-          {user?.email}
-        </p>
-        <Link to="/editprofile" className="mt-1 text-sm text-pink-500 hover:underline">
-          Edit Profile → </Link>
-      </div>
 
       {/* Menu Items */}
       <div className="flex flex-col gap-2">
