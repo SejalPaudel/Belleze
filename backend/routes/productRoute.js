@@ -1,14 +1,16 @@
 
-const { getAllProducts, getCategories,getProductDetails,getRelatedProducts, getProductsByCategory, updateProduct, deleteProduct, getSingleProduct, getSuggestedProducts } = require("../controllers/productController");
+const { getAllProducts, getCategories,getProductDetails,getRelatedProducts, getProductsByCategory, updateProduct, deleteProduct, getSingleProduct, addProduct, getSuggestedProducts} = require("../controllers/productController");
 const { searchProducts } = require("../controllers/searchController");
 
-const authGuard = require("../helpers/authGuard");
 const express = require("express").Router();
 const uploadProductImages = require("../helpers/multer");
 const isAdmin = require("../helpers/isAdmin");
+const authGuard = require("../helpers/authGuard");
 
+express.get("/relatedproducts", getRelatedProducts);
+express.post("/addproduct",authGuard,isAdmin,uploadProductImages,addProduct);
+express.put("/updateProduct",authGuard,isAdmin,uploadProductImages,updateProduct);
 express.get("/productdetails/:id", getProductDetails);
-express.get("/getRelated", getRelatedProducts);
 
 
 express.get("/search", searchProducts)

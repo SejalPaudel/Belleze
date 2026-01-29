@@ -1,8 +1,8 @@
 import React from "react";
 
-const ProductCard = ({ name, description, price, imageUrl, onAddToCart, onAddToWishlist }) => {
+const ProductCard = ({ name, description, price, imageUrl, onAddToCart, onAddToWishlist, onClick }) => {
     return (
-        <div className="min-w-[260px] bg-white rounded-2xl shadow-sm border border-gray-100 hover:shadow-xl hover:-translate-y-2 hover:scale-[1.02] transition-all duration-300 snap-start">
+        <div onClick={onClick} className="min-w-[260px] bg-white rounded-2xl shadow-sm border border-gray-100 hover:shadow-xl hover:-translate-y-2 hover:scale-[1.02] transition-all duration-300 snap-start">
             <img src={imageUrl || "/placeholder.png"} alt={name}
                 className="h-56 w-full object-cover rounded-t-2xl"
             />

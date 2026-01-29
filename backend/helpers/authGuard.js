@@ -1,6 +1,8 @@
 const jwt = require('jsonwebtoken');
+const User = require('../models/userModel');
 const JWT_SECRET = process.env.JWT_SECRET;
-const authGuard = (req, res, next) => {
+
+const authGuard = async (req, res, next) => {
     const authHeader = req.headers.authorization;
     if (!authHeader || !authHeader.startsWith('Bearer ')) {
         return res.status(401).json({ success: false,
@@ -9,14 +11,21 @@ const authGuard = (req, res, next) => {
     const token = authHeader.split(' ')[1];
     try {
         const decoded = jwt.verify(token, JWT_SECRET);
-        req.user = {
-            id: decoded.id,
-            role: decoded.role
+        
+        // Fetch full user from database
+        const user = await User.findByPk(decoded.id);
+        if (!user) {
+            return res.status(404).json({ success: false,
+                message: 'User not found' });
         }
+        
+        req.user = user;
         next();
     } catch (error) {
+        console.error('Auth guard error:', error);
         return res.status(401).json({ success: false,
             message: 'Invalid or expired token' });
     }
 };
+
 module.exports = authGuard;
