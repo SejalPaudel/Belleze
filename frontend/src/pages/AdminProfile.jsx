@@ -19,13 +19,6 @@ const AdminProfile = () => {
   });
 
   useEffect(() => {
-    const handleUserUpdate = () => {
-      const localUser = localStorage.getItem("user");
-      if (localUser) setUser(JSON.parse(localUser));
-    };
-
-    window.addEventListener("userUpdated", handleUserUpdate);
-
     const fetchProfile = async () => {
       try {
         const { data } = await getProfileApi();
@@ -36,11 +29,19 @@ const AdminProfile = () => {
         console.error("PROFILE LOAD ERROR:", error.response?.data);
       }
     };
+    fetchProfile();
+  }, []);
+  useEffect(() => {
+    const handleUserUpdate = () => {
+      const localUser = localStorage.getItem("user");
+      if (localUser) setUser(JSON.parse(localUser));
+    };
 
-    if (location.state?.refresh || !user.username) fetchProfile();
+    window.addEventListener("userUpdated", handleUserUpdate);
+    return () =>
+      window.removeEventListener("userUpdated", handleUserUpdate);
+  }, []);
 
-    return () => window.removeEventListener("userUpdated", handleUserUpdate);
-  }, [location.state, user.username]);
 
   return (
     <div className="min-h-screen bg-gray-100 p-6">

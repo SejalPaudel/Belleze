@@ -4,15 +4,22 @@ const Product = require('../models/productModel');
 
 const addToCart = async (req, res) => {
     try {
-        const { productId, quantity, userId } = req.body;
+        const { productId, quantity} = req.body;
+        const userId = req.user.id;
         
-        let item = await Cart.findOne({ where: { userId, productId } });
+        let item = await Cart.findOne({ where: { user_id: userId, product_id: productId } });
+        if (!userId) {
+            return res.status(401).json({
+                success: false,
+                message: "User not logged in"
+            })
+        }
 
         if (item) {
             item.quantity += quantity;
             await item.save();
         } else {
-            item = await Cart.create({ userId, productId, quantity });
+            item = await Cart.create({ user_id: userId, product_id: productId, quantity });
         }
 
         res.status(200).json({ success: true, message: "Item added to cart!" });

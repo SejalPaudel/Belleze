@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import { getProductDetailsApi, updateProductApi } from "../services/api";
 import toast from "react-hot-toast";
+import AdminCard from "../component/dashboard/AdminCard";
 
 const EditProduct = () => {
   const { id } = useParams();
@@ -25,7 +26,7 @@ const EditProduct = () => {
   const categories = ["Skincare", "Makeup", "Haircare", "Beauty & Cosmetics", "Fragrance"];
 
   useEffect(() => {
-    fetchProduct();
+    if (id) fetchProduct();
   }, [id]);
 
   const fetchProduct = async () => {
@@ -90,12 +91,11 @@ const EditProduct = () => {
 
     try {
       const data = new FormData();
-      
-      // Only append files if they were changed
+
       if (formData.thumbnail) {
         data.append("thumbnail", formData.thumbnail);
       }
-      
+
       if (Array.isArray(formData.images)) {
         formData.images.forEach((img) => {
           if (img instanceof File) {
@@ -108,11 +108,13 @@ const EditProduct = () => {
       data.append("name", name);
       data.append("category", category);
       data.append("description", description);
-      data.append("price", price);
-      data.append("oldPrice", formData.oldPrice);
-      data.append("stock", stock);
+      data.append("price", Number(price));
+      data.append("stock", Number(stock));
       data.append("ingredients", formData.ingredients);
       data.append("howToUse", formData.howToUse);
+      if(formData.oldPrice !== "" && formData.oldPrice !== null) {
+        data.append("oldPrice", Number(formData.oldPrice));
+      }
 
       const response = await updateProductApi(id, data);
 
@@ -146,22 +148,22 @@ const EditProduct = () => {
         <div className="flex-1">
           <div className="bg-white p-6 rounded-xl shadow-md border border-gray-200 mb-10">
             <h1 className="text-3xl font-semibold mb-6">Edit Product</h1>
-            
+
             <form onSubmit={handleSubmit} encType="multipart/form-data">
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <input 
-                  type="text" 
-                  name="name" 
-                  placeholder="Product Name *" 
-                  value={formData.name} 
-                  onChange={handleChange} 
-                  className="border rounded-lg p-3" 
+                <input
+                  type="text"
+                  name="name"
+                  placeholder="Product Name *"
+                  value={formData.name}
+                  onChange={handleChange}
+                  className="border rounded-lg p-3"
                   required
                 />
-                <select 
-                  name="category" 
-                  value={formData.category} 
-                  onChange={handleChange} 
+                <select
+                  name="category"
+                  value={formData.category}
+                  onChange={handleChange}
                   className="border rounded-lg p-3"
                   required
                 >
@@ -171,44 +173,44 @@ const EditProduct = () => {
                   ))}
                 </select>
 
-                <input 
-                  type="number" 
-                  name="price" 
-                  placeholder="Price (₹) *" 
-                  value={formData.price} 
-                  onChange={handleChange} 
+                <input
+                  type="number"
+                  name="price"
+                  placeholder="Price (₹) *"
+                  value={formData.price}
+                  onChange={handleChange}
                   className="border rounded-lg p-3"
-                  required 
+                  required
                 />
-                <input 
-                  type="number" 
-                  name="oldPrice" 
-                  placeholder="Old Price (optional)" 
-                  value={formData.oldPrice} 
-                  onChange={handleChange} 
-                  className="border rounded-lg p-3" 
+                <input
+                  type="number"
+                  name="oldPrice"
+                  placeholder="Old Price (optional)"
+                  value={formData.oldPrice}
+                  onChange={handleChange}
+                  className="border rounded-lg p-3"
                 />
 
-                <input 
-                  type="number" 
-                  name="stock" 
-                  placeholder="Stock Quantity *" 
-                  value={formData.stock} 
-                  onChange={handleChange} 
+                <input
+                  type="number"
+                  name="stock"
+                  placeholder="Stock Quantity *"
+                  value={formData.stock}
+                  onChange={handleChange}
                   className="border rounded-lg p-3"
-                  required 
+                  required
                 />
 
                 <div className="md:col-span-2">
                   <label className="block text-sm font-medium mb-2">
                     Change Thumbnail (Optional)
                   </label>
-                  <input 
-                    type="file" 
-                    name="thumbnail" 
-                    accept="image/*" 
-                    onChange={handleChange} 
-                    className="border rounded-lg p-3 w-full" 
+                  <input
+                    type="file"
+                    name="thumbnail"
+                    accept="image/*"
+                    onChange={handleChange}
+                    className="border rounded-lg p-3 w-full"
                   />
                 </div>
 
@@ -216,61 +218,61 @@ const EditProduct = () => {
                   <label className="block text-sm font-medium mb-2">
                     Change Gallery Images (Optional)
                   </label>
-                  <input 
-                    type="file" 
-                    name="images" 
-                    multiple 
-                    accept="image/*" 
-                    onChange={handleChange} 
-                    className="border rounded-lg p-3 w-full" 
+                  <input
+                    type="file"
+                    name="images"
+                    multiple
+                    accept="image/*"
+                    onChange={handleChange}
+                    className="border rounded-lg p-3 w-full"
                   />
                 </div>
 
                 {preview && (
                   <div className="md:col-span-2">
                     <p className="text-sm font-medium mb-2">Current Thumbnail:</p>
-                    <img 
-                      src={preview} 
-                      alt="Thumbnail Preview" 
-                      className="h-40 w-40 object-cover rounded-lg" 
+                    <img
+                      src={preview}
+                      alt="Thumbnail Preview"
+                      className="h-40 w-40 object-cover rounded-lg"
                     />
                   </div>
                 )}
 
-                <textarea 
-                  name="description" 
-                  placeholder="Product Description *" 
-                  value={formData.description} 
-                  onChange={handleChange} 
+                <textarea
+                  name="description"
+                  placeholder="Product Description *"
+                  value={formData.description}
+                  onChange={handleChange}
                   className="border rounded-lg p-3 md:col-span-2"
-                  required 
+                  required
                 />
-                <textarea 
-                  name="ingredients" 
-                  placeholder="Ingredients" 
-                  value={formData.ingredients} 
-                  onChange={handleChange} 
-                  className="border rounded-lg p-3 md:col-span-2" 
+                <textarea
+                  name="ingredients"
+                  placeholder="Ingredients"
+                  value={formData.ingredients}
+                  onChange={handleChange}
+                  className="border rounded-lg p-3 md:col-span-2"
                 />
-                <textarea 
-                  name="howToUse" 
-                  placeholder="How To Use" 
-                  value={formData.howToUse} 
-                  onChange={handleChange} 
-                  className="border rounded-lg p-3 md:col-span-2" 
+                <textarea
+                  name="howToUse"
+                  placeholder="How To Use"
+                  value={formData.howToUse}
+                  onChange={handleChange}
+                  className="border rounded-lg p-3 md:col-span-2"
                 />
               </div>
 
               <div className="flex gap-4 mt-6">
-                <button 
-                  type="button" 
+                <button
+                  type="button"
                   onClick={() => navigate("/addproduct")}
                   className="flex-1 bg-gray-500 hover:bg-gray-600 text-white px-6 py-3 rounded-lg"
                 >
                   Cancel
                 </button>
-                <button 
-                  type="submit" 
+                <button
+                  type="submit"
                   disabled={loading}
                   className="flex-1 bg-pink-600 hover:bg-pink-700 text-white px-6 py-3 rounded-lg disabled:opacity-50"
                 >

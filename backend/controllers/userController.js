@@ -143,15 +143,18 @@ const updateUserProfile = async (req, res) => {
     if (email) user.email = email;
     if (phoneNumber) user.phoneNumber = phoneNumber;
     if (address) user.address = address;
-    if (dob) user.dob = dob;
+    // Only update dob if provided and not empty
+    if (dob && dob.trim()) {
+      user.dob = dob;
+    }
     if (gender) user.gender = gender;
     if (req.file) user.profilePicture = `/uploads/profile/${req.file.filename}`;
 
     await user.save();
-    res.json({ message: "Profile updated successfully", user });
+    res.status(200).json({ success: true, message: "Profile updated successfully", user });
   } catch (err) {
     console.error("UPDATE PROFILE ERROR:", err.message);
-    res.status(500).json({ message: "Server error", error: err.message });
+    res.status(500).json({ success: false, message: "Server error", error: err.message });
   }
 };
 

@@ -69,7 +69,10 @@ const EditProfile = () => {
       data.append("email", formData.email);
       data.append("phoneNumber", formData.phoneNumber);
       data.append("address", formData.address);
-      data.append("dob", formData.dob);
+      // Only append dob if it has a value
+      if (formData.dob && formData.dob.trim()) {
+        data.append("dob", formData.dob);
+      }
       data.append("gender", formData.gender);
       if (formData.profileFile) data.append("profilePicture", formData.profileFile);
 

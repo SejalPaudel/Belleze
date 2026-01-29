@@ -9,7 +9,6 @@ const authGuard = require("../helpers/authGuard");
 
 express.get("/relatedproducts", getRelatedProducts);
 express.post("/addproduct",authGuard,isAdmin,uploadProductImages,addProduct);
-express.put("/updateProduct",authGuard,isAdmin,uploadProductImages,updateProduct);
 express.get("/productdetails/:id", getProductDetails);
 
 

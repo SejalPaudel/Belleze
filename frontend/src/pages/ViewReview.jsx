@@ -8,6 +8,7 @@ const ViewReview = ({ productId }) => {  // ✅ Accept productId as prop
   const [reviews, setReviews] = useState([]);
   const [loading, setLoading] = useState(true);
   const [deletingId, setDeletingId] = useState(null);
+  const [pendingDeleteId, setPendingDeleteId] = useState(null);
 
   useEffect(() => {
     if (!productId) return;  // ✅ Guard clause
@@ -27,15 +28,41 @@ const ViewReview = ({ productId }) => {  // ✅ Accept productId as prop
     fetchReviews();
   }, [productId]);
 
-  const handleDeleteReview = async (reviewId) => {
-    if (!window.confirm("Are you sure you want to delete this review?")) return;
+  const handleDeleteReview = (reviewId) => {
+    setPendingDeleteId(reviewId);
+    toast.custom((t) => (
+      <div className="bg-yellow-600 text-white p-4 rounded-lg shadow-lg flex gap-3 items-center">
+        <span>⚠️ Delete this review?</span>
+        <div className="flex gap-2">
+          <button
+            onClick={() => confirmDelete(reviewId)}
+            className="bg-red-600 hover:bg-red-700 px-3 py-1 rounded text-sm font-semibold"
+          >
+            Yes
+          </button>
+          <button
+            onClick={() => {
+              toast.dismiss(t.id);
+              setPendingDeleteId(null);
+            }}
+            className="bg-gray-500 hover:bg-gray-600 px-3 py-1 rounded text-sm font-semibold"
+          >
+            No
+          </button>
+        </div>
+      </div>
+    ), { duration: 10000 });
+  };
 
+  const confirmDelete = async (reviewId) => {
     try {
       setDeletingId(reviewId);
       const res = await deleteReviewApi(reviewId);
       if (res.data.success) {
         toast.success("Review deleted successfully!");
         setReviews(reviews.filter(r => r.review_id !== reviewId));
+        toast.dismiss();
+        setPendingDeleteId(null);
       }
     } catch (error) {
       toast.error(error.response?.data?.message || "Failed to delete review");
