@@ -50,7 +50,6 @@ const Wishlist = ({ user }) => {
       if (res.data.success) {
         setWishlist((prev) => prev.filter(item => item.Product.product_id !== productId));
         toast.success("Moved to cart!");
-        window.location.reload()
       } else {
         toast.error(res.data.message);
       }
@@ -63,62 +62,73 @@ const Wishlist = ({ user }) => {
   if (loading) return <p className="p-6 text-gray-600">Loading wishlist...</p>;
 
   return (
-    <div className="min-h-screen bg-gray-100 p-6">
-      <div className="max-w-7xl mx-auto flex flex-col lg:flex-row gap-6">
-        <div className="lg:w-72 flex-shrink-0">
+    <div className="min-h-screen bg-white px-6 lg:px-20 py-16">
+      <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-4 gap-12">
+        {/* Sidebar - HeaderCard */}
+        <div className="lg:col-span-1">
           <HeaderCard user={user} />
         </div>
 
         {/* Wishlist Area */}
-        <div className="flex-1">
-          <h2 className="text-3xl font-semibold mb-6">My Wishlist</h2>
+        <div className="lg:col-span-3">
+          <div className="mb-12">
+            <h2 className="text-5xl font-bold text-gray-900">My Wishlist</h2>
+            <p className="mt-2 text-gray-600">Items you love and want to remember</p>
+          </div>
 
           {wishlist.length === 0 ? (
-            <p className="text-gray-600">Your wishlist is empty.</p>
+            <div className="text-center py-16">
+              <p className="text-lg text-gray-600 mb-6">Your wishlist is empty.</p>
+              <Link to="/shop" className="text-pink-600 hover:text-pink-700 font-semibold">
+                Continue Shopping →
+              </Link>
+            </div>
           ) : (
-            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-3 gap-6">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
               {wishlist.map((item) => {
                 const product = item.Product;
                 if (!product) return null; 
                 return (
                 <div
                   key={item.wishlist_id}
-                  className="bg-white rounded-lg shadow-md overflow-hidden hover:shadow-lg transition"
+                  className="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-xl transition-shadow duration-300 border border-gray-200"
                 >
-                  <img
-                    src={`${import.meta.env.VITE_API_BASE_URL}${product.thumbnail}`}
-                    alt={product.name}
-                    className="w-full h-48 object-cover"
-                  />
-                  <div className="p-4">
-                    <h3 className="font-medium text-lg">{product.name}</h3>
-                    <p className="text-pink-600 font-semibold mt-1">
+                  <div className="relative h-56 overflow-hidden bg-gray-100">
+                    <img
+                      src={`${import.meta.env.VITE_API_BASE_URL}${product.thumbnail}`}
+                      alt={product.name}
+                      className="w-full h-full object-cover hover:scale-110 transition-transform duration-300"
+                    />
+                  </div>
+                  <div className="p-6">
+                    <h3 className="font-semibold text-lg text-gray-900 line-clamp-2">{product.name}</h3>
+                    <p className="text-pink-600 font-bold text-xl mt-3">
                       ${product.price}
                     </p>
 
                     <p
-                      className={`text-sm mt-1 ${product.stock > 0 ? "text-green-600" : "text-red-500"
+                      className={`text-sm font-semibold mt-3 ${product.stock > 0 ? "text-green-600" : "text-red-500"
                         }`}
                     >
-                      {product.stock > 0 ? "In Stock" : "Out of Stock"}
+                      {product.stock > 0 ? "✓ In Stock" : "Out of Stock"}
                     </p>
 
-                    <div className="mt-3 flex justify-between items-center">
+                    <div className="mt-6 space-y-3">
                       <Link
                         to={`/product/${product.product_id}`}
-                        className="text-blue-500 hover:underline text-sm"
+                        className="block text-center bg-gray-100 hover:bg-gray-200 text-gray-800 font-semibold py-2 px-4 rounded-lg transition-colors duration-200"
                       >
-                        View
+                        View Details
                       </Link>
-                      <div className="flex gap-2">
-                        <button className="text-red-500 hover:text-red-700 text-sm"
+                      <div className="grid grid-cols-2 gap-3">
+                        <button className="border-2 border-red-500 text-red-500 hover:bg-red-50 font-semibold py-2 px-3 rounded-lg transition-colors duration-200"
                           onClick={() => handleRemove(product.product_id)}>
                           Remove
                         </button>
                         {product.stock > 0 && (
-                          <button className="bg-pink-500 hover:bg-pink-600 text-white text-sm px-2 py-1 rounded"
+                          <button className="bg-pink-500 hover:bg-pink-600 text-white font-semibold py-2 px-3 rounded-lg transition-colors duration-200"
                             onClick={() => handleMoveToCart(product.product_id)}>
-                            Move to Cart
+                            Add to Cart
                           </button>
                         )}
                       </div>

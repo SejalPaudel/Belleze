@@ -40,9 +40,20 @@ const getCartByUser = async (req, res) => {
                 },
             ],
         });
+
+        // Format thumbnail URLs with base URL
+        const baseUrl = "http://localhost:5000";
+        const formattedCartItems = cartItems.map(item => {
+            const cartItem = item.toJSON();
+            if (cartItem.Product && cartItem.Product.thumbnail) {
+                cartItem.Product.thumbnail = `${baseUrl}${cartItem.Product.thumbnail}`;
+            }
+            return cartItem;
+        });
+
         res.status(200).json({
             success: true,
-            cartItems,
+            cartItems: formattedCartItems,
         });
     } catch (error) {
         res.status(500).json({

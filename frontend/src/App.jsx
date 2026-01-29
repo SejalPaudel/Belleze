@@ -1,5 +1,6 @@
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import { Toaster } from "react-hot-toast";
+import { useState, useEffect } from 'react';
 import Dashboard from './pages/Dashboard';
 import Login from './pages/Login';
 import Register from './pages/Register';
@@ -23,7 +24,6 @@ import UserOrderDetails from './pages/UserOrderDetails';
 import EditProfile from './pages/EditProfile';
 import Profile from './pages/Profile';
 import ForgotPassword from './pages/ForgotPassword';
-import ProductSort from './pages/SortProducts';
 import SkinTypeQuiz from './pages/SkinQuiz';
 import EditReview from './pages/EditReview';
 import ViewProductList from './pages/ViewProductList';
@@ -47,13 +47,27 @@ import EditProduct from './pages/EditProduct';
 import ContactPage from './pages/ContactPage';
 
 function App() {
-  let isAdmin = false;
-  const role = getUserRole();
-  if (role === "admin") {
-    isAdmin = true;
-  } else {
-    isAdmin = false;
-  }
+  const [isAdmin, setIsAdmin] = useState(getUserRole() === "admin");
+
+  useEffect(() => {
+    setIsAdmin(getUserRole() === "admin");
+
+    const handleUserLogin = () => {
+      setIsAdmin(getUserRole() === "admin");
+    };
+
+    const handleUserLogout = () => {
+      setIsAdmin(false);
+    };
+
+    window.addEventListener("userLogin", handleUserLogin);
+    window.addEventListener("logout", handleUserLogout);
+
+    return () => {
+      window.removeEventListener("userLogin", handleUserLogin);
+      window.removeEventListener("logout", handleUserLogout);
+    };
+  }, []);
 
   return (
     <Router>
@@ -65,34 +79,34 @@ function App() {
         <Route path="/login" element={<Login />} />
         <Route path="/register" element={<Register />} />
         <Route path="/search" element={<SearchPage />} />
-        <Route path="/viewcart" element={<Cart />} />
-        <Route path="/shippingdetails" element={<EnterShippingDetails />} />
-        <Route path="/editprofile" element={<EditProfile />} />
-        <Route path="/admineditprofile" element={<AdminEditProfile/>} />
-        <Route path="/profile" element={<Profile />} />
+        <Route path="/viewcart" element={<ProtectedRoute allowedRoles={["user"]} element={<Cart />} />} />
+        <Route path="/shippingdetails" element={<ProtectedRoute allowedRoles={["user"]} element={<EnterShippingDetails />} />} />
+        <Route path="/editprofile" element={<ProtectedRoute allowedRoles={["user"]} element={<EditProfile />} />} />
+        <Route path="/admineditprofile" element={<ProtectedRoute allowedRoles={["admin"]} element={<AdminEditProfile/>} />} />
+        <Route path="/profile" element={<ProtectedRoute allowedRoles={["user"]} element={<Profile />} />} />
         <Route path="/addproduct" element={<ProtectedRoute allowedRoles={["admin"]} element={<Addproduct />} />} />
-         <Route path="/adminprofile" element={<AdminProfile/>} />
-       <Route path="/admindash" element={<AdminDashboard />} />
-        <Route path='/wishlist' element={<Wishlist />}></Route>    
+        <Route path="/adminprofile" element={<ProtectedRoute allowedRoles={["admin"]} element={<AdminProfile/>} />} />
+        <Route path="/admindash" element={<ProtectedRoute allowedRoles={["admin"]} element={<AdminDashboard />} />} />
+        <Route path='/wishlist' element={<ProtectedRoute allowedRoles={["user"]} element={<Wishlist />} />} />
         <Route path="/forgotpassword" element={<ForgotPassword />} />
-        <Route path="/sortproducts" element={<ProductSort />} />
         <Route path="/skinquiz" element={<SkinTypeQuiz />} />
         <Route path="/editreview/:reviewId" element={<ProtectedRoute allowedRoles={["user", "admin"]} element={<EditReview />} />} />
         <Route path="/viewproductlist" element={<ViewProductList />} />
         <Route path="/shop" element={<ViewCategories />} />
         <Route path="/changepassword" element={<ProtectedRoute allowedRoles={["user", "admin"]} element={<ChangePassword />} />} />
-        <Route path="/shipping" element={<EnterShippingDetails />} />
-        <Route path="/addreview/:productId" element={<AddReview />} />
-        <Route path="/orders" element={<ViewOrders />} />
-        <Route path="/placeorders" element={<PlaceOrder />} />
-        <Route path="/viewallusers" element={<ViewAllUsers />} />
-        <Route path="/vieworderhistory" element={<OrderHistory />} />
+        <Route path="/shipping" element={<ProtectedRoute allowedRoles={["user"]} element={<EnterShippingDetails />} />} />
+        <Route path="/addreview/:productId" element={<ProtectedRoute allowedRoles={["user"]} element={<AddReview />} />} />
+        <Route path="/orders" element={<ProtectedRoute allowedRoles={["user"]} element={<ViewOrders />} />} />
+        <Route path="/placeorders" element={<ProtectedRoute allowedRoles={["user"]} element={<PlaceOrder />} />} />
+        <Route path="/viewallusers" element={<ProtectedRoute allowedRoles={["admin"]} element={<ViewAllUsers />} />} />
+        <Route path="/vieworderhistory" element={<ProtectedRoute allowedRoles={["user"]} element={<OrderHistory />} />} />
         <Route path="/order/:id" element={<ProtectedRoute allowedRoles={["user"]} element={<UserOrderDetails />} />} />
         <Route path="/product/:id" element={<ProductViewDetails />} />
         <Route path="/viewadminorder" element={<ProtectedRoute allowedRoles={["admin"]} element={<ViewAdminOrders />}/>}/>
         <Route path="/admin/order/:id" element={<ProtectedRoute allowedRoles={["admin"]} element={<OrderDetailsAdmin />} />} />
         <Route path="/deleteuser" element={<ProtectedRoute allowedRoles={["user","admin"]} element={<DeleteAccount />} />} />
         <Route path="/editproduct/:id" element={<ProtectedRoute allowedRoles={["admin"]} element={<EditProduct />} />} />
+        <Route path="/viewreview/:productId" element={<ProtectedRoute allowedRoles={["user", "admin"]} element={<ViewReview />} />} />
         <Route path="/about" element={<About/>}/>
         <Route path="/contact" element={<ContactPage/>}/>
       </Routes>

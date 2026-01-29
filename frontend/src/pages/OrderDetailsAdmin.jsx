@@ -4,14 +4,14 @@ import { getOrderDetailsAdminApi, updateOrderStatusApi } from "../services/api";
 import toast from "react-hot-toast";
 
 const OrderDetailsAdmin = () => {
-  const { id } = useParams(); // orderId from route
+  const { id } = useParams(); 
   const navigate = useNavigate();
 
   const [order, setOrder] = useState(null);
   const [loading, setLoading] = useState(true);
   const [updatingStatus, setUpdatingStatus] = useState(false);
 
-  const statusOptions = ["Pending", "Shipped", "Delivered", "Cancelled"]; // possible statuses
+  const statusOptions = ["Pending", "Shipped", "Delivered"]; 
 
   useEffect(() => {
     const fetchOrder = async () => {
@@ -39,7 +39,7 @@ const OrderDetailsAdmin = () => {
     try {
       const res = await updateOrderStatusApi(order.order_id, newStatus);
       if (res.data.success) {
-        setOrder(prev => ({ ...prev, status: newStatus })); // update UI immediately
+        setOrder(prev => ({ ...prev, status: newStatus }));
         toast.success("Order status updated!");
       } else {
         toast.error(res.data.message || "Failed to update status");

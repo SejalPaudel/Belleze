@@ -2,6 +2,7 @@ import React, { useState, useEffect } from "react";
 import toast, { Toaster } from "react-hot-toast";
 import { useNavigate } from "react-router-dom";
 import { saveShippingApi, getSavedShippingApi } from "../services/api";
+import HeaderCard from "../component/dashboard/HeaderCard";
 
 const EnterShippingDetails = () => {
   const navigate = useNavigate();
@@ -59,49 +60,82 @@ const EnterShippingDetails = () => {
   };
 
   return (
-    <div className="min-h-screen w-full bg-pink-50 flex items-center justify-center px-6">
+    <div className="min-h-screen w-full bg-gradient-to-b from-pink-50 via-white to-pink-50 px-4 sm:px-6 md:px-8 py-8 md:py-12">
       <Toaster position="top-right" />
-      <div className="w-full max-w-2xl bg-pink-100 rounded-[2.5rem] shadow-lg p-10 md:p-14">
-        <h1 className="text-4xl font-semibold text-pink-900 mb-10 text-center">📦 Shipping Details</h1>
+      <div className="max-w-7xl mx-auto">
+        {/* Page Title */}
+        <div className="mb-8 md:mb-12">
+          <h1 className="text-4xl md:text-5xl font-bold text-gray-900">
+            📦 Shipping <span className="text-pink-600">Details</span>
+          </h1>
+          <p className="text-gray-600 mt-2">Enter your delivery address</p>
+        </div>
 
-        <form onSubmit={handleSaveDetails} className="space-y-7">
-          {["fullName","phone","address","city"].map(field => (
-            <div key={field}>
-              <label className="block text-pink-900 font-medium mb-2">
-                {field === "fullName" ? "Full Name" : field === "phone" ? "Phone Number" : field === "address" ? "Street Address" : "City"}
-              </label>
-              {field === "address" ? (
-                <textarea
-                  name={field}
-                  value={formData[field]}
-                  onChange={handleChange}
-                  rows="2"
-                  required
-                  placeholder={`Enter ${field}`}
-                  className="w-full px-6 py-4 rounded-2xl border-2 border-pink-300 focus:outline-none focus:border-pink-500 bg-pink-50"
-                />
-              ) : (
-                <input
-                  name={field}
-                  value={formData[field]}
-                  onChange={handleChange}
-                  required
-                  placeholder={`Enter ${field}`}
-                  className="w-full px-6 py-4 rounded-2xl border-2 border-pink-300 focus:outline-none focus:border-pink-500 bg-pink-50"
-                />
-              )}
+        <div className="grid grid-cols-1 lg:grid-cols-4 gap-8">
+          {/* Sidebar */}
+          <div className="lg:col-span-1 h-fit">
+            <HeaderCard />
+          </div>
+
+          {/* Form */}
+          <div className="lg:col-span-3">
+            <div className="bg-white rounded-2xl shadow-lg border border-gray-100 p-8 md:p-10">
+              <form onSubmit={handleSaveDetails} className="space-y-6">
+                {["fullName", "phone", "address", "city"].map(field => (
+                  <div key={field} className="space-y-2">
+                    <label className="block text-gray-900 font-bold text-lg">
+                      {field === "fullName" ? "👤 Full Name" : field === "phone" ? "📞 Phone Number" : field === "address" ? "🏠 Street Address" : "🏙️ City"}
+                      <span className="text-red-500 ml-1">*</span>
+                    </label>
+                    {field === "address" ? (
+                      <textarea
+                        name={field}
+                        value={formData[field]}
+                        onChange={handleChange}
+                        rows="3"
+                        required
+                        placeholder={`Enter ${field}`}
+                        className="w-full px-5 py-4 rounded-xl border-2 border-gray-200 focus:border-pink-500 focus:outline-none bg-gray-50 hover:bg-white transition font-medium"
+                      />
+                    ) : (
+                      <input
+                        name={field}
+                        value={formData[field]}
+                        onChange={handleChange}
+                        type={field === "phone" ? "tel" : "text"}
+                        required
+                        placeholder={`Enter ${field}`}
+                        className="w-full px-5 py-4 rounded-xl border-2 border-gray-200 focus:border-pink-500 focus:outline-none bg-gray-50 hover:bg-white transition font-medium"
+                      />
+                    )}
+                  </div>
+                ))}
+
+                <div className="pt-6 border-t border-gray-200">
+                  <button
+                    type="submit"
+                    disabled={loading}
+                    className={`w-full py-4 rounded-xl text-lg font-bold transition transform active:scale-95 ${
+                      loading
+                        ? "bg-gray-300 text-gray-600 cursor-not-allowed"
+                        : "bg-gradient-to-r from-pink-600 to-pink-700 text-white hover:from-pink-700 hover:to-pink-800 shadow-lg hover:shadow-xl"
+                    }`}
+                  >
+                    {loading ? "⏳ Saving..." : "✓ Save & Continue"}
+                  </button>
+                </div>
+
+                {shippingLoaded && (
+                  <div className="p-4 bg-green-50 border-2 border-green-200 rounded-xl">
+                    <p className="text-green-700 font-semibold flex items-center gap-2">
+                      ✓ Previous details loaded. Update if needed.
+                    </p>
+                  </div>
+                )}
+              </form>
             </div>
-          ))}
-
-          <button
-            type="submit"
-            disabled={loading}
-            className={`w-full mt-6 py-4 rounded-2xl text-lg font-semibold transition 
-              ${loading ? "bg-pink-100 text-pink-300 cursor-not-allowed" : "bg-pink-600 text-white hover:bg-pink-700"}`}
-          >
-            {loading ? "Saving..." : "Save & Continue"}
-          </button>
-        </form>
+          </div>
+        </div>
       </div>
     </div>
   );

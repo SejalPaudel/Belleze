@@ -1,4 +1,5 @@
 import { useState } from "react";
+import HeaderCard from "../component/dashboard/HeaderCard";
 import { changePasswordApi } from "../services/api";
 
 const ChangePassword = () => {
@@ -50,76 +51,108 @@ const ChangePassword = () => {
   };
 
   return (
-    <div className="min-h-screen bg-pink-50 flex items-center justify-center p-6">
-      <form
-        onSubmit={handleUpdate}
-        className="bg-white p-10 rounded-[2rem] shadow-xl w-full max-w-md space-y-5"
-      >
-        <h2 className="text-2xl font-bold text-pink-900 text-center">
-          🔐 Update Password
-        </h2>
+    <div className="min-h-screen bg-gradient-to-b from-white via-pink-50 to-white px-6 lg:px-20 py-16">
+      <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-4 gap-12">
+        {/* Sidebar - HeaderCard */}
+        <div className="lg:col-span-1">
+          <HeaderCard />
+        </div>
 
-        {status.message && (
-          <div
-            className={`p-3 rounded-lg text-center text-sm ${
-              status.type === "error"
-                ? "bg-red-100 text-red-600"
-                : "bg-green-100 text-green-600"
-            }`}
-          >
-            {status.message}
+        {/* Change Password Card */}
+        <div className="lg:col-span-3">
+          <div className="bg-white rounded-2xl shadow-lg border border-gray-200 p-8 md:p-10">
+            <div className="mb-8">
+              <h2 className="text-4xl font-bold text-gray-900 mb-2">
+                🔐 Update Password
+              </h2>
+              <p className="text-gray-600">Secure your account with a new password</p>
+            </div>
+
+            <form onSubmit={handleUpdate} className="space-y-6">
+              {status.message && (
+                <div
+                  className={`p-4 rounded-xl text-sm font-medium ${
+                    status.type === "error"
+                      ? "bg-red-100 text-red-700 border border-red-300"
+                      : "bg-green-100 text-green-700 border border-green-300"
+                  }`}
+                >
+                  {status.message}
+                </div>
+              )}
+
+              <div>
+                <label className="block text-gray-700 font-semibold mb-3">
+                  Current Password
+                </label>
+                <input
+                  type={showPassword ? "text" : "password"}
+                  placeholder="Enter your current password"
+                  className="w-full p-4 rounded-xl border-2 border-gray-200 focus:border-pink-600 focus:outline-none focus:ring-2 focus:ring-pink-200 transition-all font-medium"
+                  value={formData.currentPassword}
+                  onChange={(e) =>
+                    setFormData({ ...formData, currentPassword: e.target.value })
+                  }
+                  required
+                />
+              </div>
+
+              <div>
+                <label className="block text-gray-700 font-semibold mb-3">
+                  New Password
+                </label>
+                <input
+                  type={showPassword ? "text" : "password"}
+                  placeholder="Enter your new password"
+                  className="w-full p-4 rounded-xl border-2 border-gray-200 focus:border-pink-600 focus:outline-none focus:ring-2 focus:ring-pink-200 transition-all font-medium"
+                  value={formData.newPassword}
+                  onChange={(e) =>
+                    setFormData({ ...formData, newPassword: e.target.value })
+                  }
+                  required
+                />
+              </div>
+
+              <div>
+                <label className="block text-gray-700 font-semibold mb-3">
+                  Confirm New Password
+                </label>
+                <input
+                  type={showPassword ? "text" : "password"}
+                  placeholder="Confirm your new password"
+                  className="w-full p-4 rounded-xl border-2 border-gray-200 focus:border-pink-600 focus:outline-none focus:ring-2 focus:ring-pink-200 transition-all font-medium"
+                  value={formData.confirmPassword}
+                  onChange={(e) =>
+                    setFormData({ ...formData, confirmPassword: e.target.value })
+                  }
+                  required
+                />
+              </div>
+
+              <label className="flex items-center gap-3 text-gray-700 font-medium cursor-pointer hover:text-pink-600 transition-colors">
+                <input
+                  type="checkbox"
+                  checked={showPassword}
+                  onChange={() => setShowPassword(!showPassword)}
+                  className="w-5 h-5 accent-pink-600 cursor-pointer"
+                />
+                Show passwords
+              </label>
+
+              <button
+                disabled={loading}
+                className="w-full bg-gradient-to-r from-pink-500 to-pink-600 hover:from-pink-600 hover:to-pink-700 text-white py-4 rounded-xl font-bold transition-all duration-200 shadow-md hover:shadow-lg disabled:opacity-50 disabled:cursor-not-allowed text-lg"
+              >
+                {loading ? "Updating..." : "Save New Password"}
+              </button>
+
+              <p className="text-sm text-gray-600 text-center mt-6">
+                Make sure your password is at least 6 characters long and contains a mix of letters and numbers for better security.
+              </p>
+            </form>
           </div>
-        )}
-
-        <input
-          type={showPassword ? "text" : "password"}
-          placeholder="Current Password"
-          className="w-full p-4 rounded-xl border"
-          value={formData.currentPassword}
-          onChange={(e) =>
-            setFormData({ ...formData, currentPassword: e.target.value })
-          }
-          required
-        />
-
-        <input
-          type={showPassword ? "text" : "password"}
-          placeholder="New Password"
-          className="w-full p-4 rounded-xl border"
-          value={formData.newPassword}
-          onChange={(e) =>
-            setFormData({ ...formData, newPassword: e.target.value })
-          }
-          required
-        />
-
-        <input
-          type={showPassword ? "text" : "password"}
-          placeholder="Confirm New Password"
-          className="w-full p-4 rounded-xl border"
-          value={formData.confirmPassword}
-          onChange={(e) =>
-            setFormData({ ...formData, confirmPassword: e.target.value })
-          }
-          required
-        />
-
-        <label className="flex items-center gap-2 text-sm text-pink-700">
-          <input
-            type="checkbox"
-            checked={showPassword}
-            onChange={() => setShowPassword(!showPassword)}
-          />
-          Show passwords
-        </label>
-
-        <button
-          disabled={loading}
-          className="w-full bg-pink-600 text-white py-4 rounded-xl font-bold disabled:opacity-50"
-        >
-          {loading ? "Updating..." : "Save New Password"}
-        </button>
-      </form>
+        </div>
+      </div>
     </div>
   );
 }

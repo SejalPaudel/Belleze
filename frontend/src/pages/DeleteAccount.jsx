@@ -57,7 +57,6 @@ const DeleteAccount = () => {
 
   return (
     <div className="min-h-screen bg-gradient-to-b from-pink-50 to-white p-6">
-      <HeaderProfile/>
       <div className="max-w-2xl mx-auto">
         <div className="bg-white rounded-2xl shadow-lg p-8 border border-red-100">
           <div className="flex items-center gap-4 mb-6">

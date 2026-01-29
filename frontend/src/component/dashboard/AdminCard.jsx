@@ -109,7 +109,7 @@ const AdminCard = () => {
         </button>
 
         <Link
-          to="/delete-account"
+          to="/deleteuser"
           className="flex items-center gap-3 p-2 hover:bg-gray-100 rounded text-red-600"
         >
           <FaTrash /> Delete Account

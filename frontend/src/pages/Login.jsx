@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import toast from "react-hot-toast";
 import { useNavigate, Link } from "react-router-dom";
-import { loginUser } from "../services/api"; 
+import { loginUser, getProfileApi } from "../services/api"; 
 import { jwtDecode } from "jwt-decode";
 
 const Login = () => {
@@ -52,10 +52,37 @@ const Login = () => {
 
       const decoded = jwtDecode(response.data.token);
 
+      // Fetch and store complete profile after login
+      try {
+        const profileRes = await getProfileApi();
+        console.log("Profile response:", profileRes.data);
+        
+        if (profileRes.data) {
+          // Store the entire profile data or extract specific fields
+          const profileData = profileRes.data.user || {
+            user_id: profileRes.data.user_id,
+            username: profileRes.data.username,
+            email: profileRes.data.email,
+            profilePicture: profileRes.data.profilePicture || "",
+          };
+          localStorage.setItem("user", JSON.stringify(profileData));
+          console.log("Profile stored in localStorage:", profileData);
+          
+          // Dispatch event to trigger HeaderCard/AdminCard update
+          window.dispatchEvent(new Event("userUpdated"));
+        }
+      } catch (profileError) {
+        console.error("Failed to fetch profile:", profileError?.response?.data || profileError);
+        // Continue with login even if profile fetch fails
+      }
+
       window.dispatchEvent(new Event("userLogin"));
 
       if (decoded.role === "admin") {
-        navigate("/admindash", { replace: true });
+        // Add small delay to ensure localStorage is updated and event is captured
+        setTimeout(() => {
+          navigate("/admindash", { replace: true });
+        }, 100);
       } else {
         navigate("/userdash", { replace: true });
         window.location.reload();

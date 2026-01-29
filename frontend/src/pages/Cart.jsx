@@ -52,7 +52,7 @@ export default function Cart() {
     }
   };
 
-  const removeItem = async (productId) => {  
+  const removeItem = async (productId) => {   //ritu
     try {
       await removeCartItemApi(productId);
 
